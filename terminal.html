@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HunterEdu.uz — Kali Linux terminal simulyatori. Brauzerda real buyruqlarni sinab ko'ring!">
+  <title>Terminal Simulyator — HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  <style>
+    .terminal-sim {
+      background: #0c0c14;
+      border: 1px solid rgba(0,255,136,0.2);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 0 60px rgba(0,0,0,0.3);
+    }
+    .terminal-topbar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 16px;
+      background: rgba(20,24,36,0.9);
+      border-bottom: 1px solid rgba(0,255,136,0.1);
+    }
+    .terminal-topbar .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .terminal-topbar .dot.r { background: #ff5f57; }
+    .terminal-topbar .dot.y { background: #ffbd2e; }
+    .terminal-topbar .dot.g { background: #28c840; }
+    .terminal-topbar-title {
+      margin-left: 12px; font-size: 0.75rem; color: rgba(255,255,255,0.3);
+    }
+    #terminal-output {
+      padding: 16px;
+      height: 450px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: #c8d3e0;
+    }
+    #terminal-output::-webkit-scrollbar { width: 6px; }
+    #terminal-output::-webkit-scrollbar-thumb { background: rgba(0,255,136,0.15); border-radius: 4px; }
+    .term-line { margin-bottom: 4px; white-space: pre-wrap; word-break: break-all; }
+    .term-green { color: #00ff88; }
+    .term-red { color: #ff4444; }
+    .term-blue { color: #00d4ff; font-weight: 600; }
+    .term-cyan { color: #00d4ff; }
+    .term-yellow { color: #ffbd2e; }
+    .term-white { color: #e8ecf1; }
+    .term-dim { color: rgba(255,255,255,0.3); }
+    .terminal-input-area {
+      display: flex; align-items: center;
+      padding: 8px 16px 12px;
+      border-top: 1px solid rgba(0,255,136,0.08);
+      background: rgba(0,0,0,0.2);
+    }
+    .terminal-prompt-label {
+      font-size: 0.82rem; color: #00ff88; margin-right: 8px; white-space: nowrap;
+    }
+    #terminal-input {
+      flex: 1;
+      background: none; border: none; outline: none;
+      color: #e8ecf1; font-family: inherit; font-size: 0.82rem;
+      caret-color: #00ff88;
+    }
+    .terminal-sidebar .cmd-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: var(--radius-md);
+      cursor: pointer; transition: background 0.2s;
+      font-size: 0.8rem;
+    }
+    .terminal-sidebar .cmd-item:hover {
+      background: rgba(0,255,136,0.06);
+    }
+    .terminal-sidebar .cmd-item code {
+      background: rgba(0,255,136,0.08);
+      padding: 2px 8px; border-radius: 4px;
+      font-family: monospace; color: var(--accent-green);
+      font-size: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        Hunter<span>Edu</span>
+      </a>
+            <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="forum.html">Forum</a>
+      </div>
+      <div class="nav-actions">
+        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
+          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
+        </button>
+        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🇬🇧 EN</button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menyuni ochish">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header" style="padding-bottom:var(--space-md);">
+    <div class="container">
+      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);">
+        <span>🖥️</span> Terminal muhiti
+      </div>
+      <h1>Kali Linux <span class="text-gradient">Terminal</span></h1>
+      <p style="max-width:600px;margin:var(--space-md) auto 0;">Brauzeringizda xuddi haqiqiy Kali Linux terminalidek buyruqlarni sinab ko'ring</p>
+    </div>
+  </div>
+
+  <!-- Terminal Section -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 300px;gap:var(--space-xl);align-items:start;">
+        <!-- Terminal -->
+        <div class="terminal-sim" id="terminal-container">
+          <div class="terminal-topbar">
+            <span class="dot r"></span>
+            <span class="dot y"></span>
+            <span class="dot g"></span>
+            <span class="terminal-topbar-title">hacker@hunteredu-kali:~ — zsh</span>
+          </div>
+          <div id="terminal-output"></div>
+          <div class="terminal-input-area">
+            <span class="terminal-prompt-label">┌──(hacker㉿hunteredu)-[~]<br>└─$ </span>
+            <input type="text" id="terminal-input" autofocus placeholder="Buyruq yozing..." spellcheck="false" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div>
+          <div class="card terminal-sidebar" style="padding:var(--space-lg);">
+            <h4 style="margin-bottom:var(--space-md);font-size:0.9rem;">📋 Buyruqlar</h4>
+            <div class="cmd-item" onclick="typeCommand('help')">
+              <code>help</code> <span style="color:var(--text-tertiary);font-size:0.75rem;">Barcha buyruqlar</span>
+            </div>
+            <div class="cmd-item" onclick="typeCommand('ls -la')">
+              <code>ls -la</code> <span style="color:var(--text-tertiary);font-size:0.75rem;">Fayl ro'yxati</span>
+            </div>
+            <div class="cmd-item" onclick="typeCommand('neofetch')">
+              <code>neofetch</code> <span style="color:var(--text-tertiary);font-size:0.75rem;">Tizim info</span>
+            </div>
+            <div class="cmd-item" onclick="typeCommand('nmap 192.168.1.1')">
+              <code>nmap</code> <span style="color:var(--text-tertiary);font-size:0.75rem;">Port skaner</span>
+            </div>
+            <div class="cmd-item" onclick="typeCommand('ifconfig')">
+              <code>ifconfig</code> <span style="color:var(--text-tertiary);font-size:0.75rem;">Tarmoq</span>
+            </div>
+            <div class="cmd-item" onclick="typeCommand('hashcat')">
+              <code>hashcat</code> <span style="color:var(--text-tertiary);font-size:0.75rem;">Parol buzish</span>
+            </div>
+            <div class="cmd-item" onclick="typeCommand('ping google.com')">
+              <code>ping</code> <span style="color:var(--text-tertiary);font-size:0.75rem;">Ping tekshirish</span>
+            </div>
+          </div>
+
+          <!-- CTF Hint -->
+          <div class="card" style="padding:var(--space-lg);margin-top:var(--space-md);background:linear-gradient(135deg,rgba(255,215,0,0.05),rgba(0,255,136,0.03));border-color:rgba(255,215,0,0.2);">
+            <h4 style="margin-bottom:var(--space-sm);font-size:0.9rem;">🚩 Yashirin bayroqlar</h4>
+            <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:var(--space-sm);">Terminalda 2 ta yashirin CTF bayroq bor! Fayllarni ko'rib chiqing va toping.</p>
+            <div style="font-size:0.75rem;color:var(--text-tertiary);">
+              💡 Maslahat: <code style="background:rgba(0,255,136,0.08);padding:2px 6px;border-radius:3px;">ls -la</code> bilan yashirin fayllarni ko'ring
+            </div>
+          </div>
+
+          <!-- Live Activity -->
+          <div class="card" style="padding:var(--space-lg);margin-top:var(--space-md);" id="live-activity">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;">
+        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
+        <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/realtime.js"></script>
+  <script src="js/ai-mentor.js"></script>
+  <script>
+    function typeCommand(cmd) {
+      const input = document.getElementById('terminal-input');
+      input.value = cmd;
+      input.focus();
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    }
+  </script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/page-transition.js"></script>
+</body>
+</html>

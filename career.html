@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HunterEdu.uz Kasb Yo'l Xaritasi — IT sohasida qaysi kasbni tanlashni bilib oling va o'z yo'lingizni rejalashtiring.">
+  <title>Kasb Yo'l Xaritasi — HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  <style>
+    .career-hero { padding: calc(var(--nav-height) + var(--space-3xl)) 0 var(--space-2xl); text-align:center; position:relative; }
+    .career-hero::after { content:''; position:absolute; bottom:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--border-color),transparent); }
+
+    .career-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--space-xl); }
+    .career-card { background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-xl); overflow: hidden; backdrop-filter: blur(12px); transition: all 0.4s ease; cursor: pointer; }
+    .career-card:hover { border-color: var(--border-hover); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.3), var(--shadow-glow-green); }
+    .career-card-header { padding: var(--space-xl) var(--space-xl) 0; display: flex; align-items: center; gap: var(--space-md); }
+    .career-icon { width: 56px; height: 56px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
+    .career-card-header h3 { font-size: 1.1rem; }
+    .career-card-header .career-level { font-size: 0.75rem; color: var(--text-tertiary); }
+    .career-card-body { padding: var(--space-lg) var(--space-xl); }
+    .career-card-body p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: var(--space-lg); line-height: 1.6; }
+    .career-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-sm); margin-bottom: var(--space-lg); }
+    .career-stat { text-align: center; padding: var(--space-sm); background: rgba(255,255,255,0.02); border-radius: var(--radius-md); }
+    .career-stat .val { font-weight: 700; font-size: 0.95rem; color: var(--accent-green); display: block; }
+    .career-stat .lbl { font-size: 0.7rem; color: var(--text-tertiary); }
+
+    .career-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--space-lg); }
+    .career-skill { padding: 4px 12px; background: rgba(0,255,136,0.06); border: 1px solid rgba(0,255,136,0.1); border-radius: var(--radius-full); font-size: 0.72rem; color: var(--accent-green); }
+    .career-skill.blue { background: rgba(0,180,255,0.06); border-color: rgba(0,180,255,0.1); color: var(--accent-blue); }
+    .career-skill.purple { background: rgba(139,92,246,0.06); border-color: rgba(139,92,246,0.1); color: var(--accent-purple); }
+
+    .career-path { position: relative; padding-left: 24px; border-left: 2px solid rgba(0,255,136,0.15); }
+    .career-step { position: relative; padding-bottom: var(--space-lg); }
+    .career-step::before { content: ''; position: absolute; left: -29px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-tertiary); border: 2px solid rgba(0,255,136,0.3); }
+    .career-step.active::before { background: var(--accent-green); box-shadow: 0 0 10px rgba(0,255,136,0.3); }
+    .career-step h4 { font-size: 0.88rem; margin-bottom: 2px; }
+    .career-step p { font-size: 0.78rem; color: var(--text-tertiary); }
+
+    .career-card-footer { padding: 0 var(--space-xl) var(--space-xl); }
+
+    /* Roadmap */
+    .career-roadmap { margin-top: var(--space-3xl); }
+    .roadmap-timeline { position: relative; padding: var(--space-xl) 0; }
+    .roadmap-timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, rgba(0,255,136,0.3), rgba(0,180,255,0.3), rgba(139,92,246,0.3)); transform: translateX(-50%); }
+    .roadmap-item { display: flex; align-items: center; margin-bottom: var(--space-2xl); position: relative; }
+    .roadmap-item:nth-child(odd) { flex-direction: row; }
+    .roadmap-item:nth-child(even) { flex-direction: row-reverse; }
+    .roadmap-content { width: 45%; padding: var(--space-xl); background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); backdrop-filter: blur(12px); }
+    .roadmap-dot { position: absolute; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--accent-green); background: var(--bg-primary); z-index: 2; }
+    .roadmap-content h3 { font-size: 1rem; margin-bottom: var(--space-xs); }
+    .roadmap-content p { font-size: 0.85rem; color: var(--text-secondary); }
+
+    @media(max-width:868px) {
+      .career-grid { grid-template-columns: 1fr; }
+      .roadmap-timeline::before { left: 20px; }
+      .roadmap-item, .roadmap-item:nth-child(even) { flex-direction: column; align-items: flex-start; padding-left: 50px; }
+      .roadmap-content { width: 100%; }
+      .roadmap-dot { left: 20px; transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="forum.html">Forum</a>
+      </div>
+      <div class="nav-actions">
+        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
+          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
+        </button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menyu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="career-hero">
+    <div class="container">
+      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>💼</span> Kasb yo'l xaritasi</div>
+      <h1>IT <span class="text-gradient">Karera</span> Yo'l Xaritasi</h1>
+      <p style="max-width:650px;margin:var(--space-md) auto 0;">Qaysi IT kasbni tanlashni bilmayapsizmi? Har bir kasb haqida batafsil ma'lumot, kerakli ko'nikmalar va o'rganish yo'lini ko'ring.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="career-grid">
+
+        <!-- Career 1: Penetration Tester -->
+        <div class="career-card">
+          <div class="career-card-header">
+            <div class="career-icon" style="background:linear-gradient(135deg,rgba(255,71,87,0.15),rgba(139,92,246,0.15));">🛡️</div>
+            <div><h3>Penetration Tester</h3><div class="career-level">Kiberxavfsizlik · Yuqori talab</div></div>
+          </div>
+          <div class="career-card-body">
+            <p>Tashkilotlarning tizimlarini sinab ko'rish, zaifliklarni topish va xavfsizlikni yaxshilash bo'yicha hisobot tayyorlash.</p>
+            <div class="career-stats">
+              <div class="career-stat"><span class="val">$60-120K</span><span class="lbl">Yillik maosh</span></div>
+              <div class="career-stat"><span class="val">6-12 oy</span><span class="lbl">O'rganish</span></div>
+              <div class="career-stat"><span class="val">📈 Yuqori</span><span class="lbl">Talab</span></div>
+            </div>
+            <div class="career-skills">
+              <span class="career-skill">Kali Linux</span>
+              <span class="career-skill blue">Nmap</span>
+              <span class="career-skill purple">Burp Suite</span>
+              <span class="career-skill">Metasploit</span>
+              <span class="career-skill blue">Python</span>
+              <span class="career-skill purple">OSCP</span>
+            </div>
+            <div class="career-path">
+              <div class="career-step active"><h4>1. Kiberxavfsizlik asoslari</h4><p>Tarmoq, OS, protokollar</p></div>
+              <div class="career-step"><h4>2. Linux va terminal</h4><p>Kali Linux o'rnatish va buyruqlar</p></div>
+              <div class="career-step"><h4>3. Vositalar o'rganish</h4><p>Nmap, Burp Suite, Wireshark</p></div>
+              <div class="career-step"><h4>4. CTF mashqlar</h4><p>HackTheBox, TryHackMe</p></div>
+            </div>
+          </div>
+          <div class="career-card-footer">
+            <a href="courses.html" class="btn btn-primary btn-sm" style="width:100%;">📚 Tegishli kurslarni ko'rish</a>
+          </div>
+        </div>
+
+        <!-- Career 2: SOC Analyst -->
+        <div class="career-card">
+          <div class="career-card-header">
+            <div class="career-icon" style="background:linear-gradient(135deg,rgba(0,180,255,0.15),rgba(0,229,255,0.15));">🔍</div>
+            <div><h3>SOC Analyst</h3><div class="career-level">Xavfsizlik monitoringi · Barqaror</div></div>
+          </div>
+          <div class="career-card-body">
+            <p>Tashkilot tarmoqlarini 24/7 kuzatish, kibertahdidlarni aniqlash va javob qaytarish bo'yicha ishlash.</p>
+            <div class="career-stats">
+              <div class="career-stat"><span class="val">$45-80K</span><span class="lbl">Yillik maosh</span></div>
+              <div class="career-stat"><span class="val">3-6 oy</span><span class="lbl">O'rganish</span></div>
+              <div class="career-stat"><span class="val">📈 Juda yuqori</span><span class="lbl">Talab</span></div>
+            </div>
+            <div class="career-skills">
+              <span class="career-skill">SIEM</span>
+              <span class="career-skill blue">Splunk</span>
+              <span class="career-skill purple">Wireshark</span>
+              <span class="career-skill">Firewall</span>
+              <span class="career-skill blue">IDS/IPS</span>
+            </div>
+            <div class="career-path">
+              <div class="career-step active"><h4>1. Tarmoq asoslari</h4><p>TCP/IP, DNS, DHCP</p></div>
+              <div class="career-step"><h4>2. Xavfsizlik vositalari</h4><p>Firewall, IDS/IPS</p></div>
+              <div class="career-step"><h4>3. SIEM tizimlar</h4><p>Splunk, ELK Stack</p></div>
+              <div class="career-step"><h4>4. Sertifikatsiya</h4><p>CompTIA Security+</p></div>
+            </div>
+          </div>
+          <div class="career-card-footer">
+            <a href="courses.html" class="btn btn-primary btn-sm" style="width:100%;">📚 Tegishli kurslarni ko'rish</a>
+          </div>
+        </div>
+
+        <!-- Career 3: Python Developer -->
+        <div class="career-card">
+          <div class="career-card-header">
+            <div class="career-icon" style="background:linear-gradient(135deg,rgba(0,255,136,0.15),rgba(55,200,113,0.15));">🐍</div>
+            <div><h3>Python Developer</h3><div class="career-level">Dasturlash · Keng qamrovli</div></div>
+          </div>
+          <div class="career-card-body">
+            <p>Web ilovalar, avtomatlashtirish, ma'lumotlar tahlili va sun'iy intellekt sohasida Python bilan ishlash.</p>
+            <div class="career-stats">
+              <div class="career-stat"><span class="val">$50-100K</span><span class="lbl">Yillik maosh</span></div>
+              <div class="career-stat"><span class="val">4-8 oy</span><span class="lbl">O'rganish</span></div>
+              <div class="career-stat"><span class="val">📈 Yuqori</span><span class="lbl">Talab</span></div>
+            </div>
+            <div class="career-skills">
+              <span class="career-skill">Python</span>
+              <span class="career-skill blue">Django</span>
+              <span class="career-skill purple">FastAPI</span>
+              <span class="career-skill">PostgreSQL</span>
+              <span class="career-skill blue">Docker</span>
+              <span class="career-skill purple">Git</span>
+            </div>
+            <div class="career-path">
+              <div class="career-step active"><h4>1. Python asoslari</h4><p>Sintaksis, OOP, kutubxonalar</p></div>
+              <div class="career-step"><h4>2. Web framework</h4><p>Django yoki FastAPI</p></div>
+              <div class="career-step"><h4>3. Ma'lumotlar bazasi</h4><p>SQL, PostgreSQL, ORM</p></div>
+              <div class="career-step"><h4>4. Amaliy loyihalar</h4><p>Portfolio va real loyihalar</p></div>
+            </div>
+          </div>
+          <div class="career-card-footer">
+            <a href="courses.html" class="btn btn-primary btn-sm" style="width:100%;">📚 Tegishli kurslarni ko'rish</a>
+          </div>
+        </div>
+
+        <!-- Career 4: Web Developer -->
+        <div class="career-card">
+          <div class="career-card-header">
+            <div class="career-icon" style="background:linear-gradient(135deg,rgba(255,159,67,0.15),rgba(255,107,157,0.15));">💻</div>
+            <div><h3>Full-Stack Web Developer</h3><div class="career-level">Web dasturlash · Eng ko'p talab</div></div>
+          </div>
+          <div class="career-card-body">
+            <p>Frontend va backend dasturlash, ma'lumotlar bazasi va API yaratish — to'liq veb ilovalar qurish.</p>
+            <div class="career-stats">
+              <div class="career-stat"><span class="val">$40-90K</span><span class="lbl">Yillik maosh</span></div>
+              <div class="career-stat"><span class="val">6-12 oy</span><span class="lbl">O'rganish</span></div>
+              <div class="career-stat"><span class="val">📈 Eng yuqori</span><span class="lbl">Talab</span></div>
+            </div>
+            <div class="career-skills">
+              <span class="career-skill">HTML/CSS</span>
+              <span class="career-skill blue">JavaScript</span>
+              <span class="career-skill purple">React</span>
+              <span class="career-skill">Node.js</span>
+              <span class="career-skill blue">MongoDB</span>
+              <span class="career-skill purple">TypeScript</span>
+            </div>
+            <div class="career-path">
+              <div class="career-step active"><h4>1. HTML, CSS, JS</h4><p>Asosiy veb texnologiyalar</p></div>
+              <div class="career-step"><h4>2. Frontend framework</h4><p>React, Vue yoki Angular</p></div>
+              <div class="career-step"><h4>3. Backend</h4><p>Node.js, Express, API</p></div>
+              <div class="career-step"><h4>4. Deploy</h4><p>Vercel, AWS, CI/CD</p></div>
+            </div>
+          </div>
+          <div class="career-card-footer">
+            <a href="courses.html" class="btn btn-primary btn-sm" style="width:100%;">📚 Tegishli kurslarni ko'rish</a>
+          </div>
+        </div>
+
+        <!-- Career 5: DevOps Engineer -->
+        <div class="career-card">
+          <div class="career-card-header">
+            <div class="career-icon" style="background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(0,229,255,0.15));">⚙️</div>
+            <div><h3>DevOps Engineer</h3><div class="career-level">Infratuzilma · Yuqori maosh</div></div>
+          </div>
+          <div class="career-card-body">
+            <p>Dasturiy ta'minot yetkazib berishni avtomatlashtirish, serverlarni boshqarish va infratuzilmani kodni orqali boshqarish.</p>
+            <div class="career-stats">
+              <div class="career-stat"><span class="val">$70-130K</span><span class="lbl">Yillik maosh</span></div>
+              <div class="career-stat"><span class="val">8-14 oy</span><span class="lbl">O'rganish</span></div>
+              <div class="career-stat"><span class="val">📈 Yuqori</span><span class="lbl">Talab</span></div>
+            </div>
+            <div class="career-skills">
+              <span class="career-skill">Docker</span>
+              <span class="career-skill blue">Kubernetes</span>
+              <span class="career-skill purple">CI/CD</span>
+              <span class="career-skill">AWS/GCP</span>
+              <span class="career-skill blue">Terraform</span>
+              <span class="career-skill purple">Linux</span>
+            </div>
+            <div class="career-path">
+              <div class="career-step active"><h4>1. Linux server</h4><p>Terminal, bash, administrering</p></div>
+              <div class="career-step"><h4>2. Konteynerizatsiya</h4><p>Docker, Docker Compose</p></div>
+              <div class="career-step"><h4>3. CI/CD</h4><p>GitHub Actions, Jenkins</p></div>
+              <div class="career-step"><h4>4. Bulutli xizmatlar</h4><p>AWS, GCP, Azure</p></div>
+            </div>
+          </div>
+          <div class="career-card-footer">
+            <a href="courses.html" class="btn btn-primary btn-sm" style="width:100%;">📚 Tegishli kurslarni ko'rish</a>
+          </div>
+        </div>
+
+        <!-- Career 6: Data Analyst -->
+        <div class="career-card">
+          <div class="career-card-header">
+            <div class="career-icon" style="background:linear-gradient(135deg,rgba(0,229,255,0.15),rgba(0,255,136,0.15));">📊</div>
+            <div><h3>Data Analyst / AI Engineer</h3><div class="career-level">Ma'lumotlar tahlili · Kelajak kasbi</div></div>
+          </div>
+          <div class="career-card-body">
+            <p>Ma'lumotlarni tahlil qilish, vizualizatsiya va sun'iy intellekt modellari yaratish orqali biznes qarorlarni qo'llab-quvvatlash.</p>
+            <div class="career-stats">
+              <div class="career-stat"><span class="val">$65-140K</span><span class="lbl">Yillik maosh</span></div>
+              <div class="career-stat"><span class="val">8-12 oy</span><span class="lbl">O'rganish</span></div>
+              <div class="career-stat"><span class="val">📈 Tez o'sishi</span><span class="lbl">Talab</span></div>
+            </div>
+            <div class="career-skills">
+              <span class="career-skill">Python</span>
+              <span class="career-skill blue">Pandas</span>
+              <span class="career-skill purple">TensorFlow</span>
+              <span class="career-skill">SQL</span>
+              <span class="career-skill blue">Power BI</span>
+              <span class="career-skill purple">Statistika</span>
+            </div>
+            <div class="career-path">
+              <div class="career-step active"><h4>1. Python asoslari</h4><p>Pandas, NumPy, Matplotlib</p></div>
+              <div class="career-step"><h4>2. SQL va bazalar</h4><p>Ma'lumotlarni boshqarish</p></div>
+              <div class="career-step"><h4>3. Machine Learning</h4><p>Scikit-learn, TensorFlow</p></div>
+              <div class="career-step"><h4>4. Portfolio</h4><p>Kaggle, real loyihalar</p></div>
+            </div>
+          </div>
+          <div class="career-card-footer">
+            <a href="courses.html" class="btn btn-primary btn-sm" style="width:100%;">📚 Tegishli kurslarni ko'rish</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
+        </div>
+        <div class="footer-col"><h4>Sahifalar</h4><ul><li><a href="courses.html">Kurslar</a></li><li><a href="blog.html">Blog</a></li><li><a href="career.html">Kasb xaritasi</a></li></ul></div>
+        <div class="footer-col"><h4>Amaliyot</h4><ul><li><a href="ctf.html">CTF</a></li><li><a href="games.html">O'yinlar</a></li></ul></div>
+        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="#">Telegram: @HunterEdu_uz</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 HunterEdu.uz</span><span>O'zbekiston 🇺🇿</span></div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/page-transition.js"></script>
+</body>
+</html>

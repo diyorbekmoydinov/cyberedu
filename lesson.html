@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darslik | HunterEdu.uz</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  
+  <style>
+    /* Lesson specific layout */
+    .lesson-layout {
+      display: flex;
+      min-height: 100vh;
+      padding-top: var(--nav-height);
+    }
+    
+    /* Sidebar */
+    .lesson-sidebar {
+      width: 300px;
+      background: rgba(10, 15, 26, 0.9);
+      border-right: 1px solid var(--border-glass);
+      position: fixed;
+      top: var(--nav-height);
+      bottom: 0;
+      overflow-y: auto;
+      backdrop-filter: blur(20px);
+      transition: transform 0.4s var(--ease-out);
+      z-index: 100;
+      padding: var(--space-xl) var(--space-md);
+    }
+    
+    .course-title {
+      font-size: 1rem;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .chapter-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    
+    .chapter-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      transition: all var(--duration-fast) ease;
+      border: 1px solid transparent;
+    }
+    
+    .chapter-item:hover {
+      background: rgba(255,255,255,0.03);
+      color: var(--text-primary);
+    }
+    
+    .chapter-item.active {
+      background: var(--accent-green-dim);
+      border-color: rgba(0,255,136,0.2);
+      color: var(--accent-green);
+    }
+    
+    .chapter-item.completed {
+      border-left: 3px solid var(--accent-green);
+    }
+    
+    .chapter-check {
+      font-size: 0.8rem;
+      opacity: 0.3;
+    }
+    .chapter-item.completed .chapter-check {
+      opacity: 1;
+      color: var(--accent-green);
+    }
+    
+    /* Main Content */
+    .lesson-main {
+      flex: 1;
+      margin-left: 300px;
+      padding: var(--space-xl);
+      max-width: none;
+      display: flex;
+      gap: var(--space-xl);
+    }
+    
+    .lesson-reading-panel {
+      flex: 1;
+      max-width: 800px;
+    }
+    
+    .lesson-editor-panel {
+      width: 600px;
+      position: sticky;
+      top: calc(var(--nav-height) + var(--space-xl));
+      height: calc(100vh - var(--nav-height) - 40px);
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .lesson-editor-panel .panel-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--bg-tertiary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .lesson-editor-panel .dots { display: flex; gap: 6px; }
+    .lesson-editor-panel .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .lesson-editor-panel .dot.r { background: #ff5f57; }
+    .lesson-editor-panel .dot.y { background: #ffbd2e; }
+    .lesson-editor-panel .dot.g { background: #28c840; }
+    .lesson-editor-panel .panel-title { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-tertiary); }
+    
+    .editor-body-wrap {
+      flex: 1 1 50%;
+      min-height: 0;
+      display: flex;
+      position: relative;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    #line-numbers {
+      width: 40px;
+      padding: var(--space-md) var(--space-xs);
+      background: rgba(0,0,0,0.2);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--text-tertiary);
+      text-align: right;
+      overflow: hidden;
+      user-select: none;
+      white-space: pre;
+    }
+
+    #code-editor {
+      flex: 1;
+      padding: var(--space-md);
+      background: transparent;
+      border: none;
+      color: var(--accent-green);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      resize: none;
+      outline: none;
+      word-wrap: normal;
+      overflow-x: auto;
+      white-space: pre;
+      tab-size: 4;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--bg-tertiary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    #compiler-output {
+      flex: 1 1 30%;
+      min-height: 30%;
+      padding: var(--space-md);
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--text-primary);
+      overflow: auto;
+      white-space: pre-wrap;
+      background: rgba(0, 0, 0, 0.3);
+    }
+    
+    .lesson-header {
+      margin-bottom: var(--space-3xl);
+    }
+    .lesson-meta {
+      display: flex;
+      gap: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--text-tertiary);
+      margin-top: var(--space-sm);
+    }
+    
+    /* Finished button */
+    .finish-section {
+      margin-top: var(--space-4xl);
+      padding-top: var(--space-2xl);
+      border-top: 1px dashed var(--border-color);
+      text-align: center;
+    }
+    
+    .btn-finish {
+      font-size: 1.1rem;
+      padding: 18px 48px;
+    }
+    
+    .info-quote {
+      background: rgba(0, 180, 255, 0.08);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      color: var(--text-secondary);
+    }
+
+    /* Lesson body content typography */
+    #lesson-title {
+      font-size: 1.6rem;
+      line-height: 1.3;
+    }
+    #lesson-body h2 {
+      font-size: 1.15rem;
+      margin: 1.2em 0 0.6em 0;
+      color: var(--accent-green);
+    }
+    #lesson-body h3 {
+      font-size: 1rem;
+      margin: 1em 0 0.5em 0;
+    }
+    #lesson-body p {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      margin-bottom: 0.8em;
+      color: var(--text-secondary);
+    }
+    #lesson-body ul, #lesson-body ol {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      padding-left: 1.5em;
+      margin-bottom: 1em;
+      color: var(--text-secondary);
+    }
+    #lesson-body pre {
+      margin: 1em 0;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+    #lesson-body code {
+      font-size: 0.85rem;
+    }
+    #lesson-body blockquote {
+      padding: 0.8em 1em;
+      margin: 1em 0;
+      font-size: 0.88rem;
+    }
+    
+    @media (max-width: 1024px) {
+      .lesson-sidebar { transform: translateX(-100%); }
+      .lesson-sidebar.open { transform: translateX(0); }
+      .lesson-main { margin-left: 0; padding: var(--space-xl); flex-direction: column; }
+      .lesson-editor-panel { width: 100%; height: 600px; position: static; }
+      .lesson-reading-panel { max-width: 100%; }
+      
+      .toggle-sidebar-btn {
+        display: flex;
+      }
+    }
+    
+    .toggle-sidebar-btn {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      color: var(--text-inverse);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow-lg), var(--shadow-glow-green);
+      z-index: 999;
+      cursor: pointer;
+      border: none;
+    }
+    
+    @media (min-width: 1025px) {
+      .toggle-sidebar-btn { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Grid Background -->
+  <div class="grid-bg"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        Hunter<span>Edu</span>
+      </a>
+
+            <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html" class="active">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="forum.html">Forum</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
+          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
+        </button>
+        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🇬🇧 EN</button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menyuni ochish">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Wrapper -->
+  <div class="lesson-layout">
+    
+    <!-- Sidebar -->
+    <aside class="lesson-sidebar" id="lesson-sidebar">
+      <h4 class="course-title" id="course-name-display">Kurs yuklanmoqda...</h4>
+      <ul class="chapter-list" id="chapter-list-ui">
+        <!-- Chapters loaded here via JS -->
+      </ul>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="lesson-main">
+      <div id="lesson-content-wrapper" class="lesson-reading-panel">
+        <div class="lesson-header">
+          <h1 id="lesson-title">Dars nomi</h1>
+          <div class="lesson-meta">
+            <span id="lesson-duration">⏱️ -- min</span>
+            <span id="lesson-xp">🏆 -- XP</span>
+          </div>
+        </div>
+        
+        <div class="article-content" id="lesson-body">
+          <p>Dars ma'lumotlari yuklanmoqda...</p>
+        </div>
+        
+        <div class="finish-section" id="finish-section">
+          <button class="btn btn-primary btn-finish" id="finish-btn">
+             Tugatdim (+<span id="finish-xp">0</span> XP) ✅
+          </button>
+        </div>
+      </div>
+      
+      <!-- Editor Panel -->
+      <div class="lesson-editor-panel">
+        <div class="panel-header">
+          <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <span class="panel-title" id="editor-title">📝 script.py</span>
+        </div>
+        <div class="editor-body-wrap">
+          <div id="line-numbers"></div>
+          <textarea id="code-editor" placeholder="# Bu yerda kod yozib natijasini ko'rishingiz mumkin...\n\nprint('Salom!')\n" spellcheck="false"></textarea>
+        </div>
+        <div class="editor-toolbar">
+          <button class="btn btn-primary btn-sm" id="run-btn">▶ Ishga tushirish</button>
+          <button class="btn btn-ghost btn-sm" id="clear-btn">🗑️ Tozalash</button>
+        </div>
+        <pre id="compiler-output"><span style="color:var(--text-tertiary);">Natija shu yerda chiqadi...</span></pre>
+      </div>
+
+    </main>
+
+  </div>
+
+  <button class="toggle-sidebar-btn" id="toggle-sidebar">📖</button>
+
+  <!-- Scripts -->
+  <script src="js/lessons-data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/matrix.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/lesson.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+  <script src="js/compiler.js"></script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/page-transition.js"></script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HunterEdu.uz Blog — Kiberxavfsizlik, Python, Linux va dasturlash bo'yicha eng so'nggi maqolalar va qo'llanmalar.">
+  <title>Blog — HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  <style>
+    .blog-hero { padding: calc(var(--nav-height) + var(--space-3xl)) 0 var(--space-2xl); text-align: center; position: relative; }
+    .blog-hero::after { content:''; position:absolute; bottom:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--border-color),transparent); }
+
+    .blog-featured { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-xl); margin-bottom: var(--space-3xl); }
+    .blog-featured-main { position: relative; border-radius: var(--radius-xl); overflow: hidden; min-height: 380px; cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease; }
+    .blog-featured-main:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,255,136,0.1); }
+    .blog-featured-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #0a1628, #1a0a2e, #0d2a1f); }
+    .blog-featured-bg::after { content:''; position:absolute; inset:0; background: linear-gradient(to top, rgba(5,8,16,0.95) 0%, rgba(5,8,16,0.4) 50%, transparent 100%); }
+    .blog-featured-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%); font-size: 6rem; opacity: 0.3; filter: blur(1px); z-index:1; }
+    .blog-featured-content { position: absolute; bottom: 0; left: 0; right: 0; padding: var(--space-2xl); z-index: 2; }
+    .blog-featured-content h2 { font-size: 1.6rem; margin-bottom: var(--space-sm); }
+    .blog-featured-content p { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: var(--space-md); }
+
+    .blog-featured-side { display: flex; flex-direction: column; gap: var(--space-md); }
+    .blog-side-card { flex: 1; display: flex; gap: var(--space-md); padding: var(--space-lg); background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); cursor: pointer; transition: all 0.3s ease; backdrop-filter: blur(12px); text-decoration: none; }
+    .blog-side-card:hover { border-color: var(--border-hover); transform: translateX(4px); box-shadow: var(--shadow-glow-green); }
+    .blog-side-icon { width: 56px; height: 56px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    .blog-side-card h4 { font-size: 0.95rem; margin-bottom: 4px; color: var(--text-primary); }
+    .blog-side-card p { font-size: 0.82rem; color: var(--text-tertiary); }
+
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl); }
+    .blog-card { background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: all 0.4s ease; backdrop-filter: blur(12px); text-decoration: none; display: block; }
+    .blog-card:hover { border-color: var(--border-hover); transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.3), var(--shadow-glow-green); }
+    .blog-card-image { height: 160px; position: relative; overflow: hidden; }
+    .blog-card-image .bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3rem; transition: transform 0.6s ease; }
+    .blog-card:hover .blog-card-image .bg { transform: scale(1.1); }
+    .blog-card-body { padding: var(--space-lg); }
+    .blog-card-body .tag { margin-bottom: var(--space-sm); }
+    .blog-card-body h3 { font-size: 1rem; margin-bottom: var(--space-xs); color: var(--text-primary); line-height: 1.4; }
+    .blog-card-body p { font-size: 0.82rem; color: var(--text-tertiary); margin-bottom: var(--space-md); line-height: 1.5; }
+    .blog-card-footer { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-tertiary); }
+
+    .blog-categories { display: flex; gap: var(--space-sm); flex-wrap: wrap; justify-content: center; margin-bottom: var(--space-2xl); }
+    .blog-cat-btn { padding: 10px 22px; border: 1px solid var(--border-glass); border-radius: var(--radius-full); background: transparent; color: var(--text-tertiary); font-family: var(--font-main); font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; gap: 6px; }
+    .blog-cat-btn:hover { border-color: rgba(255,255,255,0.15); color: var(--text-secondary); background: rgba(255,255,255,0.03); }
+    .blog-cat-btn.active { background: var(--accent-green-dim); border-color: rgba(0,255,136,0.2); color: var(--accent-green); }
+    .blog-cat-btn .count { background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: var(--radius-full); font-size: 0.72rem; }
+
+    .blog-newsletter { background: linear-gradient(135deg, rgba(0,255,136,0.04), rgba(0,180,255,0.04)); border: 1px solid rgba(0,255,136,0.1); border-radius: var(--radius-xl); padding: var(--space-3xl); text-align: center; margin-top: var(--space-3xl); }
+    .blog-newsletter h3 { margin-bottom: var(--space-sm); }
+    .blog-newsletter p { max-width: 500px; margin: 0 auto var(--space-xl); }
+    .newsletter-form { display: flex; gap: var(--space-sm); max-width: 450px; margin: 0 auto; }
+    .newsletter-form input { flex: 1; padding: 12px 18px; background: rgba(255,255,255,0.04); border: 1px solid var(--border-glass); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-main); font-size: 0.9rem; outline:none; }
+    .newsletter-form input:focus { border-color: rgba(0,255,136,0.3); }
+
+    .load-more-wrap { text-align: center; margin-top: var(--space-2xl); }
+
+    @keyframes blogFadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .blog-card { animation: blogFadeIn 0.5s ease both; }
+    .blog-card:nth-child(1){animation-delay:0s} .blog-card:nth-child(2){animation-delay:0.08s} .blog-card:nth-child(3){animation-delay:0.16s}
+    .blog-card:nth-child(4){animation-delay:0.24s} .blog-card:nth-child(5){animation-delay:0.32s} .blog-card:nth-child(6){animation-delay:0.4s}
+    .blog-card:nth-child(7){animation-delay:0.48s} .blog-card:nth-child(8){animation-delay:0.56s} .blog-card:nth-child(9){animation-delay:0.64s}
+
+    @media(max-width:968px) { .blog-featured { grid-template-columns:1fr; } .blog-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:640px) { .blog-grid { grid-template-columns:1fr; } .newsletter-form { flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="forum.html">Forum</a>
+      </div>
+      <div class="nav-actions">
+        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
+          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
+        </button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menyu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="blog-hero">
+    <div class="container">
+      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>📝</span> Blog va Maqolalar</div>
+      <h1>IT <span class="text-gradient">Maqolalar</span> va Qo'llanmalar</h1>
+      <p style="max-width:600px;margin:var(--space-md) auto 0;">Kiberxavfsizlik, dasturlash va texnologiya sohasidagi eng so'nggi maqolalar</p>
+
+      <div style="max-width:500px;margin:var(--space-xl) auto 0;">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="blog-search" placeholder="Maqolalarni qidirish..." autocomplete="off">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+
+      <!-- Categories -->
+      <div class="blog-categories">
+        <button class="blog-cat-btn active" data-cat="all">📋 Barchasi <span class="count">15</span></button>
+        <button class="blog-cat-btn" data-cat="kiberxavfsizlik">🔐 Kiberxavfsizlik <span class="count">4</span></button>
+        <button class="blog-cat-btn" data-cat="python">🐍 Python <span class="count">3</span></button>
+        <button class="blog-cat-btn" data-cat="linux">🐧 Linux <span class="count">3</span></button>
+        <button class="blog-cat-btn" data-cat="web">🌐 Web <span class="count">3</span></button>
+        <button class="blog-cat-btn" data-cat="tarmoq">📡 Tarmoq <span class="count">2</span></button>
+      </div>
+
+      <!-- Featured -->
+      <div class="blog-featured">
+        <a href="article.html" class="blog-featured-main">
+          <div class="blog-featured-bg"></div>
+          <div class="blog-featured-icon">🛡️</div>
+          <div class="blog-featured-content">
+            <div class="tag" style="margin-bottom:var(--space-sm);">🔥 Tavsiya etiladi</div>
+            <h2>2026-yilda kiberxavfsizlik: Eng katta tahdidlar va himoya usullari</h2>
+            <p>Sun'iy intellekt hujumlari, deepfake firibgarliklar va yangi mudofaa strategiyalari haqida batafsil tahlil.</p>
+            <div class="blog-card-footer">
+              <span>📅 14 Aprel 2026</span>
+              <span>⏱️ 15 min o'qish</span>
+              <span>👁️ 1,240 ko'rilgan</span>
+            </div>
+          </div>
+        </a>
+        <div class="blog-featured-side">
+          <a href="article.html" class="blog-side-card">
+            <div class="blog-side-icon" style="background:linear-gradient(135deg,#0d2a1f,#0a2040);">🐍</div>
+            <div>
+              <div class="tag" style="margin-bottom:4px;">Python</div>
+              <h4>Python 3.14 — yangi xususiyatlar</h4>
+              <p>📅 13 Aprel · ⏱️ 8 min</p>
+            </div>
+          </a>
+          <a href="article.html" class="blog-side-card">
+            <div class="blog-side-icon" style="background:linear-gradient(135deg,#1a0a2e,#0a1628);">🔑</div>
+            <div>
+              <div class="tag tag-purple" style="margin-bottom:4px;">Kriptografiya</div>
+              <h4>Post-kvant kriptografiya asoslari</h4>
+              <p>📅 12 Aprel · ⏱️ 12 min</p>
+            </div>
+          </a>
+          <a href="article.html" class="blog-side-card">
+            <div class="blog-side-icon" style="background:linear-gradient(135deg,#0a1a30,#0d2a25);">🐧</div>
+            <div>
+              <div class="tag tag-blue" style="margin-bottom:4px;">Linux</div>
+              <h4>Linux kernelni kompilyatsiya qilish</h4>
+              <p>📅 11 Aprel · ⏱️ 10 min</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- All Articles Grid -->
+      <div style="margin-bottom:var(--space-xl);">
+        <h2 style="margin-bottom:var(--space-xs);">Barcha <span class="text-gradient">maqolalar</span></h2>
+        <p>Eng so'nggi va mashhur maqolalar to'plami</p>
+      </div>
+
+      <div class="blog-grid" id="blog-grid">
+        <!-- Card 1 -->
+        <a href="article.html" class="blog-card" data-cat="kiberxavfsizlik" data-search="parollar xavfsiz saqlash hashing salting">
+          <div class="blog-card-image"><div class="bg" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">🔑</div></div>
+          <div class="blog-card-body">
+            <div class="tag">Kiberxavfsizlik</div>
+            <h3>Parollarni xavfsiz saqlash usullari</h3>
+            <p>Hashing, salting va zamonaviy parol menejerlari haqida batafsil qo'llanma.</p>
+            <div class="blog-card-footer"><span>📅 12 Aprel</span><span>⏱️ 5 min</span><span>👁️ 890</span></div>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="article.html" class="blog-card" data-cat="tarmoq" data-search="TCP IP protokol internet tarmoq">
+          <div class="blog-card-image"><div class="bg" style="background:linear-gradient(135deg,#0f3460,#1a1a2e);">🌐</div></div>
+          <div class="blog-card-body">
+            <div class="tag tag-blue">Tarmoq</div>
+            <h3>TCP/IP protokoli — oddiy tilda tushuntirish</h3>
+            <p>Internet qanday ishlaydi? TCP va IP nima? Batafsil va sodda tushuntirish.</p>
+            <div class="blog-card-footer"><span>📅 10 Aprel</span><span>⏱️ 8 min</span><span>👁️ 720</span></div>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="article.html" class="blog-card" data-cat="python" data-search="Python port skaner socket dasturlash">
+          <div class="blog-card-image"><div class="bg" style="background:linear-gradient(135deg,#162447,#1b1b2f);">🐍</div></div>
+          <div class="blog-card-body">
+            <div class="tag tag-purple">Python</div>
+            <h3>Python'da oddiy port skaner yozish</h3>
+            <p>Socket kutubxonasi yordamida tarmoq portlarini tekshirish dasturi.</p>
+            <div class="blog-card-footer"><span>📅 8 Aprel</span><span>⏱️ 10 min</span><span>👁️ 650</span></div>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="article.html" class="blog-card" data-cat="linux" data-search="Kali Linux VirtualBox o'rnatish virtual mashina">
+          <div class="blog-card-image"><div class="bg" style="background:linear-gradient(135deg,#1a1a2e,#0f3460);">🐧</div></div>
+          <div class="blog-card-body">
+            <div class="tag tag-blue">Linux</div>
+            <h3>Kali Linux'ni VirtualBox'ga o'rnatish</h3>
+            <p>Qadam-baqadam qo'llanma — rasmlar bilan to'liq yo'riqnoma.</p>
+            <div class="blog-card-footer"><span>📅 5 Aprel</span><span>⏱️ 12 min</span><span>👁️ 1120</span></div>
+          </div>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="article.html" class="blog-card" data-cat="web" data-search="SQL Injection hujum himoya web xavfsizlik">
+          <div class="blog-card-image"><div class="bg" style="background:linear-gradient(135deg,#0d2a25,#1a0a2e);">💉</div></div>
+          <div class="blog-card-body">
+            <div class="tag tag-red">Web Xavfsizlik</div>
+            <h3>SQL Injection hujumlaridan himoyalanish</h3>
+            <p>SQL Injection nima, qanday ishlaydi va undan qanday himoyalanish mumkin.</p>
+            <div class="blog-card-footer"><span>📅 3 Aprel</span><span>⏱️ 9 min</span><span>👁️ 980</span></div>
+          </div>
+        </a>
+
+        <!-- Card 6 -->
+        <a href="article.html" class="blog-card" data-cat="kiberxavfsizlik" data-search="phishing firibgarlik email xavfsizlik">
+          <div class="blog-card-image"><div class="bg" style="background:linear-gradient(135deg,#2a1040,#0d1a35);">🎣</div></div>
+          <div class="blog-card-body">
+            <div class="tag">Kiberxavfsizlik</div>
+            <h3>Phishing hujumlarini qanday aniqlash mumkin?</h3>
+            <p>Email va saytlar orqali firibgarlikni aniqlash va o'zingizni himoya qilish.</p>
+            <div class="blog-card-footer"><span>📅 1 Aprel</span><span>⏱️ 7 min</span><span>👁️ 850</span></div>
+          </div>
+        </a>
+
+        <!-- Card 7 -->
+        <a href="article.html" class="blog-card" data-cat="python" data-search="Python web scraping requests beautifulsoup">
+          <div class="blog-card-image"><div class="bg" style="background:linear-gradient(135deg,#0d2137,#0a3520);">🕷️</div></div>
+          <div class="blog-card-body">
+            <div class="tag tag-purple">Python</div>
+            <h3>Python bilan Web Scraping</h3>
+            <p>requests va BeautifulSoup yordamida veb sahifalardan ma'lumot yig'ish.</p>
+            <div class="blog-card-footer"><span>📅 28 Mart</span><span>⏱️ 11 min</span><span>👁️ 760</span></div>
+          </div>
+        </a>
+
+        <!-- Card 8 -->
+        <a href="article.html" class="blog-card" data-cat="web" data-search="XSS Cross Site Scripting hujum JavaScript">
+          <div class="blog-card-image"><div class="bg" style="background:linear-gradient(135deg,#1b1b2f,#162447);">⚡</div></div>
+          <div class="blog-card-body">
+            <div class="tag tag-red">Web Xavfsizlik</div>
+            <h3>XSS hujumi — Cross-Site Scripting nima?</h3>
+            <p>XSS turlari, xavflari va saytni himoya qilish usullari batafsil.</p>
+            <div class="blog-card-footer"><span>📅 25 Mart</span><span>⏱️ 8 min</span><span>👁️ 690</span></div>
+          </div>
+        </a>
+
+        <!-- Card 9 -->
+        <a href="article.html" class="blog-card" data-cat="linux" data-search="bash scripting Linux terminal skript avtomatlashtirish">
+          <div class="blog-card-image"><div class="bg" style="background:linear-gradient(135deg,#101020,#0a1525);">⚙️</div></div>
+          <div class="blog-card-body">
+            <div class="tag tag-blue">Linux</div>
+            <h3>Bash Scripting — asosiy buyruqlar</h3>
+            <p>Linux terminalda skriptlar yozish va vazifalarni avtomatlashtirish.</p>
+            <div class="blog-card-footer"><span>📅 22 Mart</span><span>⏱️ 14 min</span><span>👁️ 580</span></div>
+          </div>
+        </a>
+
+        <!-- Card 10 -->
+        <a href="article.html" class="blog-card" data-cat="kiberxavfsizlik" data-search="VPN virtual private network xavfsizlik maxfiylik">
+          <div class="blog-card-image"><div class="bg" style="background:linear-gradient(135deg,#0a1628,#1a1040);">🔒</div></div>
+          <div class="blog-card-body">
+            <div class="tag">Kiberxavfsizlik</div>
+            <h3>VPN nima va u sizni qanday himoya qiladi?</h3>
+            <p>VPN texnologiyasi, protokollari va eng yaxshi bepul VPN xizmatlari.</p>
+            <div class="blog-card-footer"><span>📅 20 Mart</span><span>⏱️ 6 min</span><span>👁️ 940</span></div>
+          </div>
+        </a>
+
+        <!-- Card 11 -->
+        <a href="article.html" class="blog-card" data-cat="tarmoq" data-search="Wireshark tarmoq tahlil paketlar sniffing">
+          <div class="blog-card-image"><div class="bg" style="background:linear-gradient(135deg,#0a1a30,#0a2540);">🦈</div></div>
+          <div class="blog-card-body">
+            <div class="tag tag-blue">Tarmoq</div>
+            <h3>Wireshark bilan tarmoq trafikini tahlil qilish</h3>
+            <p>Paketlarni ushlash, filtrlash va tarmoq muammolarini aniqlash.</p>
+            <div class="blog-card-footer"><span>📅 18 Mart</span><span>⏱️ 13 min</span><span>👁️ 710</span></div>
+          </div>
+        </a>
+
+        <!-- Card 12 -->
+        <a href="article.html" class="blog-card" data-cat="web" data-search="HTTPS SSL TLS sertifikat web xavfsizlik">
+          <div class="blog-card-image"><div class="bg" style="background:linear-gradient(135deg,#0d2a1f,#0a2040);">🔏</div></div>
+          <div class="blog-card-body">
+            <div class="tag tag-blue">Web</div>
+            <h3>HTTPS va SSL/TLS — qanday ishlaydi?</h3>
+            <p>Veb xavfsizlik sertifikatlari, shifrlash va HTTPS protokoli haqida.</p>
+            <div class="blog-card-footer"><span>📅 15 Mart</span><span>⏱️ 9 min</span><span>👁️ 620</span></div>
+          </div>
+        </a>
+      </div>
+
+      <div class="load-more-wrap">
+        <button class="btn btn-secondary" id="load-more-btn">📄 Ko'proq maqolalar yuklash</button>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="blog-newsletter">
+        <div style="font-size:2.5rem;margin-bottom:var(--space-md);">📬</div>
+        <h3>Yangi maqolalar haqida xabar oling</h3>
+        <p>Email manzilingizni qoldiring va har hafta eng yaxshi maqolalar sizga yuborilsin.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="email@example.com">
+          <button class="btn btn-primary">Obuna bo'lish</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
+          <div class="footer-social"><a href="#">📱</a><a href="#">🎬</a><a href="#">💻</a><a href="#">📸</a></div>
+        </div>
+        <div class="footer-col"><h4>Sahifalar</h4><ul><li><a href="index.html">Bosh sahifa</a></li><li><a href="courses.html">Kurslar</a></li><li><a href="blog.html">Blog</a></li><li><a href="tools.html">Asboblar</a></li></ul></div>
+        <div class="footer-col"><h4>Amaliyot</h4><ul><li><a href="ctf.html">CTF</a></li><li><a href="games.html">O'yinlar</a></li><li><a href="compiler.html">Kod yozish</a></li><li><a href="quiz.html">Viktorina</a></li></ul></div>
+        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="#">Telegram: @HunterEdu_uz</a></li><li><a href="#">Email: info@HunterEdu.uz</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
+        <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Blog filter & search
+    document.querySelectorAll('.blog-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.blog-cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.blog-card').forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    document.getElementById('blog-search').addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      document.querySelectorAll('.blog-card').forEach(card => {
+        const text = (card.dataset.search || '').toLowerCase() + ' ' + card.textContent.toLowerCase();
+        card.style.display = text.includes(q) ? '' : 'none';
+      });
+    });
+
+    document.getElementById('load-more-btn').addEventListener('click', function() {
+      this.textContent = '✅ Barcha maqolalar yuklandi!';
+      this.disabled = true;
+      this.style.opacity = '0.5';
+    });
+
+    // Newsletter
+    document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const input = this.querySelector('input');
+      if(input.value) {
+        input.value = '';
+        alert('✅ Obuna muvaffaqiyatli! Rahmat!');
+      }
+    });
+  </script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/page-transition.js"></script>
+</body>
+</html>

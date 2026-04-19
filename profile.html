@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HunterEdu.uz — Shaxsiy kabinet. Kurslaringiz, statistikangiz va profil sozlamalari.">
+  <title>Shaxsiy Kabinet — HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        Hunter<span>Edu</span>
+      </a>
+            <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="forum.html">Forum</a>
+      </div>
+      <div class="nav-actions">
+        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
+          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
+        </button>
+        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🇬🇧 EN</button>
+        <a href="profile.html" class="btn btn-ghost btn-sm nav-auth-btn" style="border-color:var(--accent-green);color:var(--accent-green);">👤 Profil</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menyuni ochish">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Section -->
+  <section class="section" style="padding-top:calc(var(--nav-height) + var(--space-3xl));">
+    <div class="container" style="max-width:900px;">
+
+      <!-- Profile Header Card -->
+      <div class="card" style="padding:var(--space-2xl);margin-bottom:var(--space-xl);">
+        <div class="profile-header">
+          <div class="avatar avatar-xl profile-avatar" style="margin:0 auto var(--space-md);">
+            <span class="profile-avatar-letter">F</span>
+          </div>
+          <h2 class="profile-name">Foydalanuvchi</h2>
+          <p class="profile-email" style="color:var(--text-tertiary);margin-bottom:0;">email@misol.uz</p>
+          <p style="font-size:0.85rem;color:var(--text-tertiary);margin-bottom:0;">
+            📅 A'zo bo'lgan sana: <span class="profile-join-date">—</span>
+          </p>
+
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <div class="profile-stat-num">3</div>
+              <div class="profile-stat-label">Tugatilgan kurslar</div>
+            </div>
+            <div class="profile-stat">
+              <div class="profile-stat-num">12</div>
+              <div class="profile-stat-label">Forum postlari</div>
+            </div>
+            <div class="profile-stat">
+              <div class="profile-stat-num">⭐ 4.8</div>
+              <div class="profile-stat-label">Reyting</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs" style="max-width:400px;margin-bottom:var(--space-xl);">
+        <button class="tab active" onclick="switchProfileTab('courses-tab', this)">📚 Kurslarim</button>
+        <button class="tab" onclick="switchProfileTab('settings-tab', this)">⚙️ Sozlamalar</button>
+      </div>
+
+      <!-- My Courses Tab -->
+      <div class="profile-tab active" id="courses-tab">
+        <div class="grid grid-2">
+          <!-- Enrolled Course 1 -->
+          <div class="card" style="position:relative;">
+            <div style="display:flex;gap:var(--space-md);align-items:center;margin-bottom:var(--space-md);">
+              <div style="width:60px;height:60px;background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;">🐍</div>
+              <div>
+                <h4 style="font-size:1rem;margin-bottom:4px;">Python Dasturlash Asoslari</h4>
+                <span class="card-level beginner" style="font-size:0.7rem;">🟢 Boshlang'ich</span>
+              </div>
+            </div>
+            <div style="margin-bottom:var(--space-sm);">
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-tertiary);margin-bottom:6px;">
+                <span>Taraqqiyot</span>
+                <span>8/15 dars</span>
+              </div>
+              <div style="width:100%;height:6px;background:var(--bg-tertiary);border-radius:var(--radius-full);overflow:hidden;">
+                <div style="width:53%;height:100%;background:linear-gradient(90deg,var(--accent-green),var(--accent-blue));border-radius:var(--radius-full);transition:width 1s ease;"></div>
+              </div>
+            </div>
+            <a href="courses.html" class="btn btn-ghost btn-sm" style="width:100%;">Davom ettirish →</a>
+          </div>
+
+          <!-- Enrolled Course 2 -->
+          <div class="card" style="position:relative;">
+            <div style="display:flex;gap:var(--space-md);align-items:center;margin-bottom:var(--space-md);">
+              <div style="width:60px;height:60px;background:linear-gradient(135deg,#0f3460,#16213e);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;">🔐</div>
+              <div>
+                <h4 style="font-size:1rem;margin-bottom:4px;">Kiberxavfsizlik Asoslari</h4>
+                <span class="card-level beginner" style="font-size:0.7rem;">🟢 Boshlang'ich</span>
+              </div>
+            </div>
+            <div style="margin-bottom:var(--space-sm);">
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-tertiary);margin-bottom:6px;">
+                <span>Taraqqiyot</span>
+                <span>12/12 dars ✅</span>
+              </div>
+              <div style="width:100%;height:6px;background:var(--bg-tertiary);border-radius:var(--radius-full);overflow:hidden;">
+                <div style="width:100%;height:100%;background:linear-gradient(90deg,var(--accent-green),var(--accent-blue));border-radius:var(--radius-full);"></div>
+              </div>
+            </div>
+            <div class="btn btn-ghost btn-sm" style="width:100%;background:rgba(0,255,136,0.08);color:var(--accent-green);border-color:var(--accent-green);">✅ Tugatildi</div>
+          </div>
+
+          <!-- Enrolled Course 3 -->
+          <div class="card" style="position:relative;">
+            <div style="display:flex;gap:var(--space-md);align-items:center;margin-bottom:var(--space-md);">
+              <div style="width:60px;height:60px;background:linear-gradient(135deg,#1b1b2f,#162447);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;">🐧</div>
+              <div>
+                <h4 style="font-size:1rem;margin-bottom:4px;">Kali Linux Qo'llanmasi</h4>
+                <span class="card-level intermediate" style="font-size:0.7rem;">🔵 O'rta</span>
+              </div>
+            </div>
+            <div style="margin-bottom:var(--space-sm);">
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-tertiary);margin-bottom:6px;">
+                <span>Taraqqiyot</span>
+                <span>3/18 dars</span>
+              </div>
+              <div style="width:100%;height:6px;background:var(--bg-tertiary);border-radius:var(--radius-full);overflow:hidden;">
+                <div style="width:17%;height:100%;background:linear-gradient(90deg,var(--accent-green),var(--accent-blue));border-radius:var(--radius-full);transition:width 1s ease;"></div>
+              </div>
+            </div>
+            <a href="courses.html" class="btn btn-ghost btn-sm" style="width:100%;">Davom ettirish →</a>
+          </div>
+
+          <!-- Add Course Card -->
+          <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:200px;border-style:dashed;cursor:pointer;" onclick="window.location.href='courses.html'">
+            <div style="text-align:center;">
+              <div style="font-size:2.5rem;margin-bottom:var(--space-sm);opacity:0.4;">➕</div>
+              <p style="color:var(--text-tertiary);margin-bottom:0;">Yangi kurs qo'shish</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div class="profile-tab" id="settings-tab" style="display:none;">
+        <div class="card" style="padding:var(--space-2xl);max-width:600px;">
+          <h3 style="margin-bottom:var(--space-xl);">⚙️ Profil sozlamalari</h3>
+
+          <form id="settings-form" onsubmit="event.preventDefault(); showToast('Sozlamalar saqlandi! ✅');">
+            <div class="form-group">
+              <label class="form-label">👤 Ismingiz</label>
+              <input type="text" class="form-input" id="settings-name" placeholder="Ismingiz">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">📧 Email</label>
+              <input type="email" class="form-input" id="settings-email" placeholder="email@misol.uz" disabled style="opacity:0.6;">
+              <small style="color:var(--text-tertiary);font-size:0.8rem;">Emailni o'zgartirib bo'lmaydi</small>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">📝 Bio</label>
+              <textarea class="form-input" id="settings-bio" placeholder="O'zingiz haqingizda qisqacha..." rows="3"></textarea>
+            </div>
+
+            <div class="glow-line" style="margin:var(--space-xl) 0;"></div>
+
+            <h4 style="margin-bottom:var(--space-md);">🔒 Parolni o'zgartirish</h4>
+
+            <div class="form-group">
+              <label class="form-label">Joriy parol</label>
+              <input type="password" class="form-input" placeholder="Hozirgi parolingiz">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Yangi parol</label>
+              <input type="password" class="form-input" placeholder="Yangi parol (kamida 6 belgi)">
+            </div>
+
+            <div style="display:flex;gap:var(--space-md);flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">💾 Saqlash</button>
+              <button type="button" class="btn btn-ghost" style="border-color:var(--accent-red);color:var(--accent-red);" onclick="if(confirm('Rostdan chiqmoqchimisiz?')) { logout(); }">
+                🚪 Chiqish
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+            Hunter<span>Edu</span>
+          </a>
+          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
+          <div class="footer-social">
+            <a href="#">📱</a><a href="#">🎬</a><a href="#">💻</a><a href="#">📸</a>
+          </div>
+        </div>
+                <div class="footer-col">
+          <h4>Sahifalar</h4>
+          <ul>
+            <li><a href="courses.html">Kurslar</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="tools.html">Asboblar</a></li>
+            <li><a href="games.html">O'yinlar</a></li>
+            <li><a href="career.html">Kasb xaritasi</a></li>
+            <li><a href="quiz.html">Viktorina</a></li>
+          </ul>
+        </div>
+                <div class="footer-col">
+          <h4>Amaliyot</h4>
+          <ul>
+            <li><a href="ctf.html">CTF Mashqlar</a></li>
+            <li><a href="compiler.html">Kod yozish</a></li>
+            <li><a href="terminal.html">Terminal</a></li>
+            <li><a href="forum.html">Forum</a></li>
+            <li><a href="leaderboard.html">Reyting</a></li>
+            <li><a href="community.html">Hamjamiyat</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Aloqa</h4>
+          <ul>
+            <li><a href="#">Telegram: @HunterEdu_uz</a></li>
+            <li><a href="#">Email: info@HunterEdu.uz</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
+        <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/achievements.js"></script>
+  <script>
+    // Profile tab switching
+    function switchProfileTab(tabId, btn) {
+      document.querySelectorAll('.profile-tab').forEach(t => t.style.display = 'none');
+      document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(tabId).style.display = 'block';
+      btn.classList.add('active');
+    }
+
+    // Populate settings form with current user data
+    const user = JSON.parse(localStorage.getItem('HunterEdu_session') || 'null');
+    if (user) {
+      const nameInput = document.getElementById('settings-name');
+      const emailInput = document.getElementById('settings-email');
+      if (nameInput) nameInput.value = user.name || '';
+      if (emailInput) emailInput.value = user.email || '';
+    } else {
+      // Redirect to login if not authenticated
+      // window.location.href = 'login.html';
+    }
+  </script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/page-transition.js"></script>
+</body>
+</html>

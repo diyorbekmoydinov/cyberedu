@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HunterEdu.uz Peshqadamlar Doskasi — Eng faol o'quvchilar reytingi, yutuqlar va sertifikatlar.">
+  <title>Reyting va Yutuqlar — HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  <style>
+    .leaderboard-row { transition: all var(--transition-fast); }
+    .leaderboard-row:hover { background: rgba(0,255,136,0.03) !important; }
+    .leaderboard-row.current-user { animation: glow 3s ease infinite; }
+    .xp-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: var(--space-2xl); text-align: center; position: relative; overflow: hidden; }
+    .xp-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent-green), var(--accent-blue), var(--accent-purple)); }
+    .xp-big { font-family: var(--font-mono); font-size: 3.5rem; font-weight: 900; background: linear-gradient(135deg, var(--accent-green), var(--accent-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-md); }
+    .badge-card { transition: all var(--transition-normal); }
+    .badge-card.earned:hover { transform: translateY(-4px); box-shadow: var(--shadow-glow-green); }
+    .cert-card { cursor: pointer; transition: all var(--transition-normal); }
+    .cert-card:hover { transform: translateY(-3px); border-color: var(--accent-green); box-shadow: var(--shadow-glow-green); }
+    .tabs-container { margin-bottom: var(--space-2xl); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    @media (max-width: 768px) {
+      .leaderboard-row { grid-template-columns: 40px 36px 1fr 80px !important; }
+      .leaderboard-row > div:nth-child(5), .leaderboard-row > div:nth-child(6) { display: none; }
+      .xp-big { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+            <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="forum.html">Forum</a>
+      </div>
+      <div class="nav-actions">
+        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
+          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
+        </button>
+        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🇬🇧 EN</button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menyu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>🏆</span> Reyting va Yutuqlar</div>
+      <h1>Peshqadamlar <span class="text-gradient">Doskasi</span></h1>
+      <p style="max-width:650px;margin:var(--space-md) auto 0;">XP yig'ing, darajangizni oshiring va sertifikatlar oling!</p>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+
+      <!-- Your XP Card -->
+      <div class="xp-card" style="margin-bottom:var(--space-2xl);">
+        <div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:var(--space-xl);align-items:center;">
+          <div>
+            <div class="xp-big xp-display">0 XP</div>
+            <div class="xp-level-num" style="color:var(--text-tertiary);margin-top:var(--space-xs);">Daraja 1</div>
+          </div>
+          <div>
+            <div class="level-display" style="font-size:1.3rem;font-weight:700;margin-bottom:var(--space-sm);">🐣 Yangi</div>
+            <div style="width:100%;height:10px;background:var(--bg-tertiary);border-radius:var(--radius-full);overflow:hidden;">
+              <div class="xp-progress-bar" style="height:100%;width:0%;border-radius:var(--radius-full);transition:width 1s ease;"></div>
+            </div>
+            <div class="xp-next-level" style="font-size:0.8rem;color:var(--text-tertiary);margin-top:var(--space-xs);">Keyingi daraja: 100 XP</div>
+          </div>
+          <div>
+            <div style="font-size:2rem;margin-bottom:var(--space-xs);">🏅</div>
+            <div style="font-size:0.85rem;color:var(--text-tertiary);" id="badges-count">0 yutuq</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs-container">
+        <div class="tabs" style="max-width:500px;">
+          <button class="tab active" onclick="switchTab('leaderboard-tab', this)">🏆 Reyting</button>
+          <button class="tab" onclick="switchTab('badges-tab', this)">🏅 Yutuqlar</button>
+          <button class="tab" onclick="switchTab('certs-tab', this)">📜 Sertifikatlar</button>
+        </div>
+      </div>
+
+      <!-- Leaderboard Tab -->
+      <div class="tab-content active" id="leaderboard-tab">
+        <div class="card" style="padding:0;overflow:hidden;">
+          <!-- Table Header -->
+          <div style="display:grid;grid-template-columns:60px 48px 1fr 100px 100px 80px;align-items:center;padding:var(--space-md) var(--space-lg);background:var(--bg-tertiary);border-bottom:1px solid var(--border-color);">
+            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);text-align:center;">O'rin</div>
+            <div></div>
+            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);">Ism</div>
+            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);">XP</div>
+            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);">Daraja</div>
+            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);text-align:center;">Yutuqlar</div>
+          </div>
+          <!-- Rows -->
+          <div id="leaderboard-table">
+            <!-- Rendered by achievements.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Badges Tab -->
+      <div class="tab-content" id="badges-tab">
+        <div style="margin-bottom:var(--space-xl);">
+          <h3 style="margin-bottom:var(--space-sm);">🏅 Yutuqlar (Badges)</h3>
+          <p style="color:var(--text-secondary);font-size:0.95rem;">Mashqlar ishlang, kurslar tugatang va forumda faol bo'ling — har biri uchun maxsus yutuqlar oling!</p>
+        </div>
+        <div class="badges-grid" id="badges-grid">
+          <!-- Rendered by achievements.js -->
+        </div>
+      </div>
+
+      <!-- Certificates Tab -->
+      <div class="tab-content" id="certs-tab">
+        <div style="margin-bottom:var(--space-xl);">
+          <h3 style="margin-bottom:var(--space-sm);">📜 Sertifikatlar</h3>
+          <p style="color:var(--text-secondary);font-size:0.95rem;">Kursni to'liq tugatganingizda avtomatik sertifikat generatsiya qilinadi.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card cert-card" onclick="generateCertificate('Python Dasturlash Asoslari')">
+            <div style="text-align:center;">
+              <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">📜</div>
+              <h4 style="font-size:0.95rem;margin-bottom:4px;">Python Dasturlash Asoslari</h4>
+              <p style="font-size:0.8rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">15 dars tugatildi</p>
+              <span class="btn btn-primary btn-sm" style="width:100%;">🎓 Sertifikat olish</span>
+            </div>
+          </div>
+
+          <div class="card cert-card" onclick="generateCertificate('Kiberxavfsizlik Asoslari')">
+            <div style="text-align:center;">
+              <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">📜</div>
+              <h4 style="font-size:0.95rem;margin-bottom:4px;">Kiberxavfsizlik Asoslari</h4>
+              <p style="font-size:0.8rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">12 dars tugatildi</p>
+              <span class="btn btn-primary btn-sm" style="width:100%;">🎓 Sertifikat olish</span>
+            </div>
+          </div>
+
+          <div class="card cert-card" onclick="generateCertificate('Kali Linux Qo\\'llanmasi')">
+            <div style="text-align:center;">
+              <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">📜</div>
+              <h4 style="font-size:0.95rem;margin-bottom:4px;">Kali Linux Qo'llanmasi</h4>
+              <p style="font-size:0.8rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">18 dars tugatildi</p>
+              <span class="btn btn-primary btn-sm" style="width:100%;">🎓 Sertifikat olish</span>
+            </div>
+          </div>
+
+          <div class="card cert-card" onclick="generateCertificate('Tarmoq Xavfsizligi')">
+            <div style="text-align:center;">
+              <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">📜</div>
+              <h4 style="font-size:0.95rem;margin-bottom:4px;">Tarmoq Xavfsizligi</h4>
+              <p style="font-size:0.8rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">14 dars tugatildi</p>
+              <span class="btn btn-primary btn-sm" style="width:100%;">🎓 Sertifikat olish</span>
+            </div>
+          </div>
+
+          <div class="card cert-card" onclick="generateCertificate('Etik Xakerlik Kursi')">
+            <div style="text-align:center;">
+              <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">📜</div>
+              <h4 style="font-size:0.95rem;margin-bottom:4px;">Etik Xakerlik Kursi</h4>
+              <p style="font-size:0.8rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">22 dars tugatildi</p>
+              <span class="btn btn-primary btn-sm" style="width:100%;">🎓 Sertifikat olish</span>
+            </div>
+          </div>
+
+          <div class="card cert-card" onclick="generateCertificate('Web Dasturlash Asoslari')">
+            <div style="text-align:center;">
+              <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">📜</div>
+              <h4 style="font-size:0.95rem;margin-bottom:4px;">Web Dasturlash Asoslari</h4>
+              <p style="font-size:0.8rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">20 dars tugatildi</p>
+              <span class="btn btn-primary btn-sm" style="width:100%;">🎓 Sertifikat olish</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Certificate Modal -->
+  <div class="modal-overlay" id="certificate-modal">
+    <div class="modal" style="max-width:900px;padding:var(--space-lg);">
+      <div class="modal-header">
+        <h3>🎓 Sertifikatingiz</h3>
+        <button class="modal-close" onclick="closeModal('certificate-modal')">✕</button>
+      </div>
+      <div id="certificate-display" style="display:flex;justify-content:center;overflow:auto;"></div>
+      <div style="margin-top:var(--space-lg);text-align:center;">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Chop etish / PDF saqlash</button>
+        <button class="btn btn-ghost" onclick="closeModal('certificate-modal')" style="margin-left:var(--space-sm);">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
+          <div class="footer-social"><a href="#">📱</a><a href="#">🎬</a><a href="#">💻</a><a href="#">📸</a></div>
+        </div>
+                <div class="footer-col">
+          <h4>Sahifalar</h4>
+          <ul>
+            <li><a href="courses.html">Kurslar</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="tools.html">Asboblar</a></li>
+            <li><a href="games.html">O'yinlar</a></li>
+            <li><a href="career.html">Kasb xaritasi</a></li>
+            <li><a href="quiz.html">Viktorina</a></li>
+          </ul>
+        </div>
+        <div class="footer-col"><h4>Hamjamiyat</h4><ul><li><a href="forum.html">Forum</a></li><li><a href="leaderboard.html">Reyting</a></li><li><a href="login.html">Kirish</a></li></ul></div>
+        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="#">Telegram: @HunterEdu_uz</a></li><li><a href="#">Email: info@HunterEdu.uz</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
+        <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/achievements.js"></script>
+  <script>
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(tabId)?.classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Update badges count
+    const badges = JSON.parse(localStorage.getItem('HunterEdu_badges') || '[]');
+    const bc = document.getElementById('badges-count');
+    if (bc) bc.textContent = badges.length + ' yutuq';
+  </script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/page-transition.js"></script>
+</body>
+</html>

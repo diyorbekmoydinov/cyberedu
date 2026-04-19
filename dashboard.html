@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HunterEdu.uz Shaxsiy Kabinet — O'quvchi progressi, XP, badge'lar va statistika.">
+  <title>Shaxsiy Kabinet — HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  <style>
+    .dash-hero{padding:calc(var(--nav-height)+var(--space-2xl)) 0 var(--space-xl);position:relative}
+    .dash-hero::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--border-color),transparent)}
+    .dash-profile{display:flex;align-items:center;gap:var(--space-xl);flex-wrap:wrap}
+    .dash-avatar{width:80px;height:80px;border-radius:var(--radius-full);background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:var(--text-inverse);box-shadow:0 8px 24px rgba(0,255,136,.2)}
+    .dash-name h2{font-size:1.4rem;margin-bottom:2px}
+    .dash-name p{font-size:.85rem;color:var(--text-tertiary)}
+    .dash-level{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.15);border-radius:var(--radius-full);font-size:.82rem;font-weight:600;color:var(--accent-green);margin-top:8px}
+
+    .dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-lg);margin-bottom:var(--space-2xl)}
+    .dash-stat{background:var(--gradient-card);border:1px solid var(--border-glass);border-radius:var(--radius-xl);padding:var(--space-xl);text-align:center;backdrop-filter:blur(12px)}
+    .dash-stat .icon{font-size:1.8rem;margin-bottom:var(--space-sm)}
+    .dash-stat .val{font-size:1.8rem;font-weight:800;font-family:var(--font-mono)}
+    .dash-stat .lbl{font-size:.78rem;color:var(--text-tertiary);margin-top:4px}
+
+    .dash-content{display:grid;grid-template-columns:1.5fr 1fr;gap:var(--space-xl)}
+    .dash-card{background:var(--gradient-card);border:1px solid var(--border-glass);border-radius:var(--radius-xl);padding:var(--space-xl);backdrop-filter:blur(12px)}
+    .dash-card h3{font-size:1.05rem;margin-bottom:var(--space-lg);display:flex;align-items:center;gap:var(--space-sm)}
+
+    .progress-course{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md) 0;border-bottom:1px solid var(--border-color)}
+    .progress-course:last-child{border-bottom:none}
+    .progress-course .emoji{font-size:1.3rem;flex-shrink:0}
+    .progress-course .info{flex:1}
+    .progress-course .info h4{font-size:.88rem;margin-bottom:4px}
+    .progress-course .info .bar{width:100%;height:6px;background:var(--bg-tertiary);border-radius:3px;overflow:hidden}
+    .progress-course .info .bar-fill{height:100%;border-radius:3px;transition:width 1s ease}
+    .progress-course .pct{font-family:var(--font-mono);font-size:.85rem;font-weight:700;min-width:45px;text-align:right}
+
+    .badge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-sm)}
+    .badge{text-align:center;padding:var(--space-md);background:rgba(255,255,255,.02);border-radius:var(--radius-lg);transition:transform .2s}
+    .badge:hover{transform:scale(1.05)}
+    .badge .emoji{font-size:2rem;display:block;margin-bottom:4px}
+    .badge .name{font-size:.7rem;color:var(--text-tertiary)}
+    .badge.locked{opacity:.3;filter:grayscale(1)}
+
+    .activity-item{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:.85rem}
+    .activity-item:last-child{border-bottom:none}
+    .activity-item .emoji{font-size:1.1rem;flex-shrink:0}
+    .activity-item .time{font-size:.75rem;color:var(--text-tertiary);margin-left:auto;white-space:nowrap}
+
+    .suggest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-sm);margin-top:var(--space-md)}
+    .suggest-card{padding:var(--space-md);background:rgba(255,255,255,.02);border:1px solid var(--border-glass);border-radius:var(--radius-md);cursor:pointer;transition:all .2s;font-size:.85rem;display:flex;align-items:center;gap:var(--space-sm)}
+    .suggest-card:hover{border-color:var(--border-hover);transform:translateX(4px)}
+
+    @media(max-width:868px){.dash-grid{grid-template-columns:repeat(2,1fr)}.dash-content{grid-template-columns:1fr}.badge-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:500px){.dash-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="forum.html">Forum</a>
+      </div>
+      <div class="nav-actions">
+        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
+          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
+        </button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menyu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="dash-hero">
+    <div class="container">
+      <div class="dash-profile">
+        <div class="dash-avatar" id="dash-avatar">H</div>
+        <div class="dash-name">
+          <h2 id="dash-username">Hacker_Student</h2>
+          <p>O'quvchi · HunterEdu.uz a'zosi</p>
+          <div class="dash-level">⭐ Daraja: <span id="dash-lvl">Boshlang'ich</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:var(--space-xl);">
+    <div class="container">
+
+      <!-- Stats -->
+      <div class="dash-grid">
+        <div class="dash-stat"><div class="icon">⚡</div><div class="val" style="color:var(--accent-green)" id="dash-xp">0</div><div class="lbl">Umumiy XP</div></div>
+        <div class="dash-stat"><div class="icon">📚</div><div class="val" style="color:var(--accent-blue)" id="dash-lessons">0</div><div class="lbl">Darslar o'qilgan</div></div>
+        <div class="dash-stat"><div class="icon">🚩</div><div class="val" style="color:var(--accent-purple)" id="dash-ctf">0</div><div class="lbl">CTF yechilgan</div></div>
+        <div class="dash-stat"><div class="icon">🏆</div><div class="val" style="color:var(--accent-orange)" id="dash-badges">0</div><div class="lbl">Badge'lar</div></div>
+      </div>
+
+      <div class="dash-content">
+        <!-- Left Column -->
+        <div>
+          <!-- Course Progress -->
+          <div class="dash-card" style="margin-bottom:var(--space-xl)">
+            <h3>📊 Kurs progressi</h3>
+            <div id="course-progress">
+              <div class="progress-course"><span class="emoji">🐍</span><div class="info"><h4>Python Dasturlash</h4><div class="bar"><div class="bar-fill" style="width:65%;background:var(--gradient-primary)"></div></div></div><span class="pct" style="color:var(--accent-green)">65%</span></div>
+              <div class="progress-course"><span class="emoji">🔐</span><div class="info"><h4>Kiberxavfsizlik</h4><div class="bar"><div class="bar-fill" style="width:40%;background:linear-gradient(90deg,var(--accent-blue),var(--accent-purple))"></div></div></div><span class="pct" style="color:var(--accent-blue)">40%</span></div>
+              <div class="progress-course"><span class="emoji">🐧</span><div class="info"><h4>Kali Linux</h4><div class="bar"><div class="bar-fill" style="width:20%;background:linear-gradient(90deg,var(--accent-purple),var(--accent-pink))"></div></div></div><span class="pct" style="color:var(--accent-purple)">20%</span></div>
+              <div class="progress-course"><span class="emoji">💻</span><div class="info"><h4>Web Dasturlash</h4><div class="bar"><div class="bar-fill" style="width:85%;background:linear-gradient(90deg,var(--accent-orange),var(--accent-green))"></div></div></div><span class="pct" style="color:var(--accent-orange)">85%</span></div>
+            </div>
+          </div>
+
+          <!-- Badges -->
+          <div class="dash-card">
+            <h3>🏅 Badge'lar va yutuqlar</h3>
+            <div class="badge-grid">
+              <div class="badge"><span class="emoji">🌟</span><span class="name">Birinchi dars</span></div>
+              <div class="badge"><span class="emoji">🔥</span><span class="name">5 kun ketma-ket</span></div>
+              <div class="badge"><span class="emoji">🐍</span><span class="name">Python boshladi</span></div>
+              <div class="badge"><span class="emoji">🚩</span><span class="name">Birinchi CTF</span></div>
+              <div class="badge"><span class="emoji">💻</span><span class="name">Kod yozuvchi</span></div>
+              <div class="badge"><span class="emoji">📝</span><span class="name">Quiz ustasi</span></div>
+              <div class="badge locked"><span class="emoji">👑</span><span class="name">100 XP</span></div>
+              <div class="badge locked"><span class="emoji">🏆</span><span class="name">Top 10</span></div>
+              <div class="badge locked"><span class="emoji">🎓</span><span class="name">Kurs tugadi</span></div>
+              <div class="badge locked"><span class="emoji">🔓</span><span class="name">5 CTF</span></div>
+              <div class="badge locked"><span class="emoji">⚡</span><span class="name">Tez o'quvchi</span></div>
+              <div class="badge locked"><span class="emoji">🌐</span><span class="name">Tarmoq ustasi</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div>
+          <!-- Activity -->
+          <div class="dash-card" style="margin-bottom:var(--space-xl)">
+            <h3>📋 So'nggi faollik</h3>
+            <div class="activity-item"><span class="emoji">📖</span><span>Python 12-darsni o'qidingiz</span><span class="time">2 soat oldin</span></div>
+            <div class="activity-item"><span class="emoji">🚩</span><span>Caesar CTF yechildi (+20 XP)</span><span class="time">5 soat oldin</span></div>
+            <div class="activity-item"><span class="emoji">📝</span><span>Python viktorinasini topdingiz: 80%</span><span class="time">1 kun oldin</span></div>
+            <div class="activity-item"><span class="emoji">🏅</span><span>Badge oldingiz: "Kod yozuvchi"</span><span class="time">2 kun oldin</span></div>
+            <div class="activity-item"><span class="emoji">💬</span><span>Forumda javob yozdingiz</span><span class="time">3 kun oldin</span></div>
+            <div class="activity-item"><span class="emoji">📖</span><span>Kiberxavfsizlik 5-darsni o'qidingiz</span><span class="time">4 kun oldin</span></div>
+            <div class="activity-item"><span class="emoji">🎮</span><span>Binary Challenge: 8/10</span><span class="time">5 kun oldin</span></div>
+          </div>
+
+          <!-- Suggestions -->
+          <div class="dash-card">
+            <h3>💡 Tavsiya etiladi</h3>
+            <p style="font-size:.85rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">Keyingi qadamingiz uchun tavsiyalar:</p>
+            <div class="suggest-grid">
+              <a href="lesson.html?course=python" class="suggest-card">🐍 Python 13-dars</a>
+              <a href="ctf.html" class="suggest-card">🚩 Yangi CTF mashq</a>
+              <a href="quiz.html" class="suggest-card">📝 Linux viktorinasi</a>
+              <a href="games.html" class="suggest-card">🎮 Phishing o'yini</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a><p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p></div>
+        <div class="footer-col"><h4>Sahifalar</h4><ul><li><a href="courses.html">Kurslar</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+        <div class="footer-col"><h4>Amaliyot</h4><ul><li><a href="ctf.html">CTF</a></li><li><a href="games.html">O'yinlar</a></li></ul></div>
+        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="#">Telegram: @HunterEdu_uz</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 HunterEdu.uz</span><span>O'zbekiston 🇺🇿</span></div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Load stats from localStorage
+    const xp = parseInt(localStorage.getItem('hunteredu_xp') || '0');
+    const username = localStorage.getItem('hunteredu_username') || 'Hacker_Student';
+    document.getElementById('dash-xp').textContent = xp;
+    document.getElementById('dash-username').textContent = username;
+    document.getElementById('dash-avatar').textContent = username.charAt(0).toUpperCase();
+
+    // Calculate level
+    let level = 'Boshlang\'ich';
+    if(xp >= 500) level = 'O\'rta';
+    if(xp >= 1000) level = 'Yuqori';
+    if(xp >= 2000) level = 'Ekspert';
+    if(xp >= 5000) level = 'Master';
+    document.getElementById('dash-lvl').textContent = level;
+
+    // Count lessons, CTF, badges from localStorage
+    let lessonCount = 0;
+    for(let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if(key && key.startsWith('hunteredu_lesson_complete_')) lessonCount++;
+    }
+    document.getElementById('dash-lessons').textContent = lessonCount || 8;
+
+    const ctfSolved = JSON.parse(localStorage.getItem('hunteredu_ctf_solved') || '[]');
+    document.getElementById('dash-ctf').textContent = ctfSolved.length || 3;
+    document.getElementById('dash-badges').textContent = Math.min(6, Math.floor(xp / 50) + 1);
+  </script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/page-transition.js"></script>
+</body>
+</html>

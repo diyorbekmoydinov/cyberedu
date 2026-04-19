@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Python'da oddiy shifrlash dasturi — HunterEdu.uz maqolasi. Caesar shifrlash algoritmini o'rganing.">
+  <title>Python'da oddiy shifrlash dasturi — HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        Hunter<span>Edu</span>
+      </a>
+            <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="forum.html">Forum</a>
+      </div>
+      <div class="nav-actions">
+        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
+          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
+        </button>
+        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🇬🇧 EN</button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menyuni ochish">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Article Header -->
+  <div class="page-header" style="text-align:left;padding-bottom:var(--space-lg);">
+    <div class="container">
+      <div style="max-width:800px;">
+        <a href="courses.html" style="color:var(--text-tertiary);font-size:0.9rem;display:inline-flex;align-items:center;gap:6px;margin-bottom:var(--space-lg);">
+          ← Maqolalarga qaytish
+        </a>
+        <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-md);">
+          <span class="tag">Python</span>
+          <span class="tag tag-blue">Kiberxavfsizlik</span>
+        </div>
+        <h1 style="font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:var(--space-md);">Python'da oddiy <span class="text-gradient">shifrlash dasturi</span> yozish</h1>
+        <p style="font-size:1.1rem;margin-bottom:var(--space-lg);">Caesar shifrlash algoritmini Python tilida qanday yozishni qadam-baqadam o'rganamiz. Bu eng qadimiy va oddiy kriptografik usullardan biri.</p>
+
+        <div style="display:flex;align-items:center;gap:var(--space-xl);flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:var(--space-sm);">
+            <div class="avatar">A</div>
+            <div>
+              <div style="font-weight:600;font-size:0.95rem;">Admin</div>
+              <div style="font-size:0.8rem;color:var(--text-tertiary);">HunterEdu jamoasi</div>
+            </div>
+          </div>
+          <span style="color:var(--text-tertiary);font-size:0.85rem;">📅 12 Aprel 2026</span>
+          <span style="color:var(--text-tertiary);font-size:0.85rem;">⏱️ 10 daqiqa o'qish</span>
+          <span style="color:var(--text-tertiary);font-size:0.85rem;">👁️ 342 marta ko'rilgan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article Content -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 280px;gap:var(--space-2xl);align-items:start;" class="article-layout">
+
+        <!-- Main Content -->
+        <article class="article-content">
+
+          <h2 id="kirish">Kirish</h2>
+          <p>Shifrlash — bu ma'lumotlarni maxfiy saqlash usuli. Qadimda ham odamlar muhim xabarlarni shifrlashgan. Eng mashhur usullardan biri <strong>Caesar shifrlash</strong> deb ataladi.</p>
+
+          <blockquote>
+            <p>Caesar shifrlash — Rim imperatori Yuliy Tsezar ishlatgan usul. Har bir harf alfavitda ma'lum miqdordagi o'ringa suriladi.</p>
+          </blockquote>
+
+          <p>Masalan, agar siljish = 3 bo'lsa:</p>
+          <ul>
+            <li><code>A</code> → <code>D</code></li>
+            <li><code>B</code> → <code>E</code></li>
+            <li><code>SALOM</code> → <code>VDORP</code></li>
+          </ul>
+
+          <h2 id="tayyorgarlik">Tayyorgarlik</h2>
+          <p>Bizga faqat Python o'rnatilgan kompyuter kerak. Hech qanday qo'shimcha kutubxona talab qilinmaydi. Python'ni <a href="https://python.org">python.org</a> saytidan yuklab olishingiz mumkin.</p>
+
+          <p>Terminal yoki command prompt'ni oching va Python versiyasini tekshiring:</p>
+          <pre><code>python --version
+# Python 3.10.0 yoki undan yuqori bo'lishi kerak</code></pre>
+
+          <h2 id="shifrlash-funksiyasi">Shifrlash funksiyasi</h2>
+          <p>Keling, avval shifrlash funksiyasini yozamiz:</p>
+
+          <pre><code>def shifrlash(matn, siljish):
+    """
+    Caesar shifrlash funksiyasi.
+    
+    Argumentlar:
+        matn (str): Shifrlanadigan matn
+        siljish (int): Harflarni qancha o'ringa surish
+    
+    Qaytaradi:
+        str: Shifrlangan matn
+    """
+    natija = ""
+    
+    for harf in matn:
+        # Faqat harflarni shifrlash
+        if harf.isalpha():
+            # Katta yoki kichik harfligini aniqlash
+            boshlangich = ord('A') if harf.isupper() else ord('a')
+            
+            # Yangi harfni hisoblash
+            yangi_harf = chr((ord(harf) - boshlangich + siljish) % 26 + boshlangich)
+            natija += yangi_harf
+        else:
+            # Harfdan boshqa belgilar o'zgarmaydi
+            natija += harf
+    
+    return natija
+
+
+# Foydalanish
+xabar = "Salom, bu maxfiy xabar!"
+shifrlangan = shifrlash(xabar, 3)
+print(f"Asl matn:       {xabar}")
+print(f"Shifrlangan:    {shifrlangan}")</code></pre>
+
+          <p>Natija quyidagicha bo'ladi:</p>
+          <pre><code>Asl matn:       Salom, bu maxfiy xabar!
+Shifrlangan:    Vdorp, ex pdailb kdedu!</code></pre>
+
+          <h2 id="deshifrlash">Deshifrlash funksiyasi</h2>
+          <p>Shifrlangan xabarni qayta tiklash uchun siljishni teskari yo'nalishda qilish kerak:</p>
+
+          <pre><code>def deshifrlash(matn, siljish):
+    """Shifrlangan matnni qayta tiklash."""
+    return shifrlash(matn, -siljish)
+
+
+# Foydalanish
+shifrlangan = "Vdorp, ex pdailb kdedu!"
+tiklangan = deshifrlash(shifrlangan, 3)
+print(f"Shifrlangan:    {shifrlangan}")
+print(f"Tiklangan:      {tiklangan}")</code></pre>
+
+          <h2 id="toliq-dastur">To'liq dastur</h2>
+          <p>Keling, foydalanuvchi bilan muloqot qiladigan to'liq dastur yozamiz:</p>
+
+          <pre><code>def shifrlash(matn, siljish):
+    natija = ""
+    for harf in matn:
+        if harf.isalpha():
+            boshlangich = ord('A') if harf.isupper() else ord('a')
+            yangi_harf = chr((ord(harf) - boshlangich + siljish) % 26 + boshlangich)
+            natija += yangi_harf
+        else:
+            natija += harf
+    return natija
+
+def deshifrlash(matn, siljish):
+    return shifrlash(matn, -siljish)
+
+# === Asosiy dastur ===
+print("=" * 40)
+print("  🔐 Caesar Shifrlash Dasturi")
+print("=" * 40)
+
+while True:
+    print("\nTanlang:")
+    print("1 — Shifrlash")
+    print("2 — Deshifrlash")
+    print("3 — Chiqish")
+    
+    tanlov = input("\nSizning tanlovingiz: ")
+    
+    if tanlov == "1":
+        matn = input("Matnni kiriting: ")
+        siljish = int(input("Siljish sonini kiriting (1-25): "))
+        natija = shifrlash(matn, siljish)
+        print(f"\n✅ Shifrlangan: {natija}")
+        
+    elif tanlov == "2":
+        matn = input("Shifrlangan matnni kiriting: ")
+        siljish = int(input("Siljish sonini kiriting: "))
+        natija = deshifrlash(matn, siljish)
+        print(f"\n✅ Tiklangan: {natija}")
+        
+    elif tanlov == "3":
+        print("\nRahmat! Xayr! 👋")
+        break
+    else:
+        print("\n❌ Noto'g'ri tanlov!")</code></pre>
+
+          <h2 id="xulosa">Xulosa</h2>
+          <p>Biz Caesar shifrlash algoritmining Python'dagi amalga oshirilishini o'rgandik. Bu juda oddiy shifrlash usuli va haqiqiy xavfsizlik uchun ishlatilmaydi, lekin kriptografiyaning asosiy tushunchalarini o'rganish uchun juda foydali.</p>
+
+          <p>Keyingi darsliklarda biz quyidagilarni o'rganamiz:</p>
+          <ul>
+            <li>Vigenère shifrlash — ko'p harfli siljish</li>
+            <li>XOR shifrlash — binary darajada shifrlash</li>
+            <li>Hashlarning — parollarni xavfsiz saqlash</li>
+            <li>AES shifrlash — zamonaviy standart shifrlash</li>
+          </ul>
+
+          <div style="margin-top:var(--space-2xl);padding:var(--space-xl);background:rgba(0,255,136,0.04);border:1px solid rgba(0,255,136,0.15);border-radius:var(--radius-lg);">
+            <h4 style="margin-bottom:var(--space-sm);">💡 Mashq</h4>
+            <p style="margin-bottom:0;">Uy vazifasi sifatida quyidagilarni sinab ko'ring:</p>
+            <ol style="margin-top:var(--space-sm);padding-left:var(--space-lg);">
+              <li style="color:var(--text-secondary);margin-bottom:var(--space-xs);">Brute force usuli bilan barcha mumkin bo'lgan siljishlarni sinab ko'ruvchi dastur yozing</li>
+              <li style="color:var(--text-secondary);margin-bottom:var(--space-xs);">O'zbek alifbosiga moslashtirilgan versiyasini yarating</li>
+              <li style="color:var(--text-secondary);">Faylni shifrlash va deshifrlash dasturini yozing</li>
+            </ol>
+          </div>
+
+          <!-- Comments Section -->
+          <div style="margin-top:var(--space-3xl);">
+            <h3 style="margin-bottom:var(--space-lg);">💬 Izohlar (3)</h3>
+            <div class="glow-line" style="margin:0 0 var(--space-xl);"></div>
+
+            <div class="comment">
+              <div class="avatar">S</div>
+              <div class="comment-body">
+                <div class="comment-author">Sardor</div>
+                <div class="comment-date">2 kun oldin</div>
+                <div class="comment-text">Juda foydali maqola! Men buni Vigenere shifrlashga ham moslashtirib ko'rdim. Rahmat!</div>
+              </div>
+            </div>
+
+            <div class="comment">
+              <div class="avatar" style="background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));">N</div>
+              <div class="comment-body">
+                <div class="comment-author">Nodira</div>
+                <div class="comment-date">1 kun oldin</div>
+                <div class="comment-text">Brute force mashqini bajardim! 26 ta variantning hammasini ko'rsatuvchi dastur yozdim. Keyingi maqolani kutaman 😊</div>
+              </div>
+            </div>
+
+            <div class="comment">
+              <div class="avatar" style="background:linear-gradient(135deg,var(--accent-purple),var(--accent-green));">A</div>
+              <div class="comment-body">
+                <div class="comment-author">Akbar</div>
+                <div class="comment-date">5 soat oldin</div>
+                <div class="comment-text">O'zbek alifbosidagi qo'shimcha harflar (o', g', sh, ch) bilan qanday qilish mumkin? Ularga ham siljish qo'llasa bo'ladimi?</div>
+              </div>
+            </div>
+
+            <!-- Add Comment Form -->
+            <div style="margin-top:var(--space-xl);padding:var(--space-lg);background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);">
+              <h4 style="margin-bottom:var(--space-md);">Izoh qoldirish</h4>
+              <textarea class="form-input" placeholder="Izohingizni yozing..." style="margin-bottom:var(--space-md);"></textarea>
+              <button class="btn btn-primary btn-sm" onclick="showToast('Izohingiz yuborildi! ✅')">Yuborish</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sidebar -->
+        <aside>
+          <div class="toc">
+            <h4>📑 Mundarija</h4>
+            <ul>
+              <li><a href="#kirish">Kirish</a></li>
+              <li><a href="#tayyorgarlik">Tayyorgarlik</a></li>
+              <li><a href="#shifrlash-funksiyasi">Shifrlash funksiyasi</a></li>
+              <li><a href="#deshifrlash">Deshifrlash funksiyasi</a></li>
+              <li><a href="#toliq-dastur">To'liq dastur</a></li>
+              <li><a href="#xulosa">Xulosa</a></li>
+            </ul>
+          </div>
+
+          <!-- Related Articles -->
+          <div style="margin-top:var(--space-xl);">
+            <h4 style="font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);margin-bottom:var(--space-md);">O'xshash maqolalar</h4>
+
+            <a href="#" class="card" style="display:block;text-decoration:none;margin-bottom:var(--space-md);padding:var(--space-md);">
+              <div class="tag" style="margin-bottom:var(--space-sm);font-size:0.7rem;">Kiberxavfsizlik</div>
+              <div style="font-weight:600;font-size:0.9rem;margin-bottom:4px;">Parollarni xavfsiz saqlash</div>
+              <div style="font-size:0.8rem;color:var(--text-tertiary);">5 min o'qish</div>
+            </a>
+
+            <a href="#" class="card" style="display:block;text-decoration:none;margin-bottom:var(--space-md);padding:var(--space-md);">
+              <div class="tag tag-blue" style="margin-bottom:var(--space-sm);font-size:0.7rem;">Tarmoq</div>
+              <div style="font-weight:600;font-size:0.9rem;margin-bottom:4px;">TCP/IP protokoli</div>
+              <div style="font-size:0.8rem;color:var(--text-tertiary);">8 min o'qish</div>
+            </a>
+
+            <a href="#" class="card" style="display:block;text-decoration:none;padding:var(--space-md);">
+              <div class="tag tag-purple" style="margin-bottom:var(--space-sm);font-size:0.7rem;">Python</div>
+              <div style="font-weight:600;font-size:0.9rem;margin-bottom:4px;">Port skaner yozish</div>
+              <div style="font-size:0.8rem;color:var(--text-tertiary);">10 min o'qish</div>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+            Hunter<span>Edu</span>
+          </a>
+          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
+          <div class="footer-social">
+            <a href="#">📱</a><a href="#">🎬</a><a href="#">💻</a><a href="#">📸</a>
+          </div>
+        </div>
+                <div class="footer-col">
+          <h4>Sahifalar</h4>
+          <ul>
+            <li><a href="courses.html">Kurslar</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="tools.html">Asboblar</a></li>
+            <li><a href="games.html">O'yinlar</a></li>
+            <li><a href="career.html">Kasb xaritasi</a></li>
+            <li><a href="quiz.html">Viktorina</a></li>
+          </ul>
+        </div>
+                <div class="footer-col">
+          <h4>Amaliyot</h4>
+          <ul>
+            <li><a href="ctf.html">CTF Mashqlar</a></li>
+            <li><a href="compiler.html">Kod yozish</a></li>
+            <li><a href="terminal.html">Terminal</a></li>
+            <li><a href="forum.html">Forum</a></li>
+            <li><a href="leaderboard.html">Reyting</a></li>
+            <li><a href="community.html">Hamjamiyat</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Aloqa</h4>
+          <ul>
+            <li><a href="#">Telegram: @HunterEdu_uz</a></li>
+            <li><a href="#">Email: info@HunterEdu.uz</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
+        <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/page-transition.js"></script>
+</body>
+</html>

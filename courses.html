@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HunterEdu.uz kurslar sahifasi — Python, Kiberxavfsizlik, Kali Linux, Tarmoq xavfsizligi va boshqa bepul kurslar.">
+  <title>Kurslar — HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        Hunter<span>Edu</span>
+      </a>
+            <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html" class="active">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="forum.html">Forum</a>
+      </div>
+      <div class="nav-actions">
+        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
+          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
+        </button>
+        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🇬🇧 EN</button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menyuni ochish">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);">
+        <span>📚</span> Ta'lim kurslari
+      </div>
+      <h1>Barcha <span class="text-gradient">Kurslar</span></h1>
+      <p style="max-width:600px;margin:var(--space-md) auto 0;">O'zbek tilida dasturlash va kiberxavfsizlik kurslarini bepul o'rganing</p>
+
+      <div class="flex-between page-header-controls" style="margin-top:var(--space-2xl);flex-wrap:wrap;gap:var(--space-md);">
+        <!-- Search -->
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Kurslarni qidirish..." autocomplete="off">
+        </div>
+
+        <!-- Filter -->
+        <div class="filter-bar" style="margin-bottom:0; flex-wrap:wrap; display:flex; gap:10px;">
+          <button class="filter-btn active" data-filter="all">Barchasi</button>
+          <button class="filter-btn" data-filter="python">🐍 Python</button>
+          <button class="filter-btn" data-filter="javascript">⚡ JavaScript</button>
+          <button class="filter-btn" data-filter="cpp">⚙️ C++</button>
+          <button class="filter-btn" data-filter="java">☕ Java</button>
+          <button class="filter-btn" data-filter="go">🐹 Go</button>
+          <button class="filter-btn" data-filter="kiberxavfsizlik">🔐 Kiberxavfsizlik</button>
+          <button class="filter-btn" data-filter="linux">🐧 Linux</button>
+          <button class="filter-btn" data-filter="tarmoq">🌐 Tarmoq</button>
+          <button class="filter-btn" data-filter="web">💻 Web</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* === PREMIUM CARD ANIMATIONS === */
+    @keyframes floatIcon { 
+      0%,100%{transform:translateY(0) scale(1) rotate(0deg)} 
+      25%{transform:translateY(-8px) scale(1.03) rotate(1deg)}
+      75%{transform:translateY(-4px) scale(1.01) rotate(-1deg)}
+    }
+    @keyframes rotateOrbit { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+    @keyframes pulseAura {
+      0%,100%{opacity:0.4;transform:scale(1)}
+      50%{opacity:0.8;transform:scale(1.15)}
+    }
+    @keyframes gradientShift {
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    @keyframes holoSweep {
+      0%{transform:translateX(-100%) rotate(25deg)}
+      100%{transform:translateX(200%) rotate(25deg)}
+    }
+    @keyframes fadeInUp {
+      from{opacity:0;transform:translateY(30px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes twinkle {
+      0%,100%{opacity:0.2;transform:scale(0.8)}
+      50%{opacity:1;transform:scale(1.2)}
+    }
+
+    /* Card entrance animation */
+    .course-card {
+      animation: fadeInUp 0.6s ease both;
+      transition: transform 0.4s cubic-bezier(.25,.46,.45,.94), box-shadow 0.4s ease;
+    }
+    .course-card:nth-child(1){animation-delay:0s}
+    .course-card:nth-child(2){animation-delay:0.08s}
+    .course-card:nth-child(3){animation-delay:0.16s}
+    .course-card:nth-child(4){animation-delay:0.24s}
+    .course-card:nth-child(5){animation-delay:0.32s}
+    .course-card:nth-child(6){animation-delay:0.40s}
+    .course-card:nth-child(7){animation-delay:0.48s}
+    .course-card:nth-child(8){animation-delay:0.56s}
+    .course-card:nth-child(9){animation-delay:0.64s}
+    .course-card:nth-child(10){animation-delay:0.72s}
+    .course-card:nth-child(11){animation-delay:0.80s}
+    .course-card:nth-child(12){animation-delay:0.88s}
+    .course-card:nth-child(13){animation-delay:0.96s}
+
+    /* 3D Hover Effect */
+    .course-card:hover {
+      transform: perspective(800px) rotateX(2deg) rotateY(-3deg) translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(0,255,136,0.08);
+    }
+
+    /* Icon Container */
+    .card-icon-wrap {
+      width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+      position:relative;overflow:hidden;
+      background-size:200% 200% !important;
+      animation: gradientShift 8s ease infinite;
+    }
+
+    /* Holographic light sweep on hover */
+    .card-icon-wrap::after {
+      content:'';position:absolute;top:-50%;left:0;width:60px;height:200%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);
+      transform:translateX(-100%) rotate(25deg);
+      z-index:10;pointer-events:none;
+    }
+    .course-card:hover .card-icon-wrap::after {
+      animation: holoSweep 0.8s ease forwards;
+    }
+
+    /* Emoji Icon */
+    .card-icon-emoji {
+      font-size:4rem;animation:floatIcon 5s ease-in-out infinite;
+      position:relative;z-index:3;line-height:1;
+    }
+    .course-card:hover .card-icon-emoji { 
+      animation-duration:2s; 
+      filter:drop-shadow(0 0 20px rgba(255,255,255,0.3));
+    }
+
+    /* Neon Aura glow behind emoji */
+    .card-icon-aura {
+      position:absolute;width:80px;height:80px;border-radius:50%;z-index:1;
+      animation:pulseAura 3s ease-in-out infinite;
+      filter:blur(25px);
+    }
+
+    /* Orbital Ring */
+    .card-icon-ring {
+      position:absolute;width:100px;height:100px;border-radius:50%;
+      border:1.5px solid rgba(255,255,255,0.06);
+      animation:rotateOrbit 20s linear infinite;z-index:2;
+    }
+    .course-card:hover .card-icon-ring {
+      border-color:rgba(255,255,255,0.15);
+      animation-duration:8s;
+    }
+
+    /* Second ring */
+    .card-icon-ring2 {
+      position:absolute;width:130px;height:130px;border-radius:50%;
+      border:1px dashed rgba(255,255,255,0.04);
+      animation:rotateOrbit 30s linear infinite reverse;z-index:1;
+    }
+
+    /* Floating Stars / Particles */
+    .card-star {
+      position:absolute;z-index:2;font-size:0.5rem;animation:twinkle 2s ease-in-out infinite;
+      color:rgba(255,255,255,0.4);
+    }
+    .card-star:nth-child(5){top:15%;left:12%;animation-delay:0s}
+    .card-star:nth-child(6){top:25%;right:18%;animation-delay:-0.7s;font-size:0.35rem}
+    .card-star:nth-child(7){bottom:20%;left:22%;animation-delay:-1.3s}
+    .card-star:nth-child(8){bottom:30%;right:12%;animation-delay:-0.4s;font-size:0.4rem}
+    .card-star:nth-child(9){top:50%;left:8%;animation-delay:-1.8s;font-size:0.3rem}
+
+    /* Glass border glow on cards */
+    .course-card::before {
+      content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;
+      border-radius:inherit;z-index:-1;opacity:0;transition:opacity 0.4s ease;
+      background:linear-gradient(135deg,rgba(0,255,136,0.15),transparent 40%,transparent 60%,rgba(0,180,255,0.15));
+    }
+    .course-card:hover::before { opacity:1; }
+    .course-card { position:relative; }
+  </style>
+
+  <!-- Courses Grid -->
+  <section class="section" style="padding-top:var(--space-xl);">
+    <div class="container">
+      <div class="grid grid-3" id="courses-grid">
+
+        <!-- Course 1 -->
+        <div class="card course-card" data-category="python" data-search="Python dasturlash asoslari boshlang'ich" onclick="window.location.href='lesson.html?course=python'">
+          <div class="card-image">
+            <div class="card-icon-wrap" style="background:linear-gradient(135deg,#0d2137,#0a3520,#0d2137);">
+              <div class="card-icon-aura" style="background:rgba(55,200,113,0.5)"></div>
+              <div class="card-icon-ring"></div><div class="card-icon-ring2"></div>
+              <span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span>
+              <span class="card-icon-emoji">🐍</span>
+            </div>
+            <span class="card-badge">Bepul</span>
+          </div>
+          <span class="card-level beginner">🟢 Boshlang'ich</span>
+          <h3 class="card-title">Python Dasturlash Asoslari</h3>
+          <p class="card-desc">Noldan noldan oxirigacha: o'zgaruvchilar, sikllar, funksiyalar, OOP, kutubxonalar va amaliy masalalar to'plami.</p>
+          <div class="card-meta">
+            <span>📖 30 dars</span>
+            <span>⏱️ 18 soat</span>
+            <span>👥 <span class="course-views" data-course="python">0</span></span>
+          </div>
+        </div>
+
+        <!-- Course 2 -->
+        <div class="card course-card" data-category="kiberxavfsizlik" data-search="Kiberxavfsizlik asoslari xakerlik himoya" onclick="window.location.href='lesson.html?course=kiberxavfsizlik'">
+          <div class="card-image">
+            <div class="card-icon-wrap" style="background:linear-gradient(135deg,#0a1628,#1a1040,#0a1628);">
+              <div class="card-icon-aura" style="background:rgba(0,150,255,0.5)"></div>
+              <div class="card-icon-ring"></div><div class="card-icon-ring2"></div>
+              <span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span>
+              <span class="card-icon-emoji">🔐</span>
+            </div>
+            <span class="card-badge">Bepul</span>
+          </div>
+          <span class="card-level beginner">🟢 Boshlang'ich</span>
+          <h3 class="card-title">Kiberxavfsizlik Asoslari</h3>
+          <p class="card-desc">Kiberxavfsizlik tushunchasi, xaker turlari, hujum vektorlari va asosiy himoya usullarini o'rganing.</p>
+          <div class="card-meta">
+            <span>📖 30 dars</span>
+            <span>⏱️ 15 soat</span>
+            <span>👥 <span class="course-views" data-course="kiberxavfsizlik">0</span></span>
+          </div>
+        </div>
+
+        <!-- Course 3 -->
+        <div class="card course-card" data-category="linux" data-search="Kali Linux pentesting o'rnatish vositalar" onclick="window.location.href='lesson.html?course=linux'">
+          <div class="card-image">
+            <div class="card-icon-wrap" style="background:linear-gradient(135deg,#0f0f1a,#1a1035,#0f0f1a);">
+              <div class="card-icon-aura" style="background:rgba(139,92,246,0.5)"></div>
+              <div class="card-icon-ring"></div><div class="card-icon-ring2"></div>
+              <span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span>
+              <span class="card-icon-emoji">🐧</span>
+            </div>
+            <span class="card-badge">Bepul</span>
+          </div>
+          <span class="card-level intermediate">🔵 O'rta</span>
+          <h3 class="card-title">Kali Linux Qo'llanmasi</h3>
+          <p class="card-desc">Kali Linux o'rnatish, terminal buyruqlari, Nmap, Wireshark va boshqa penetration testing vositalari.</p>
+          <div class="card-meta">
+            <span>📖 30 dars</span>
+            <span>⏱️ 18 soat</span>
+            <span>👥 <span class="course-views" data-course="linux">0</span></span>
+          </div>
+        </div>
+
+        <!-- Course 4 -->
+        <div class="card course-card" data-category="tarmoq" data-search="Tarmoq xavfsizligi TCP IP DNS DHCP" onclick="window.location.href='lesson.html?course=tarmoq'">
+          <div class="card-image">
+            <div class="card-icon-wrap" style="background:linear-gradient(135deg,#0a1a30,#0a2540,#0a1a30);">
+              <div class="card-icon-aura" style="background:rgba(0,229,255,0.5)"></div>
+              <div class="card-icon-ring"></div><div class="card-icon-ring2"></div>
+              <span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span>
+              <span class="card-icon-emoji">🌐</span>
+            </div>
+            <span class="card-badge">Bepul</span>
+          </div>
+          <span class="card-level intermediate">🔵 O'rta</span>
+          <h3 class="card-title">Tarmoq Xavfsizligi</h3>
+          <p class="card-desc">TCP/IP, DNS, firewall, VPN va tarmoqni monitoring qilish haqida batafsil ma'lumot.</p>
+          <div class="card-meta">
+            <span>📖 30 dars</span>
+            <span>⏱️ 18 soat</span>
+            <span>👥 <span class="course-views" data-course="tarmoq">0</span></span>
+          </div>
+        </div>
+
+        <!-- Course 5 -->
+        <div class="card course-card" data-category="etikxakerlik" data-search="Etik xakerlik hacking penetration testing" onclick="window.location.href='lesson.html?course=etikxakerlik'">
+          <div class="card-image">
+            <div class="card-icon-wrap" style="background:linear-gradient(135deg,#1a0a2e,#2d1045,#1a0a2e);">
+              <div class="card-icon-aura" style="background:rgba(255,71,87,0.5)"></div>
+              <div class="card-icon-ring"></div><div class="card-icon-ring2"></div>
+              <span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span>
+              <span class="card-icon-emoji">🛡️</span>
+            </div>
+            <span class="card-badge">Bepul</span>
+          </div>
+          <span class="card-level advanced">🟣 Yuqori</span>
+          <h3 class="card-title">Etik Xakerlik Kursi</h3>
+          <p class="card-desc">Ruxsat asosida tizimlarni sinab ko'rish, zaifliklarni topish va hisobot yozish bo'yicha to'liq kurs.</p>
+          <div class="card-meta">
+            <span>📖 30 dars</span>
+            <span>⏱️ 20 soat</span>
+            <span>👥 <span class="course-views" data-course="etikxakerlik">0</span></span>
+          </div>
+        </div>
+
+        <!-- Course 6 -->
+        <div class="card course-card" data-category="web" data-search="Web dasturlash HTML CSS JavaScript sayt yaratish" onclick="window.location.href='lesson.html?course=web'">
+          <div class="card-image">
+            <div class="card-icon-wrap" style="background:linear-gradient(135deg,#0d2a1f,#0a2040,#0d2a1f);">
+              <div class="card-icon-aura" style="background:rgba(0,255,136,0.45)"></div>
+              <div class="card-icon-ring"></div><div class="card-icon-ring2"></div>
+              <span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span>
+              <span class="card-icon-emoji">💻</span>
+            </div>
+            <span class="card-badge">Bepul</span>
+          </div>
+          <span class="card-level beginner">🟢 Boshlang'ich</span>
+          <h3 class="card-title">Web Dasturlash Asoslari</h3>
+          <p class="card-desc">HTML, CSS va JavaScript yordamida noldan web sayt yaratishni o'rganing.</p>
+          <div class="card-meta">
+            <span>📖 30 dars</span>
+            <span>⏱️ 18 soat</span>
+            <span>👥 <span class="course-views" data-course="web">0</span></span>
+          </div>
+        </div>
+
+        <!-- Course 7 -->
+        <div class="card course-card" data-category="kriptografiya" data-search="Python shifrlash kriptografiya xavfsizlik dasturi" onclick="window.location.href='lesson.html?course=kriptografiya'">
+          <div class="card-image">
+            <div class="card-icon-wrap" style="background:linear-gradient(135deg,#2a1040,#0d1a35,#2a1040);">
+              <div class="card-icon-aura" style="background:rgba(255,159,67,0.5)"></div>
+              <div class="card-icon-ring"></div><div class="card-icon-ring2"></div>
+              <span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span>
+              <span class="card-icon-emoji">🔑</span>
+            </div>
+            <span class="card-badge">Bepul</span>
+          </div>
+          <span class="card-level intermediate">🔵 O'rta</span>
+          <h3 class="card-title">Python bilan Kriptografiya</h3>
+          <p class="card-desc">Caesar, Vigenere, AES shifrlash algoritmlari va Python'da ularning amalga oshirilishi.</p>
+          <div class="card-meta">
+            <span>📖 30 dars</span>
+            <span>⏱️ 18 soat</span>
+            <span>👥 <span class="course-views" data-course="kriptografiya">0</span></span>
+          </div>
+        </div>
+
+        <!-- Course 8 -->
+        <div class="card course-card" data-category="linuxserver" data-search="Linux server terminal buyruqlar bash" onclick="window.location.href='lesson.html?course=linuxserver'">
+          <div class="card-image">
+            <div class="card-icon-wrap" style="background:linear-gradient(135deg,#101020,#0a1525,#101020);">
+              <div class="card-icon-aura" style="background:rgba(148,163,184,0.45)"></div>
+              <div class="card-icon-ring"></div><div class="card-icon-ring2"></div>
+              <span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span>
+              <span class="card-icon-emoji">⚙️</span>
+            </div>
+            <span class="card-badge">Bepul</span>
+          </div>
+          <span class="card-level beginner">🟢 Boshlang'ich</span>
+          <h3 class="card-title">Linux Server Boshqaruvi</h3>
+          <p class="card-desc">Linux terminal buyruqlari, foydalanuvchi boshqaruvi, fayl tizimlari va bash scripting.</p>
+          <div class="card-meta">
+            <span>📖 30 dars</span>
+            <span>⏱️ 18 soat</span>
+            <span>👥 <span class="course-views" data-course="linuxserver">0</span></span>
+          </div>
+        </div>
+
+        <!-- Course 9 -->
+        <div class="card course-card" data-category="django" data-search="Django Python web framework loyiha" onclick="window.location.href='lesson.html?course=django'">
+          <div class="card-image">
+            <div class="card-icon-wrap" style="background:linear-gradient(135deg,#0d2a25,#1a2040,#0d2a25);">
+              <div class="card-icon-aura" style="background:rgba(9,185,120,0.5)"></div>
+              <div class="card-icon-ring"></div><div class="card-icon-ring2"></div>
+              <span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span>
+              <span class="card-icon-emoji">🎯</span>
+            </div>
+            <span class="card-badge">Tez kunda</span>
+          </div>
+          <span class="card-level intermediate">🔵 O'rta</span>
+          <h3 class="card-title">Django bilan Web Loyiha</h3>
+          <p class="card-desc">Django framework yordamida to'liq web ilovani noldan yaratish — backend, bazat va deploy.</p>
+          <div class="card-meta">
+            <span>📖 30 dars</span>
+            <span>⏱️ 22 soat</span>
+            <span>👥 <span class="course-views" data-course="django">0</span></span>
+          </div>
+        </div>
+
+        <!-- Course 10: JavaScript -->
+        <div class="card course-card" data-category="javascript" data-search="JavaScript dasturlash asoslari web frontend" onclick="window.location.href='lesson.html?course=javascript'">
+          <div class="card-image">
+            <div class="card-icon-wrap" style="background:linear-gradient(135deg,#2a2008,#3a2a0a,#2a2008);">
+              <div class="card-icon-aura" style="background:rgba(247,223,30,0.45)"></div>
+              <div class="card-icon-ring"></div><div class="card-icon-ring2"></div>
+              <span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span>
+              <span class="card-icon-emoji">⚡</span>
+            </div>
+            <span class="card-badge">Yangi</span>
+          </div>
+          <span class="card-level beginner">🟢 Boshlang'ich</span>
+          <h3 class="card-title">JavaScript Asoslari va DOM</h3>
+          <p class="card-desc">Veb saytlarni dinamik va interaktiv qilishni JavaScript yordamida chuqur o'rganing.</p>
+          <div class="card-meta">
+            <span>📖 30 dars</span>
+            <span>⏱️ 18 soat</span>
+            <span>👥 <span class="course-views" data-course="javascript">0</span></span>
+          </div>
+        </div>
+
+        <!-- Course 11: C++ -->
+        <div class="card course-card" data-category="cpp" data-search="C++ dasturlash asoslari algoritmlar ma'lumotlar tuzilmasi" onclick="window.location.href='lesson.html?course=cpp'">
+          <div class="card-image">
+            <div class="card-icon-wrap" style="background:linear-gradient(135deg,#001a35,#002050,#001a35);">
+              <div class="card-icon-aura" style="background:rgba(0,89,156,0.5)"></div>
+              <div class="card-icon-ring"></div><div class="card-icon-ring2"></div>
+              <span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span>
+              <span class="card-icon-emoji">🧠</span>
+            </div>
+            <span class="card-badge">Bepul</span>
+          </div>
+          <span class="card-level advanced">🟣 Yuqori</span>
+          <h3 class="card-title">C++ va Algoritmlar</h3>
+          <p class="card-desc">C++ tili asoslari, tezkor xotira boshqaruvi va eng mashhur algoritmik muammolar yechimi.</p>
+          <div class="card-meta">
+            <span>📖 30 dars</span>
+            <span>⏱️ 22 soat</span>
+            <span>👥 <span class="course-views" data-course="cpp">0</span></span>
+          </div>
+        </div>
+
+        <!-- Course 12: Java -->
+        <div class="card course-card" data-category="java" data-search="Java dasturlash asoslari OOP Spring" onclick="window.location.href='lesson.html?course=java'">
+          <div class="card-image">
+            <div class="card-icon-wrap" style="background:linear-gradient(135deg,#2a1505,#3a2010,#2a1505);">
+              <div class="card-icon-aura" style="background:rgba(248,152,29,0.5)"></div>
+              <div class="card-icon-ring"></div><div class="card-icon-ring2"></div>
+              <span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span>
+              <span class="card-icon-emoji">☕</span>
+            </div>
+            <span class="card-badge">Tez kunda</span>
+          </div>
+          <span class="card-level intermediate">🔵 O'rta</span>
+          <h3 class="card-title">Java va OOP Asoslari</h3>
+          <p class="card-desc">Katta sanoat miqyosidagi loyihalar uchun Java dasturlash tili va to'liq OOP tamoyillari.</p>
+          <div class="card-meta">
+            <span>📖 30 dars</span>
+            <span>⏱️ 25 soat</span>
+            <span>👥 <span class="course-views" data-course="java">0</span></span>
+          </div>
+        </div>
+
+        <!-- Course 13: Go -->
+        <div class="card course-card" data-category="golang" data-search="Go Golang dasturlash backend backend" onclick="window.location.href='lesson.html?course=golang'">
+          <div class="card-image">
+            <div class="card-icon-wrap" style="background:linear-gradient(135deg,#002a35,#003545,#002a35);">
+              <div class="card-icon-aura" style="background:rgba(0,173,216,0.5)"></div>
+              <div class="card-icon-ring"></div><div class="card-icon-ring2"></div>
+              <span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span><span class="card-star">✦</span>
+              <span class="card-icon-emoji">🐹</span>
+            </div>
+            <span class="card-badge">Tez kunda</span>
+          </div>
+          <span class="card-level advanced">🟣 Yuqori</span>
+          <h3 class="card-title">Go (Golang) Backend</h3>
+          <p class="card-desc">Yuqori tezlikka ega, concurrent backend tizimlarini qurish uchun Google'ning Go tili.</p>
+          <div class="card-meta">
+            <span>📖 30 dars</span>
+            <span>⏱️ 20 soat</span>
+            <span>👥 <span class="course-views" data-course="golang">0</span></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+            Hunter<span>Edu</span>
+          </a>
+          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
+          <div class="footer-social">
+            <a href="#">📱</a>
+            <a href="#">🎬</a>
+            <a href="#">💻</a>
+            <a href="#">📸</a>
+          </div>
+        </div>
+                <div class="footer-col">
+          <h4>Sahifalar</h4>
+          <ul>
+            <li><a href="courses.html">Kurslar</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="tools.html">Asboblar</a></li>
+            <li><a href="games.html">O'yinlar</a></li>
+            <li><a href="career.html">Kasb xaritasi</a></li>
+            <li><a href="quiz.html">Viktorina</a></li>
+          </ul>
+        </div>
+                <div class="footer-col">
+          <h4>Amaliyot</h4>
+          <ul>
+            <li><a href="ctf.html">CTF Mashqlar</a></li>
+            <li><a href="compiler.html">Kod yozish</a></li>
+            <li><a href="terminal.html">Terminal</a></li>
+            <li><a href="forum.html">Forum</a></li>
+            <li><a href="leaderboard.html">Reyting</a></li>
+            <li><a href="community.html">Hamjamiyat</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Aloqa</h4>
+          <ul>
+            <li><a href="#">Telegram: @HunterEdu_uz</a></li>
+            <li><a href="#">Email: info@HunterEdu.uz</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
+        <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/achievements.js"></script>
+  <script>
+    // Load course view counts from localStorage
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.course-views').forEach(function(el) {
+        const courseId = el.getAttribute('data-course');
+        const views = parseInt(localStorage.getItem('hunteredu_views_' + courseId) || '0');
+        el.textContent = views;
+      });
+    });
+  </script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/page-transition.js"></script>
+</body>
+</html>

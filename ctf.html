@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HunterEdu.uz CTF Musobaqalari — Interaktiv kiberxavfsizlik mashqlari. Bayroqlarni toping va XP yig'ing!">
+  <title>CTF Musobaqalari — HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  <style>
+    .ctf-card.solved { border-color: rgba(0,255,136,0.3); background: rgba(0,255,136,0.03); }
+    .ctf-stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+    .ctf-stat-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: var(--space-xl); text-align: center; }
+    .ctf-stat-item .big-num { font-family: var(--font-mono); font-size: 2rem; font-weight: 800; color: var(--accent-green); }
+    .ctf-stat-item .label { font-size: 0.85rem; color: var(--text-tertiary); margin-top: 4px; }
+    .progress-track { width: 100%; height: 8px; background: var(--bg-tertiary); border-radius: var(--radius-full); overflow: hidden; margin-top: var(--space-sm); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-green), var(--accent-blue)); border-radius: var(--radius-full); transition: width 1s ease; }
+    @media (max-width: 768px) { .ctf-stats-bar { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <!-- Hidden flag for HTML Inspector challenge -->
+  <!-- 🚩 CTF{html_inspector_pro} — Tabriklaymiz! Siz buni topdingiz! -->
+  <div data-flag="CTF{html_inspector_pro}" style="display:none;" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+            <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="forum.html">Forum</a>
+      </div>
+      <div class="nav-actions">
+        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
+          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
+        </button>
+        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🇬🇧 EN</button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menyu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>🚩</span> Capture The Flag</div>
+      <h1>CTF <span class="text-gradient">Musobaqalari</span></h1>
+      <p style="max-width:700px;margin:var(--space-md) auto 0;">Interaktiv mashqlarni yeching, bayroqlarni toping va tajriba ballarini yig'ing! Har bir mashq sizga yangi ko'nikma beradi.</p>
+    </div>
+  </div>
+
+  <!-- CTF Content -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+
+      <!-- Stats Bar -->
+      <div class="ctf-stats-bar">
+        <div class="ctf-stat-item">
+          <div class="big-num" id="ctf-stats-solved">0</div>
+          <div class="label">Yechilgan mashqlar</div>
+          <div class="progress-track"><div class="progress-fill" id="ctf-stats-progress" style="width:0%;"></div></div>
+        </div>
+        <div class="ctf-stat-item">
+          <div class="big-num" id="ctf-stats-points">0</div>
+          <div class="label">Yig'ilgan XP</div>
+        </div>
+        <div class="ctf-stat-item">
+          <div class="big-num">9</div>
+          <div class="label">Jami mashqlar</div>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-bar">
+        <button class="filter-btn ctf-filter active" data-filter="all">Barchasi</button>
+        <button class="filter-btn ctf-filter" data-filter="boshlangich">🟢 Boshlang'ich</button>
+        <button class="filter-btn ctf-filter" data-filter="kriptografiya">🔐 Kriptografiya</button>
+        <button class="filter-btn ctf-filter" data-filter="web">🌐 Web</button>
+        <button class="filter-btn ctf-filter" data-filter="brute-force">💥 Brute Force</button>
+        <button class="filter-btn ctf-filter" data-filter="forensics">🔍 Forensics</button>
+        <button class="filter-btn ctf-filter" data-filter="solved">✅ Yechilganlar</button>
+        <button class="filter-btn ctf-filter" data-filter="unsolved">🔓 Yechilmaganlar</button>
+      </div>
+
+      <!-- Challenges Grid -->
+      <div class="grid grid-2" id="ctf-challenges">
+        <!-- Rendered by ctf.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Hint Modal -->
+  <div class="modal-overlay" id="hint-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>💡 Maslahat: <span id="hint-title"></span></h3>
+        <button class="modal-close" onclick="closeModal('hint-modal')">✕</button>
+      </div>
+      <div style="padding:var(--space-lg);background:var(--bg-tertiary);border-radius:var(--radius-md);font-size:0.95rem;color:var(--text-secondary);line-height:1.7;" id="hint-text"></div>
+      <div style="margin-top:var(--space-lg);text-align:right;">
+        <button class="btn btn-primary btn-sm" onclick="closeModal('hint-modal')">Tushundim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
+          <div class="footer-social"><a href="#">📱</a><a href="#">🎬</a><a href="#">💻</a><a href="#">📸</a></div>
+        </div>
+                <div class="footer-col">
+          <h4>Sahifalar</h4>
+          <ul>
+            <li><a href="courses.html">Kurslar</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="tools.html">Asboblar</a></li>
+            <li><a href="games.html">O'yinlar</a></li>
+            <li><a href="career.html">Kasb xaritasi</a></li>
+            <li><a href="quiz.html">Viktorina</a></li>
+          </ul>
+        </div>
+        <div class="footer-col"><h4>Hamjamiyat</h4><ul><li><a href="forum.html">Forum</a></li><li><a href="leaderboard.html">Reyting</a></li><li><a href="login.html">Kirish</a></li></ul></div>
+        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="#">Telegram: @HunterEdu_uz</a></li><li><a href="#">Email: info@HunterEdu.uz</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
+        <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/ctf.js"></script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/page-transition.js"></script>
+</body>
+</html>

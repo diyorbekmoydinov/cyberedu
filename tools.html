@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HunterEdu.uz Onlayn Asboblar — Hash Generator, Base64, Password Checker, Binary Converter va boshqa foydali vositalar.">
+  <title>Onlayn Asboblar — HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  <style>
+    .tools-hero { padding: calc(var(--nav-height) + var(--space-3xl)) 0 var(--space-2xl); text-align:center; position:relative; }
+    .tools-hero::after { content:''; position:absolute; bottom:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--border-color),transparent); }
+
+    .tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-xl); }
+    .tool-card { background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-xl); padding: var(--space-2xl); backdrop-filter: blur(12px); transition: all 0.3s ease; }
+    .tool-card:hover { border-color: var(--border-hover); box-shadow: var(--shadow-glow-green); }
+    .tool-card-header { display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg); }
+    .tool-card-header .icon { font-size: 1.8rem; width: 52px; height: 52px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .tool-card-header h3 { font-size: 1.05rem; }
+    .tool-card-header p { font-size: 0.78rem; color: var(--text-tertiary); }
+
+    .tool-input-group { margin-bottom: var(--space-md); }
+    .tool-input-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+    .tool-input-group textarea, .tool-input-group input[type="text"], .tool-input-group input[type="password"] {
+      width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-mono); font-size: 0.85rem;
+      outline: none; transition: all 0.3s ease; resize: vertical;
+    }
+    .tool-input-group textarea:focus, .tool-input-group input:focus { border-color: rgba(0,255,136,0.4); background: rgba(0,255,136,0.02); box-shadow: 0 0 0 3px rgba(0,255,136,0.06); }
+    .tool-input-group textarea { min-height: 80px; }
+    .tool-input-group select { padding: 10px 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-glass); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-main); font-size: 0.85rem; outline: none; cursor: pointer; }
+
+    .tool-output { padding: 14px 18px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-glass); border-radius: var(--radius-md); font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-green); word-break: break-all; min-height: 40px; margin-top: var(--space-sm); position: relative; line-height: 1.6; }
+    .tool-actions { display: flex; gap: var(--space-sm); margin-top: var(--space-md); flex-wrap: wrap; }
+
+    .copy-btn { padding: 6px 14px; background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.2); border-radius: var(--radius-sm); color: var(--accent-green); font-family: var(--font-main); font-size: 0.78rem; cursor: pointer; transition: all 0.2s; }
+    .copy-btn:hover { background: rgba(0,255,136,0.15); }
+
+    /* Password Strength */
+    .strength-bar { display: flex; gap: 4px; margin: var(--space-sm) 0; }
+    .strength-bar .seg { flex:1; height: 6px; border-radius: 3px; background: var(--bg-tertiary); transition: background 0.3s; }
+    .strength-bar.s1 .seg:nth-child(1) { background: var(--accent-red); }
+    .strength-bar.s2 .seg:nth-child(-n+2) { background: var(--accent-orange); }
+    .strength-bar.s3 .seg:nth-child(-n+3) { background: #f1c40f; }
+    .strength-bar.s4 .seg:nth-child(-n+4) { background: var(--accent-green); }
+    .strength-bar.s5 .seg { background: var(--accent-green); }
+    .strength-label { font-size: 0.82rem; font-weight: 600; margin-bottom: var(--space-sm); }
+    .strength-details { font-size: 0.78rem; color: var(--text-tertiary); }
+    .strength-details li { padding: 2px 0; }
+    .strength-details .pass { color: var(--accent-green); }
+    .strength-details .fail { color: var(--accent-red); }
+
+    /* Morse */
+    .morse-display { font-size: 1.2rem; letter-spacing: 4px; }
+
+    @media(max-width:768px) { .tools-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html" class="active">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="forum.html">Forum</a>
+      </div>
+      <div class="nav-actions">
+        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
+          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
+        </button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menyu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="tools-hero">
+    <div class="container">
+      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>🔧</span> Onlayn Asboblar</div>
+      <h1>Foydali <span class="text-gradient">Asboblar</span></h1>
+      <p style="max-width:600px;margin:var(--space-md) auto 0;">Kiberxavfsizlik va dasturlash uchun tezkor onlayn vositalar — hech narsa o'rnatish shart emas!</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="tools-grid">
+
+        <!-- Tool 1: Hash Generator -->
+        <div class="tool-card" id="tool-hash">
+          <div class="tool-card-header">
+            <div class="icon" style="background:linear-gradient(135deg,rgba(0,255,136,0.1),rgba(0,180,255,0.1));">#️⃣</div>
+            <div><h3>Hash Generator</h3><p>Matnni MD5, SHA-1, SHA-256 formatga aylantiring</p></div>
+          </div>
+          <div class="tool-input-group">
+            <label>Matn kiriting:</label>
+            <textarea id="hash-input" placeholder="Salom dunyo..."></textarea>
+          </div>
+          <div class="tool-input-group">
+            <label>Algoritm:</label>
+            <select id="hash-algo">
+              <option value="SHA-256">SHA-256</option>
+              <option value="SHA-1">SHA-1</option>
+              <option value="SHA-384">SHA-384</option>
+              <option value="SHA-512">SHA-512</option>
+            </select>
+          </div>
+          <div class="tool-actions">
+            <button class="btn btn-primary btn-sm" onclick="generateHash()">Hash yaratish</button>
+            <button class="copy-btn" onclick="copyText('hash-output')">📋 Nusxa</button>
+          </div>
+          <div class="tool-output" id="hash-output">Natija shu yerda ko'rinadi...</div>
+        </div>
+
+        <!-- Tool 2: Base64 -->
+        <div class="tool-card" id="tool-base64">
+          <div class="tool-card-header">
+            <div class="icon" style="background:linear-gradient(135deg,rgba(0,180,255,0.1),rgba(139,92,246,0.1));">🔄</div>
+            <div><h3>Base64 Encoder/Decoder</h3><p>Matnni Base64 formatga kodlash va dekodlash</p></div>
+          </div>
+          <div class="tool-input-group">
+            <label>Matn kiriting:</label>
+            <textarea id="b64-input" placeholder="Kodlanadigan matn..."></textarea>
+          </div>
+          <div class="tool-actions">
+            <button class="btn btn-primary btn-sm" onclick="b64Encode()">Kodlash (Encode)</button>
+            <button class="btn btn-secondary btn-sm" onclick="b64Decode()">Dekodlash (Decode)</button>
+            <button class="copy-btn" onclick="copyText('b64-output')">📋 Nusxa</button>
+          </div>
+          <div class="tool-output" id="b64-output">Natija shu yerda ko'rinadi...</div>
+        </div>
+
+        <!-- Tool 3: Password Strength -->
+        <div class="tool-card" id="tool-password">
+          <div class="tool-card-header">
+            <div class="icon" style="background:linear-gradient(135deg,rgba(255,71,87,0.1),rgba(255,159,67,0.1));">🔐</div>
+            <div><h3>Parol Kuchlilik Tekshiruvchi</h3><p>Parolingiz qanchalik xavfsiz ekanini bilib oling</p></div>
+          </div>
+          <div class="tool-input-group">
+            <label>Parolingizni kiriting:</label>
+            <input type="text" id="pwd-input" placeholder="Parolni kiriting..." oninput="checkPwd()">
+          </div>
+          <div class="strength-bar" id="pwd-bar"><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div>
+          <div class="strength-label" id="pwd-label" style="color:var(--text-tertiary);">Parol kiriting</div>
+          <div id="pwd-time" style="font-family:var(--font-mono);font-size:0.85rem;color:var(--accent-blue);margin-bottom:var(--space-sm);"></div>
+          <ul class="strength-details" id="pwd-details">
+            <li id="pwd-len" class="fail">✗ Kamida 8 belgi</li>
+            <li id="pwd-upper" class="fail">✗ Katta harf (A-Z)</li>
+            <li id="pwd-lower" class="fail">✗ Kichik harf (a-z)</li>
+            <li id="pwd-num" class="fail">✗ Raqam (0-9)</li>
+            <li id="pwd-spec" class="fail">✗ Maxsus belgi (!@#$...)</li>
+          </ul>
+        </div>
+
+        <!-- Tool 4: Binary/Hex/Dec Converter -->
+        <div class="tool-card" id="tool-converter">
+          <div class="tool-card-header">
+            <div class="icon" style="background:linear-gradient(135deg,rgba(139,92,246,0.1),rgba(0,229,255,0.1));">🔢</div>
+            <div><h3>Sanoq Sistemalari Konvertori</h3><p>Binary ↔ Decimal ↔ Hexadecimal ↔ Octal</p></div>
+          </div>
+          <div class="tool-input-group">
+            <label>Raqam kiriting:</label>
+            <input type="text" id="conv-input" placeholder="255" oninput="convertNum()">
+          </div>
+          <div class="tool-input-group">
+            <label>Kiritilgan sanoq tizimi:</label>
+            <select id="conv-base" onchange="convertNum()">
+              <option value="10">O'nlik (Decimal)</option>
+              <option value="2">Ikkilik (Binary)</option>
+              <option value="16">O'n oltilik (Hex)</option>
+              <option value="8">Sakkizlik (Octal)</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm);margin-top:var(--space-md);">
+            <div class="tool-output"><small style="color:var(--text-tertiary);">Binary:</small><br><span id="conv-bin">—</span></div>
+            <div class="tool-output"><small style="color:var(--text-tertiary);">Decimal:</small><br><span id="conv-dec">—</span></div>
+            <div class="tool-output"><small style="color:var(--text-tertiary);">Hex:</small><br><span id="conv-hex">—</span></div>
+            <div class="tool-output"><small style="color:var(--text-tertiary);">Octal:</small><br><span id="conv-oct">—</span></div>
+          </div>
+        </div>
+
+        <!-- Tool 5: URL Encoder/Decoder -->
+        <div class="tool-card" id="tool-url">
+          <div class="tool-card-header">
+            <div class="icon" style="background:linear-gradient(135deg,rgba(0,229,255,0.1),rgba(0,255,136,0.1));">🔗</div>
+            <div><h3>URL Encoder/Decoder</h3><p>URL manzillarni kodlash va dekodlash</p></div>
+          </div>
+          <div class="tool-input-group">
+            <label>URL yoki matn:</label>
+            <textarea id="url-input" placeholder="https://example.com/sahifa?nom=Salom dunyo"></textarea>
+          </div>
+          <div class="tool-actions">
+            <button class="btn btn-primary btn-sm" onclick="urlEncode()">Kodlash</button>
+            <button class="btn btn-secondary btn-sm" onclick="urlDecode()">Dekodlash</button>
+            <button class="copy-btn" onclick="copyText('url-output')">📋 Nusxa</button>
+          </div>
+          <div class="tool-output" id="url-output">Natija shu yerda...</div>
+        </div>
+
+        <!-- Tool 6: JWT Decoder -->
+        <div class="tool-card" id="tool-jwt">
+          <div class="tool-card-header">
+            <div class="icon" style="background:linear-gradient(135deg,rgba(255,159,67,0.1),rgba(255,107,157,0.1));">🎟️</div>
+            <div><h3>JWT Token Decoder</h3><p>JSON Web Token tarkibini ko'ring</p></div>
+          </div>
+          <div class="tool-input-group">
+            <label>JWT Token:</label>
+            <textarea id="jwt-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+          </div>
+          <div class="tool-actions">
+            <button class="btn btn-primary btn-sm" onclick="decodeJWT()">Dekodlash</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr;gap:var(--space-sm);margin-top:var(--space-md);">
+            <div class="tool-output"><small style="color:var(--text-tertiary);">Header:</small><br><span id="jwt-header">—</span></div>
+            <div class="tool-output"><small style="color:var(--text-tertiary);">Payload:</small><br><span id="jwt-payload">—</span></div>
+          </div>
+        </div>
+
+        <!-- Tool 7: Morse Code -->
+        <div class="tool-card" id="tool-morse">
+          <div class="tool-card-header">
+            <div class="icon" style="background:linear-gradient(135deg,rgba(255,107,157,0.1),rgba(139,92,246,0.1));">📡</div>
+            <div><h3>Morze Kodi Tarjimoni</h3><p>Matnni Morze kodiga va aksincha tarjima qiling</p></div>
+          </div>
+          <div class="tool-input-group">
+            <label>Matn yoki Morze kodi:</label>
+            <textarea id="morse-input" placeholder="SALOM yoki ... .- .-.. --- --"></textarea>
+          </div>
+          <div class="tool-actions">
+            <button class="btn btn-primary btn-sm" onclick="toMorse()">Morze kodiga →</button>
+            <button class="btn btn-secondary btn-sm" onclick="fromMorse()">← Matn ga</button>
+            <button class="copy-btn" onclick="copyText('morse-output')">📋 Nusxa</button>
+          </div>
+          <div class="tool-output morse-display" id="morse-output">Natija shu yerda...</div>
+        </div>
+
+        <!-- Tool 8: Text Tools -->
+        <div class="tool-card" id="tool-text">
+          <div class="tool-card-header">
+            <div class="icon" style="background:linear-gradient(135deg,rgba(0,180,255,0.1),rgba(0,255,136,0.1));">📝</div>
+            <div><h3>Matn Asboblari</h3><p>So'zlar soni, harflar soni, katta/kichik harf konvertori</p></div>
+          </div>
+          <div class="tool-input-group">
+            <label>Matn kiriting:</label>
+            <textarea id="text-input" placeholder="Matn yozing..." oninput="analyzeText()"></textarea>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-sm);margin-bottom:var(--space-md);">
+            <div class="tool-output" style="text-align:center;"><small style="color:var(--text-tertiary);">Belgilar</small><br><strong id="text-chars">0</strong></div>
+            <div class="tool-output" style="text-align:center;"><small style="color:var(--text-tertiary);">So'zlar</small><br><strong id="text-words">0</strong></div>
+            <div class="tool-output" style="text-align:center;"><small style="color:var(--text-tertiary);">Qatorlar</small><br><strong id="text-lines">0</strong></div>
+            <div class="tool-output" style="text-align:center;"><small style="color:var(--text-tertiary);">Gaplar</small><br><strong id="text-sentences">0</strong></div>
+          </div>
+          <div class="tool-actions">
+            <button class="btn btn-sm btn-secondary" onclick="textTransform('upper')">KATTA HARF</button>
+            <button class="btn btn-sm btn-secondary" onclick="textTransform('lower')">kichik harf</button>
+            <button class="btn btn-sm btn-secondary" onclick="textTransform('title')">Sarlavha Turi</button>
+            <button class="btn btn-sm btn-secondary" onclick="textTransform('reverse')">Teskari</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
+        </div>
+        <div class="footer-col"><h4>Sahifalar</h4><ul><li><a href="courses.html">Kurslar</a></li><li><a href="blog.html">Blog</a></li><li><a href="tools.html">Asboblar</a></li></ul></div>
+        <div class="footer-col"><h4>Amaliyot</h4><ul><li><a href="ctf.html">CTF</a></li><li><a href="games.html">O'yinlar</a></li><li><a href="quiz.html">Viktorina</a></li></ul></div>
+        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="#">Telegram: @HunterEdu_uz</a></li><li><a href="#">Email: info@HunterEdu.uz</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 HunterEdu.uz</span><span>O'zbekiston 🇺🇿</span></div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Copy utility
+    function copyText(id) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => { showToast('📋 Nusxalandi!'); });
+    }
+    function showToast(msg) {
+      const t = document.createElement('div'); t.className='toast'; t.textContent=msg;
+      document.body.appendChild(t); setTimeout(()=>{t.classList.add('hide');setTimeout(()=>t.remove(),300);},2000);
+    }
+
+    // Tool 1: Hash
+    async function generateHash() {
+      const text = document.getElementById('hash-input').value;
+      if(!text) return;
+      const algo = document.getElementById('hash-algo').value;
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      const hashBuffer = await crypto.subtle.digest(algo, data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashHex = hashArray.map(b => b.toString(16).padStart(2,'0')).join('');
+      document.getElementById('hash-output').textContent = hashHex;
+    }
+
+    // Tool 2: Base64
+    function b64Encode() {
+      const text = document.getElementById('b64-input').value;
+      try { document.getElementById('b64-output').textContent = btoa(unescape(encodeURIComponent(text))); }
+      catch(e) { document.getElementById('b64-output').textContent = 'Xato: ' + e.message; }
+    }
+    function b64Decode() {
+      const text = document.getElementById('b64-input').value;
+      try { document.getElementById('b64-output').textContent = decodeURIComponent(escape(atob(text))); }
+      catch(e) { document.getElementById('b64-output').textContent = 'Xato: noto\'g\'ri Base64 format'; }
+    }
+
+    // Tool 3: Password Strength
+    function checkPwd() {
+      const pwd = document.getElementById('pwd-input').value;
+      let score = 0;
+      const checks = {
+        len: pwd.length >= 8,
+        upper: /[A-Z]/.test(pwd),
+        lower: /[a-z]/.test(pwd),
+        num: /[0-9]/.test(pwd),
+        spec: /[^A-Za-z0-9]/.test(pwd)
+      };
+      Object.entries(checks).forEach(([k,v]) => {
+        const el = document.getElementById('pwd-' + k);
+        el.className = v ? 'pass' : 'fail';
+        el.textContent = (v ? '✓ ' : '✗ ') + el.textContent.slice(2);
+        if(v) score++;
+      });
+      if(pwd.length >= 12) score++;
+      score = Math.min(score, 5);
+      const bar = document.getElementById('pwd-bar');
+      bar.className = 'strength-bar' + (score > 0 ? ' s' + score : '');
+      const labels = ['','🔴 Juda zaif','🟠 Zaif','🟡 O\'rtacha','🟢 Kuchli','💚 Juda kuchli'];
+      const colors = ['var(--text-tertiary)','var(--accent-red)','var(--accent-orange)','#f1c40f','var(--accent-green)','var(--accent-green)'];
+      document.getElementById('pwd-label').textContent = pwd ? labels[score] : 'Parol kiriting';
+      document.getElementById('pwd-label').style.color = pwd ? colors[score] : 'var(--text-tertiary)';
+      // Brute force time estimate
+      const charset = (checks.lower?26:0) + (checks.upper?26:0) + (checks.num?10:0) + (checks.spec?32:0) || 1;
+      const combos = Math.pow(charset, pwd.length);
+      const seconds = combos / 1e10; // 10 billion guesses/sec
+      let timeStr = '';
+      if(!pwd) timeStr = '';
+      else if(seconds < 1) timeStr = '⚡ Bir zumda buziladi';
+      else if(seconds < 60) timeStr = '⏱️ ~' + Math.round(seconds) + ' soniyada buziladi';
+      else if(seconds < 3600) timeStr = '⏱️ ~' + Math.round(seconds/60) + ' daqiqada buziladi';
+      else if(seconds < 86400) timeStr = '⏱️ ~' + Math.round(seconds/3600) + ' soatda buziladi';
+      else if(seconds < 31536000) timeStr = '📅 ~' + Math.round(seconds/86400) + ' kunda buziladi';
+      else if(seconds < 31536000*100) timeStr = '📅 ~' + Math.round(seconds/31536000) + ' yilda buziladi';
+      else timeStr = '🔒 Buzish mumkin emas (millionlab yillar)';
+      document.getElementById('pwd-time').textContent = timeStr;
+    }
+
+    // Tool 4: Number Converter
+    function convertNum() {
+      const input = document.getElementById('conv-input').value.trim();
+      const base = parseInt(document.getElementById('conv-base').value);
+      if(!input) { ['bin','dec','hex','oct'].forEach(k => document.getElementById('conv-'+k).textContent='—'); return; }
+      try {
+        const num = parseInt(input, base);
+        if(isNaN(num)) throw new Error();
+        document.getElementById('conv-bin').textContent = num.toString(2);
+        document.getElementById('conv-dec').textContent = num.toString(10);
+        document.getElementById('conv-hex').textContent = num.toString(16).toUpperCase();
+        document.getElementById('conv-oct').textContent = num.toString(8);
+      } catch(e) {
+        ['bin','dec','hex','oct'].forEach(k => document.getElementById('conv-'+k).textContent='Xato!');
+      }
+    }
+
+    // Tool 5: URL Encode/Decode
+    function urlEncode() {
+      const t = document.getElementById('url-input').value;
+      document.getElementById('url-output').textContent = encodeURIComponent(t);
+    }
+    function urlDecode() {
+      const t = document.getElementById('url-input').value;
+      try { document.getElementById('url-output').textContent = decodeURIComponent(t); }
+      catch(e) { document.getElementById('url-output').textContent = 'Xato: noto\'g\'ri URL format'; }
+    }
+
+    // Tool 6: JWT Decoder
+    function decodeJWT() {
+      const token = document.getElementById('jwt-input').value.trim();
+      try {
+        const parts = token.split('.');
+        if(parts.length < 2) throw new Error();
+        const header = JSON.parse(atob(parts[0]));
+        const payload = JSON.parse(atob(parts[1]));
+        document.getElementById('jwt-header').textContent = JSON.stringify(header, null, 2);
+        document.getElementById('jwt-payload').textContent = JSON.stringify(payload, null, 2);
+      } catch(e) {
+        document.getElementById('jwt-header').textContent = 'Xato: noto\'g\'ri JWT format';
+        document.getElementById('jwt-payload').textContent = '';
+      }
+    }
+
+    // Tool 7: Morse Code
+    const MORSE = {'A':'.-','B':'-...','C':'-.-.','D':'-..','E':'.','F':'..-.','G':'--.','H':'....','I':'..','J':'.---','K':'-.-','L':'.-..','M':'--','N':'-.','O':'---','P':'.--.','Q':'--.-','R':'.-.','S':'...','T':'-','U':'..-','V':'...-','W':'.--','X':'-..-','Y':'-.--','Z':'--..','0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.','?':'..--..','!':'-.-.--','.':'.-.-.-',',':'--..--',' ':' / '};
+    const MORSE_REV = Object.fromEntries(Object.entries(MORSE).map(([k,v]) => [v,k]));
+    function toMorse() {
+      const text = document.getElementById('morse-input').value.toUpperCase();
+      const result = text.split('').map(c => MORSE[c] || c).join(' ');
+      document.getElementById('morse-output').textContent = result;
+    }
+    function fromMorse() {
+      const text = document.getElementById('morse-input').value.trim();
+      const words = text.split(' / ').map(w => w.split(' ').map(c => MORSE_REV[c] || c).join('')).join(' ');
+      document.getElementById('morse-output').textContent = words;
+    }
+
+    // Tool 8: Text Analysis
+    function analyzeText() {
+      const t = document.getElementById('text-input').value;
+      document.getElementById('text-chars').textContent = t.length;
+      document.getElementById('text-words').textContent = t.trim() ? t.trim().split(/\s+/).length : 0;
+      document.getElementById('text-lines').textContent = t ? t.split('\n').length : 0;
+      document.getElementById('text-sentences').textContent = t ? (t.match(/[.!?]+/g) || []).length : 0;
+    }
+    function textTransform(type) {
+      const el = document.getElementById('text-input');
+      const t = el.value;
+      if(type === 'upper') el.value = t.toUpperCase();
+      else if(type === 'lower') el.value = t.toLowerCase();
+      else if(type === 'title') el.value = t.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+      else if(type === 'reverse') el.value = t.split('').reverse().join('');
+      analyzeText();
+    }
+  </script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/page-transition.js"></script>
+</body>
+</html>

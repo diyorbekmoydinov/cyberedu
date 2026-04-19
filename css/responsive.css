@@ -1,0 +1,98 @@
+/* ========================================
+   HunterEdu.uz — Responsive v3.0
+   ======================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--space-2xl); }
+  .article-layout { grid-template-columns: 1fr !important; }
+  .article-layout aside { display: none; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  :root { --nav-height: 64px; }
+
+  body { font-size: 14px; }
+
+  .container { padding: 0 var(--space-md); }
+  .section { padding: var(--space-3xl) 0; }
+
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+
+  /* Nav mobile */
+  .nav-links {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(5, 8, 16, 0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    padding: var(--space-2xl);
+    gap: var(--space-xs);
+    transform: translateX(100%);
+    transition: transform 0.4s var(--ease-out);
+    z-index: 999;
+    border-top: 1px solid var(--border-glass);
+  }
+
+  .nav-links.open { transform: translateX(0); }
+
+  .nav-links a {
+    font-size: 1.1rem;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    width: 100%;
+  }
+
+  .nav-toggle { display: flex; }
+
+  /* Hero mobile */
+  .hero { min-height: auto; padding: calc(var(--nav-height) + var(--space-2xl)) var(--space-md) var(--space-2xl); }
+  .hero h1 { font-size: 2rem; }
+  .hero-terminal { margin-top: var(--space-xl); }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .hero-actions .btn { width: 100%; }
+
+  /* Footer mobile */
+  .footer-grid { grid-template-columns: 1fr; gap: var(--space-xl); }
+  .footer-bottom {
+    flex-direction: column;
+    gap: var(--space-sm);
+    text-align: center;
+  }
+
+  /* Stats */
+  .stat-card { padding: var(--space-lg) var(--space-md); }
+  .stat-number { font-size: 1.8rem; }
+
+  /* Cards */
+  .card { padding: var(--space-lg); }
+
+  /* Page header */
+  .page-header { padding: calc(var(--nav-height) + var(--space-xl)) 0 var(--space-xl); }
+
+  /* Filter bar scroll */
+  .filter-bar { overflow-x: auto; flex-wrap: nowrap; padding-bottom: var(--space-sm); }
+  .filter-btn { white-space: nowrap; flex-shrink: 0; }
+
+  /* Profile */
+  .profile-stats { flex-wrap: wrap; gap: var(--space-lg); }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.4rem; }
+
+  .btn-lg { padding: 14px 24px; font-size: 0.88rem; }
+  .card-meta { flex-wrap: wrap; gap: var(--space-sm); }
+}
