@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (courseId === 'python' || courseId === 'kriptografiya' || courseId === 'django') {
         editorTitle.innerText = "📝 python_sandbox.py";
         codeEditor.value = "# "+lesson.title+" mashq muhiti\\n\\n";
-    } else if (courseId === 'kalilinux' || courseId === 'linux' || courseId === 'tarmoq' || courseId === 'etikxakerlik' || courseId === 'linuxserver') {
+    } else if (courseId === 'kalilinux' || courseId === 'linux' || courseId === 'tarmoq' || courseId === 'etikxakerlik' || courseId === 'linuxserver' || courseId === 'kiberxavfsizlik') {
         editorTitle.innerText = "🖥️ root@kali: ~";
         codeEditor.value = "# Terminal muhiti simulatsiyasi\\n";
     } else if (courseId === 'javascript' || courseId === 'web') {

@@ -1308,36 +1308,186 @@ print("\n💻 Bu faqat boshlanishi! Siz endi noldan katta avtomatlashtirilgan ki
     title: "Kiberxavfsizlik Asoslari",
     description: "Xaker turlari, zaifliklar va fundamental himoya asoslari.",
     chapters: [
-      { id: "cy1", title: "1-dars: Kiber-hududga kirish", duration: "10 min", xp: 10, content: `<h2>Xavfsizlik nima o'zi?</h2><p>Siz bugun birinchi xakerlik darsingizni boshlayapsiz. O'ng tarafdagi terminalni oching va <b>whoami</b> (men kimman) deb yozib ishlating! Bu sizning qaysi akkountda turganingizni aniqlaydi.</p>` },
-      { id: "cy2", title: "2-dars: White Hat vs Black Hat", duration: "15 min", xp: 15, content: `<h2>Qaysi tarafga o'tasiz?</h2><p>Oq qalpoqlilar - himoya qiladi. Oq qalpoqli kabi tarmoqda qanday kompyuterlar borligini bilishni xohlaysizmi? Terminalga <b>ping</b> deb yozib ko'rmang, balki <b>nmap</b> buyrug'ini tering!</p>` },
-      { id: "cy3", title: "3-dars: Phishing (O'lja tashlash)", duration: "20 min", xp: 20, content: `<h2>Ijtimoiy Muhandislik</h2><p>Foydalanuvchilarni aldamchi saytlarga kiritish bu Phishing. Odamlarni aldash kompyuterni aldashdan osonroq!</p>` },
-      { id: "cy4", title: "4-dars: Malware (Zararli fayllar)", duration: "20 min", xp: 20, content: `<h2>Troyalik ot va Viruslar</h2><p>Terminalda papkani ko'rish uchun <b>ls</b> yozamiz. Qani hozirgi hududda qanday shubhali fayllar bor ekan ko'ringchi!</p>` },
-      { id: "cy5", title: "5-dars: Ransomware haqiqatlari", duration: "25 min", xp: 30, content: `<h2>Tizimni qulflash va pul orqali shantaj</h2><p>Agar siz noto'g'ri havolani bossangiz kompyuter shifrlanadi. Bu hujumdan himoyalanishning yagona yo'li - Backuplardir.</p>` },
-      { id: "cy6", title: "6-dars: Parollar Psixologiyasi", duration: "25 min", xp: 30, content: `<h2>Sizning parolingiz qanchalik oddiy?</h2><p>Sizda nima parollar borligiga qiziqyapman. Terminalga <b>cat passwords.txt</b> deb yozingchi!</p>` },
-      { id: "cy7", title: "7-dars: Brute Force (Kuch ishlash)", duration: "30 min", xp: 40, content: `<h2>Lug'at tizimi</h2><p>Katta bazalardan millionlab parollarni serverga 1 sekundda 1000 martalab yuborish orqali haqiqiy parolni topish Brute Force sanaladi.</p>` },
-      { id: "cy8", title: "8-dars: DoS va DDoS nima?", duration: "30 min", xp: 40, content: `<h2>Serverni qulatish</h2><p>Bir yo'la 100 mingta kompyuterdan saytga maktub yuborish saytni 'o'chirib' qo'yadi. Agar uni botnet orqali qilsa bu DDOS deyiladi.</p>` },
-      { id: "cy9", title: "9-dars: Network Sniffing", duration: "35 min", xp: 45, content: `<h2>Eshik orqasidan quloq solish</h2><p>Wireshark dasturi orqali tasmada o'tayotgan parollarni tutib olish. Esda tuting, Ochiq Wi-Fi da hech qachon bank ilovalariga kirmang!</p>` },
-      { id: "cy10", title: "10-dars: Man In The Middle (MITM)", duration: "30 min", xp: 45, content: `<h2>O'rtadagi Odam</h2><p>Foydalanuvchi va Server o'rtasidagi ma'lumotni kimdir ushlab qolib manipulyatsiya qilishi haqida o'rganamiz.</p>` },
-      { id: "cy11", title: "11-dars: SQL Injection (SQLi)", duration: "30 min", xp: 50, content: `<h2>Baza Hukmdori</h2><p>Input maydonlariga <code>' OR 1=1 --</code> deb yozish orqali ma'lumotlar bazasini aldab kirish san'ati.</p>` },
-      { id: "cy12", title: "12-dars: XSS (Cross Site Scripting)", duration: "30 min", xp: 50, content: `<h2>Veb sahifalarga yashirin kod qadash</h2><p>Boshqalar sizning kommentingizni o'qiyotib siz yozgan JavaScript uning brauzerida ishlab ketadi va sessiyasi sizga uchib keladi.</p>` },
-      { id: "cy13", title: "13-dars: CSRF (Cross-Site Request Forgery)", duration: "35 min", xp: 55, content: `<h2>Tasdiqsiz so'rovlar</h2><p>Jabrlanuvchi o'zi bilmagan holda rasm ustiga bosganda bankidan sizga pul o'tkazishi. Buni Token orqali himoyalanadi.</p>` },
-      { id: "cy14", title: "14-dars: Zero-Day Zaifligi", duration: "35 min", xp: 60, content: `<h2>Hech kim bilmaydigan teshik</h2><p>Ilovalar endi chiqgan vaqtdagi noma'lum teshiklar (Zero day) millionlab dollarda baholanadi.</p>` },
-      { id: "cy15", title: "15-dars: Open Source vs Closed Source", duration: "30 min", xp: 50, content: `<h2>Kodni yashirish xavfsizlikmi?</h2><p>Aslida ochiq kodli tizimlar xavfsizroq hisoblanadi. Chunki butun dunyo xato qidiradi. Terminalda <b>echo OpenSource zo'r</b> yozing!</p>` },
-      { id: "cy16", title: "Masala #1: Social Engineering amaliyoti", duration: "40 min", xp: 70, content: `<h2>Ovozni o'zgartirish vositalari</h2><p>Xavfsizlik eng yomon himoyalangan qatlamidan - Odamdan boshlanadi. Aldamchi yondoshish tahlili mantiqiy sili.</p>` },
-      { id: "cy17", title: "Masala #2: Ma'lumotlarni shifrlash (AES)", duration: "40 min", xp: 70, content: `<h2>Symmetrik Kriptografiya</h2><p>Bir xil kalit bilan qulflab oxirida yana shu kalit bilan ochuvchi tizim.</p>` },
-      { id: "cy18", title: "Masala #3: Asimmetrik Kriptografiya (RSA)", duration: "45 min", xp: 80, content: `<h2>Public & Private Keys</h2><p>Dunyodagi eng xavfsiz ulanish, Telegram va HTTPS qanday ishlashi strukturasi haqida to'la malumot tushunchasi.</p>` },
-      { id: "cy19", title: "Masala #4: Hash funksiyalari (MD5/SHA256)", duration: "35 min", xp: 70, content: `<h2>Orqaga qaytarib bo'lmas mikser</h2><p>Parollar hech qachon aslidek saqlanmaydi, faqat Hashlarga tekshiriladi.</p>` },
-      { id: "cy20", title: "Masala #5: VPN qanday ishlaydi?", duration: "35 min", xp: 60, content: `<h2>Tunnellar o'tish</h2><p>IP manzilingizni ISP (Uztelecom/Beeline) ko'rmasligi shartlari.</p>` },
-      { id: "cy21", title: "21-dars: Firewall va IDS", duration: "35 min", xp: 60, content: `<h2>Kiber-Chegara Qo'shinlari</h2><p>Router darajasidagi firewall qanday ishlashi. Kiruvchi traffiklarni bloklash haqida.</p>` },
-      { id: "cy22", title: "22-dars: Ochiq Portlar Skane qilish", duration: "40 min", xp: 80, content: `<h2>NMAP tushunchasi</h2><p>Terminalda qaysi portlar ochiqligini bilish uchun <b>nmap target</b> yuramiz! Keling buni qora oynada sinaymiz (<b>nmap target</b> deng).</p>` },
-      { id: "cy23", title: "23-dars: Metasploit Framework Intro", duration: "45 min", xp: 90, content: `<h2>Barcha exploitlar anbaridagi darslar</h2><p>Tayyor hujum skriptlari bo'lgan Metasploit bilan ishlash asoslari.</p>` },
-      { id: "cy24", title: "24-dars: Wi-Fi Hacking asoslari", duration: "40 min", xp: 85, content: `<h2>WPA2/WPA3 teshiklari</h2><p>Aircrack-ng qanday qilib Handshakelarni tutib olishi xususida nazariy dars.</p>` },
-      { id: "cy25", title: "25-dars: Steganografiya", duration: "30 min", xp: 60, content: `<h2>Rasm ichiga virus yashirish</h2><p>Pixels ortida maxfiy axborotni saqlash sirlari.</p>` },
-      { id: "cy26", title: "26-dars: IoT Qurilmalar xavfsizligi", duration: "35 min", xp: 60, content: `<h2>Sizning aqlli sovitkichingiz xaker bo'lishi mumkin!</h2><p>Default parollarni o'zgartirish va zaif IoT qurilmalari tahlili.</p>` },
-      { id: "cy27", title: "27-dars: Risk Managment", duration: "30 min", xp: 50, content: `<h2>CEO nazdida xavfsizlik bahosi</h2><p>Himoyaga ketadigan pul Hujumdan keladigan zarardan oshib ketmasligi haqidagi oltin qoida!</p>` },
-      { id: "cy28", title: "28-dars: Bug Bounty ga kirish", duration: "40 min", xp: 90, content: `<h2>Qanday qilib qonuniy xaker sifatida pul ishlashadi?</h2><p>HackerOne va BugCrowd maydonlari qanday ishlaydi!</p>` },
-      { id: "cy29", title: "29-dars: CTF (Capture The Flag) nima?", duration: "45 min", xp: 100, content: `<h2>Xakerlar musobaqasi</h2><p>Tizimlari ichiga berkitilgan flag fayllarini topish yo'llari.</p>` },
-      { id: "cy30", title: "30-dars: YAKUNIY LOYIHA: Etik Xaker Va'dasi", duration: "50 min", xp: 150, content: `<h2>Oq Qalpoq qasamyodi</h2><p>Barcha olgan bilimingizni buzishga emas, yaratishga sarflashingiz zarur. Tabriklaymiz siz Asoslarni bitirdingiz!</p>` }
+      { id: "cy1", title: "1-dars: Kiber-hududga kirish", duration: "10 min", xp: 10, content: `<h2>Xavfsizlik nima o'zi?</h2><p>Siz bugun birinchi xakerlik darsingizni boshlayapsiz. O'ng tarafdagi terminalni oching va <b>whoami</b> (men kimman) deb yozib ishlating! Bu sizning qaysi akkountda turganingizni aniqlaydi.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy2", title: "2-dars: White Hat vs Black Hat", duration: "15 min", xp: 15, content: `<h2>Qaysi tarafga o'tasiz?</h2><p>Oq qalpoqlilar - himoya qiladi. Oq qalpoqli kabi tarmoqda qanday kompyuterlar borligini bilishni xohlaysizmi? Terminalga <b>ping</b> deb yozib ko'rmang, balki <b>nmap</b> buyrug'ini tering!</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy3", title: "3-dars: Phishing (O'lja tashlash)", duration: "20 min", xp: 20, content: `<h2>Ijtimoiy Muhandislik</h2><p>Foydalanuvchilarni aldamchi saytlarga kiritish bu Phishing. Odamlarni aldash kompyuterni aldashdan osonroq!</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy4", title: "4-dars: Malware (Zararli fayllar)", duration: "20 min", xp: 20, content: `<h2>Troyalik ot va Viruslar</h2><p>Terminalda papkani ko'rish uchun <b>ls</b> yozamiz. Qani hozirgi hududda qanday shubhali fayllar bor ekan ko'ringchi!</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy5", title: "5-dars: Ransomware haqiqatlari", duration: "25 min", xp: 30, content: `<h2>Tizimni qulflash va pul orqali shantaj</h2><p>Agar siz noto'g'ri havolani bossangiz kompyuter shifrlanadi. Bu hujumdan himoyalanishning yagona yo'li - Backuplardir.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy6", title: "6-dars: Parollar Psixologiyasi", duration: "25 min", xp: 30, content: `<h2>Sizning parolingiz qanchalik oddiy?</h2><p>Sizda nima parollar borligiga qiziqyapman. Terminalga <b>cat passwords.txt</b> deb yozingchi!</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy7", title: "7-dars: Brute Force (Kuch ishlash)", duration: "30 min", xp: 40, content: `<h2>Lug'at tizimi</h2><p>Katta bazalardan millionlab parollarni serverga 1 sekundda 1000 martalab yuborish orqali haqiqiy parolni topish Brute Force sanaladi.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy8", title: "8-dars: DoS va DDoS nima?", duration: "30 min", xp: 40, content: `<h2>Serverni qulatish</h2><p>Bir yo'la 100 mingta kompyuterdan saytga maktub yuborish saytni 'o'chirib' qo'yadi. Agar uni botnet orqali qilsa bu DDOS deyiladi.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy9", title: "9-dars: Network Sniffing", duration: "35 min", xp: 45, content: `<h2>Eshik orqasidan quloq solish</h2><p>Wireshark dasturi orqali tasmada o'tayotgan parollarni tutib olish. Esda tuting, Ochiq Wi-Fi da hech qachon bank ilovalariga kirmang!</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy10", title: "10-dars: Man In The Middle (MITM)", duration: "30 min", xp: 45, content: `<h2>O'rtadagi Odam</h2><p>Foydalanuvchi va Server o'rtasidagi ma'lumotni kimdir ushlab qolib manipulyatsiya qilishi haqida o'rganamiz.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy11", title: "11-dars: SQL Injection (SQLi)", duration: "30 min", xp: 50, content: `<h2>Baza Hukmdori</h2><p>Input maydonlariga <code>' OR 1=1 --</code> deb yozish orqali ma'lumotlar bazasini aldab kirish san'ati.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy12", title: "12-dars: XSS (Cross Site Scripting)", duration: "30 min", xp: 50, content: `<h2>Veb sahifalarga yashirin kod qadash</h2><p>Boshqalar sizning kommentingizni o'qiyotib siz yozgan JavaScript uning brauzerida ishlab ketadi va sessiyasi sizga uchib keladi.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy13", title: "13-dars: CSRF (Cross-Site Request Forgery)", duration: "35 min", xp: 55, content: `<h2>Tasdiqsiz so'rovlar</h2><p>Jabrlanuvchi o'zi bilmagan holda rasm ustiga bosganda bankidan sizga pul o'tkazishi. Buni Token orqali himoyalanadi.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy14", title: "14-dars: Zero-Day Zaifligi", duration: "35 min", xp: 60, content: `<h2>Hech kim bilmaydigan teshik</h2><p>Ilovalar endi chiqgan vaqtdagi noma'lum teshiklar (Zero day) millionlab dollarda baholanadi.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy15", title: "15-dars: Open Source vs Closed Source", duration: "30 min", xp: 50, content: `<h2>Kodni yashirish xavfsizlikmi?</h2><p>Aslida ochiq kodli tizimlar xavfsizroq hisoblanadi. Chunki butun dunyo xato qidiradi. Terminalda <b>echo OpenSource zo'r</b> yozing!</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy16", title: "Masala #1: Social Engineering amaliyoti", duration: "40 min", xp: 70, content: `<h2>Ovozni o'zgartirish vositalari</h2><p>Xavfsizlik eng yomon himoyalangan qatlamidan - Odamdan boshlanadi. Aldamchi yondoshish tahlili mantiqiy sili.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy17", title: "Masala #2: Ma'lumotlarni shifrlash (AES)", duration: "40 min", xp: 70, content: `<h2>Symmetrik Kriptografiya</h2><p>Bir xil kalit bilan qulflab oxirida yana shu kalit bilan ochuvchi tizim.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy18", title: "Masala #3: Asimmetrik Kriptografiya (RSA)", duration: "45 min", xp: 80, content: `<h2>Public & Private Keys</h2><p>Dunyodagi eng xavfsiz ulanish, Telegram va HTTPS qanday ishlashi strukturasi haqida to'la malumot tushunchasi.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy19", title: "Masala #4: Hash funksiyalari (MD5/SHA256)", duration: "35 min", xp: 70, content: `<h2>Orqaga qaytarib bo'lmas mikser</h2><p>Parollar hech qachon aslidek saqlanmaydi, faqat Hashlarga tekshiriladi.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy20", title: "Masala #5: VPN qanday ishlaydi?", duration: "35 min", xp: 60, content: `<h2>Tunnellar o'tish</h2><p>IP manzilingizni ISP (Uztelecom/Beeline) ko'rmasligi shartlari.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy21", title: "21-dars: Firewall va IDS", duration: "35 min", xp: 60, content: `<h2>Kiber-Chegara Qo'shinlari</h2><p>Router darajasidagi firewall qanday ishlashi. Kiruvchi traffiklarni bloklash haqida.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy22", title: "22-dars: Ochiq Portlar Skane qilish", duration: "40 min", xp: 80, content: `<h2>NMAP tushunchasi</h2><p>Terminalda qaysi portlar ochiqligini bilish uchun <b>nmap target</b> yuramiz! Keling buni qora oynada sinaymiz (<b>nmap target</b> deng).</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy23", title: "23-dars: Metasploit Framework Intro", duration: "45 min", xp: 90, content: `<h2>Barcha exploitlar anbaridagi darslar</h2><p>Tayyor hujum skriptlari bo'lgan Metasploit bilan ishlash asoslari.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy24", title: "24-dars: Wi-Fi Hacking asoslari", duration: "40 min", xp: 85, content: `<h2>WPA2/WPA3 teshiklari</h2><p>Aircrack-ng qanday qilib Handshakelarni tutib olishi xususida nazariy dars.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy25", title: "25-dars: Steganografiya", duration: "30 min", xp: 60, content: `<h2>Rasm ichiga virus yashirish</h2><p>Pixels ortida maxfiy axborotni saqlash sirlari.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy26", title: "26-dars: IoT Qurilmalar xavfsizligi", duration: "35 min", xp: 60, content: `<h2>Sizning aqlli sovitkichingiz xaker bo'lishi mumkin!</h2><p>Default parollarni o'zgartirish va zaif IoT qurilmalari tahlili.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy27", title: "27-dars: Risk Managment", duration: "30 min", xp: 50, content: `<h2>CEO nazdida xavfsizlik bahosi</h2><p>Himoyaga ketadigan pul Hujumdan keladigan zarardan oshib ketmasligi haqidagi oltin qoida!</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy28", title: "28-dars: Bug Bounty ga kirish", duration: "40 min", xp: 90, content: `<h2>Qanday qilib qonuniy xaker sifatida pul ishlashadi?</h2><p>HackerOne va BugCrowd maydonlari qanday ishlaydi!</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy29", title: "29-dars: CTF (Capture The Flag) nima?", duration: "45 min", xp: 100, content: `<h2>Xakerlar musobaqasi</h2><p>Tizimlari ichiga berkitilgan flag fayllarini topish yo'llari.</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` },
+      { id: "cy30", title: "30-dars: YAKUNIY LOYIHA: Etik Xaker Va'dasi", duration: "50 min", xp: 150, content: `<h2>Oq Qalpoq qasamyodi</h2><p>Barcha olgan bilimingizni buzishga emas, yaratishga sarflashingiz zarur. Tabriklaymiz siz Asoslarni bitirdingiz!</p><br><br><h3>💻 Amaliyot: Terminal</h3><p>Quyidagi buyruqni terminalga yozib ko'ring (yoki 'Ishga tushirish' ni bosing):</p><pre><code class="language-bash">nmap -sV 192.168.1.100
+
+# Natija shunday ko'rinishi mumkin:
+PORT   STATE SERVICE
+22/tcp open  ssh
+80/tcp open  http</code></pre>` }
     ]
   },
 
