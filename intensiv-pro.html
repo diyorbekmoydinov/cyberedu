@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intensiv PRO Dashboard — HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
+  <link rel="stylesheet" href="css/premium-pro.css">
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        Hunter<span>Edu</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="forum.html">Forum</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color:#ffd700; font-weight:bold;">💎 Premium</a>
+      </div>
+      <div class="nav-actions">
+        <span class="nav-premium-badge">👑 PRO</span>
+        <a href="dashboard.html" class="btn btn-primary btn-sm nav-auth-btn">Dashboard</a>
+        <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+  <!-- Hero -->
+  <section class="pro-hero">
+    <div class="container">
+      <div class="pro-welcome ">
+        <span class="pro-crown">👑</span>
+        <h1>Xush kelibsiz, <span class="gold" id="pro-user-name">Hunter</span>!</h1>
+        <p>Intensiv PRO panel — barcha premium imkoniyatlar shu yerda</p>
+        <div id="pro-days-badge" style="display:inline-block; margin-top:12px; padding:6px 16px; background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.2); border-radius:20px; font-size:0.8rem; color:#ffd700;">
+          ⏳ <span id="pro-days-left">30</span> kun qoldi
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="pro-stats ">
+        <div class="pro-stat-card">
+          <span class="pro-stat-icon">📚</span>
+          <div class="pro-stat-num" id="pro-stat-courses">15</div>
+          <div class="pro-stat-label">Premium Kurslar</div>
+        </div>
+        <div class="pro-stat-card">
+          <span class="pro-stat-icon">⏱️</span>
+          <div class="pro-stat-num">550+</div>
+          <div class="pro-stat-label">Soat Kontent</div>
+        </div>
+        <div class="pro-stat-card">
+          <span class="pro-stat-icon">🖥️</span>
+          <div class="pro-stat-num">20</div>
+          <div class="pro-stat-label">Virtual Mashinalar</div>
+        </div>
+        <div class="pro-stat-card">
+          <span class="pro-stat-icon">🏅</span>
+          <div class="pro-stat-num" id="pro-stat-certs">0</div>
+          <div class="pro-stat-label">Sertifikatlar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRO Courses -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <h2 class="pro-section-title ">🔥 Premium Kurslar</h2>
+      <div class="pro-courses-grid" id="pro-courses-grid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Virtual Lab -->
+      <h2 class="pro-section-title ">🖥️ Virtual Hacking Lab</h2>
+      <div class="pro-courses-grid" id="pro-lab-grid" style="margin-bottom:60px;">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Professional Tools -->
+      <h2 class="pro-section-title ">🔧 Professional Asboblar</h2>
+      <div class="pro-tools-grid" id="pro-tools-grid" style="margin-bottom:60px;">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Portfolio & Career -->
+      <h2 class="pro-section-title ">💼 Karyera Markazi</h2>
+      <div class="pro-tools-grid" id="pro-career-grid" style="margin-bottom:60px;">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Mentor Section -->
+      <h2 class="pro-section-title ">🤝 Mentor va Hamjamiyat</h2>
+      <div class="pro-tools-grid" id="pro-mentor-grid" style="margin-bottom:60px;">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Certificates -->
+      <h2 class="pro-section-title ">🏅 Sertifikatlarim</h2>
+      <div id="pro-certs-list" style="margin-bottom:60px;">
+        <p style="color:var(--text-tertiary);">Kursni tugatganingizda sertifikat avtomatik yaratiladi.</p>
+      </div>
+
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 HunterEdu.uz — Intensiv PRO. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast-msg" id="toast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);padding:14px 28px;background:rgba(16,185,129,0.95);color:#fff;font-weight:600;font-size:0.88rem;border-radius:30px;box-shadow:0 8px 32px rgba(0,0,0,0.3);z-index:10000;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/premium-guard.js"></script>
+  <script src="js/certificate-generator.js"></script>
+  <script>
+  (function() {
+    // Check premium access
+    const premium = localStorage.getItem('hunteredu_premium');
+    if (premium !== 'true') {
+      window.location.href = 'premium.html';
+      return;
+    }
+
+    // Toast helper
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.style.transform = 'translateX(-50%) translateY(0)';
+      setTimeout(() => t.style.transform = 'translateX(-50%) translateY(100px)', 3000);
+    }
+    window.showToast = showToast;
+
+    // User info
+    const user = JSON.parse(localStorage.getItem('hunteredu_current_user') || 'null');
+    if (user) {
+      document.getElementById('pro-user-name').textContent = user.name || 'Hunter';
+    }
+
+    // Days left
+    const info = typeof getPremiumInfo === 'function' ? getPremiumInfo() : { daysLeft: 30 };
+    document.getElementById('pro-days-left').textContent = info.daysLeft;
+
+    // Certs count
+    const certs = JSON.parse(localStorage.getItem('hunteredu_certificates') || '[]');
+    document.getElementById('pro-stat-certs').textContent = certs.length;
+
+    // ========== PREMIUM COURSES ==========
+    const proCourses = [
+      { id:'redteam', icon:'🔴', title:'Red Team Operations', desc:'Hujum simulyatsiyasi va Advanced Penetration Testing usullari', level:'expert', levelText:'Expert', hours:40, lessons:50 },
+      { id:'blueteam', icon:'🔵', title:'Blue Team & SOC', desc:'SOC analitikasi, SIEM tizimlar, threat hunting va incident response', level:'advanced', levelText:'Yuqori', hours:35, lessons:45 },
+      { id:'malware', icon:'🟣', title:'Malware Analysis', desc:'Zararli dasturlarni statik va dinamik tahlil qilish usullari', level:'advanced', levelText:'Yuqori', hours:30, lessons:40 },
+      { id:'bugbounty', icon:'🟠', title:'Bug Bounty Hunting', desc:'HackerOne, Bugcrowd platformalarida zaiflik topib pul ishlash', level:'intermediate', levelText:"O'rta", hours:25, lessons:35 },
+      { id:'cloud', icon:'☁️', title:'Cloud Security (AWS)', desc:'AWS, Azure va GCP bulut xavfsizligi, IAM, S3, Lambda himoyasi', level:'intermediate', levelText:"O'rta", hours:30, lessons:40 },
+      { id:'reverse', icon:'⚙️', title:'Reverse Engineering', desc:"Dasturlarni disassembly, debugging va teskari muhandislik qilish", level:'advanced', levelText:'Yuqori', hours:35, lessons:45 },
+      { id:'osint', icon:'🔍', title:'OSINT & Digital Forensics', desc:"Ochiq ma'lumotlar tahlili va raqamli tergo usullari", level:'intermediate', levelText:"O'rta", hours:25, lessons:35 },
+      { id:'webadv', icon:'🌐', title:'Advanced Web Exploitation', desc:'SQLi, XSS, SSRF, IDOR, Race Condition chuqur tahlil', level:'advanced', levelText:'Yuqori', hours:30, lessons:40 },
+      { id:'apisec', icon:'📡', title:'API Security & GraphQL', desc:'REST API, GraphQL zaifliklari va himoya usullari', level:'intermediate', levelText:"O'rta", hours:20, lessons:30 },
+      { id:'zeroday', icon:'💀', title:'Zero-Day Research', desc:"Yangi zaifliklarni kashf qilish, fuzzing va exploit yozish", level:'expert', levelText:'Expert', hours:40, lessons:50 },
+      { id:'pythonhack', icon:'🐍', title:'Python for Hackers', desc:"Python bilan exploit, scanner va automation tool yaratish", level:'advanced', levelText:'Yuqori', hours:25, lessons:35 },
+      { id:'activedir', icon:'🛡️', title:'Active Directory Hacking', desc:'Windows domenlar, Kerberos, NTLM hujum va himoya', level:'advanced', levelText:'Yuqori', hours:30, lessons:40 },
+      { id:'mobilesec', icon:'📱', title:'Mobile App Security', desc:'Android va iOS ilovalar zaifliklari va pentesting', level:'intermediate', levelText:"O'rta", hours:25, lessons:35 },
+      { id:'cryptoeng', icon:'🔐', title:'Cryptography Engineering', desc:"Kriptografik protokollar, TLS, blockchain xavfsizligi", level:'advanced', levelText:'Yuqori', hours:30, lessons:40 },
+      { id:'devsecops', icon:'🏗️', title:'DevSecOps Pipeline', desc:'CI/CD pipeline xavfsizligi, Docker, Kubernetes hardening', level:'intermediate', levelText:"O'rta", hours:25, lessons:35 }
+    ];
+
+    const coursesGrid = document.getElementById('pro-courses-grid');
+    coursesGrid.innerHTML = proCourses.map(c => {
+      const progress = JSON.parse(localStorage.getItem('hunteredu_pro_' + c.id) || '{"done":0}');
+      const pct = Math.round((progress.done / c.lessons) * 100);
+      return `
+        <div class="pro-course-card " onclick="openProCourse('${c.id}')">
+          <span class="pro-course-icon">${c.icon}</span>
+          <span class="pro-course-level ${c.level}">${c.levelText}</span>
+          <div class="pro-course-title">${c.title}</div>
+          <div class="pro-course-desc">${c.desc}</div>
+          <div style="margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-tertiary);margin-bottom:4px;">
+              <span>${progress.done}/${c.lessons} dars</span><span>${pct}%</span>
+            </div>
+            <div style="height:4px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;">
+              <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--accent-green),#ffd700);border-radius:4px;transition:width 0.5s;"></div>
+            </div>
+          </div>
+          <div class="pro-course-meta">
+            <span>📖 ${c.lessons} dars</span>
+            <span>⏱️ ${c.hours} soat</span>
+          </div>
+        </div>`;
+    }).join('');
+
+    // ========== VIRTUAL LAB ==========
+    const labs = [
+      { icon:'🖥️', title:'Metasploitable 2', desc:'Zaif Linux server — nmap, exploit', difficulty:'Oson' },
+      { icon:'🪟', title:'Windows AD Lab', desc:'Active Directory domen muhiti', difficulty:'Qiyin' },
+      { icon:'🌐', title:'DVWA (Web App)', desc:'Web zaifliklar laboratoriyasi', difficulty:'Oson' },
+      { icon:'📡', title:'Network Lab', desc:'Tarmoq sniffing va MITM', difficulty:"O'rta" },
+      { icon:'🐧', title:'Linux PrivEsc', desc:'Linux privilege escalation', difficulty:"O'rta" },
+      { icon:'💀', title:'Buffer Overflow Lab', desc:'Stack/Heap overflow mashqlari', difficulty:'Qiyin' },
+      { icon:'🔐', title:'Crypto Challenge', desc:'Shifrlash algoritmlarini buzish', difficulty:"O'rta" },
+      { icon:'📱', title:'Mobile Pentest Lab', desc:'Android APK analizi muhiti', difficulty:"O'rta" },
+    ];
+
+    document.getElementById('pro-lab-grid').innerHTML = labs.map(l => `
+      <div class="pro-course-card " onclick="showToast('🖥️ ${l.title} yuklanmoqda...')">
+        <span class="pro-course-icon">${l.icon}</span>
+        <span class="pro-course-level ${l.difficulty === 'Qiyin' ? 'expert' : l.difficulty === "O'rta" ? 'advanced' : 'intermediate'}">${l.difficulty}</span>
+        <div class="pro-course-title">${l.title}</div>
+        <div class="pro-course-desc">${l.desc}</div>
+        <div class="pro-course-meta"><span>🎯 Flag topish</span><span>⏱️ 2 soat</span></div>
+      </div>`).join('');
+
+    // ========== TOOLS ==========
+    const tools = [
+      { icon:'🔑', name:'Password Checker', desc:'Parol kuchini tekshirish' },
+      { icon:'🔍', name:'Subdomain Scanner', desc:'Subdomenlarni topish' },
+      { icon:'📊', name:'Network Analyzer', desc:'Tarmoq trafigini tahlil' },
+      { icon:'#️⃣', name:'Hash Generator', desc:'MD5, SHA256 hash yaratish' },
+      { icon:'🔓', name:'Hash Cracker', desc:'Hash qiymatlarini buzish' },
+      { icon:'📋', name:'Security Checklist', desc:'Xavfsizlik tekshiruv ro\'yxati' },
+      { icon:'🌐', name:'HTTP Headers', desc:'Sayt headerlarini tekshirish' },
+      { icon:'📧', name:'Email OSINT', desc:'Email bo\'yicha ma\'lumot topish' },
+    ];
+
+    document.getElementById('pro-tools-grid').innerHTML = tools.map(t => `
+      <div class="pro-tool-card " onclick="showToast('🔧 ${t.name} ochilmoqda...')">
+        <span class="pro-tool-icon">${t.icon}</span>
+        <div class="pro-tool-name">${t.name}</div>
+        <div class="pro-tool-desc">${t.desc}</div>
+      </div>`).join('');
+
+    // ========== CAREER ==========
+    const career = [
+      { icon:'📄', name:'CV Generator', desc:'Professional resume yaratish' },
+      { icon:'📁', name:'Portfolio Builder', desc:'Loyihalar galereyasi' },
+      { icon:'🎤', name:'Mock Interview', desc:'Intervyu simulyatori' },
+      { icon:'💰', name:'Salary Calculator', desc:'Maosh hisoblash' },
+      { icon:'🏢', name:'IT Kompaniyalar', desc:"O'zbekiston IT bozori" },
+      { icon:'💼', name:'Vakansiyalar', desc:'Ishga joylashish' },
+    ];
+
+    document.getElementById('pro-career-grid').innerHTML = career.map(c => `
+      <div class="pro-tool-card " onclick="showToast('💼 ${c.name} ochilmoqda...')">
+        <span class="pro-tool-icon">${c.icon}</span>
+        <div class="pro-tool-name">${c.name}</div>
+        <div class="pro-tool-desc">${c.desc}</div>
+      </div>`).join('');
+
+    // ========== MENTOR ==========
+    const mentor = [
+      { icon:'🤖', name:'AI Mentor Chat', desc:'24/7 AI yordamchi' },
+      { icon:'📅', name:'Zoom Bron', desc:'1:1 mentor suhbat' },
+      { icon:'📋', name:'Haftalik Reja', desc:'Vazifalar va maqsadlar' },
+      { icon:'💬', name:'PRO Forum', desc:'Yopiq hamjamiyat' },
+      { icon:'🏆', name:'Haftalik Musobaqa', desc:'PRO CTF challenge' },
+      { icon:'🎁', name:'Bonuslar', desc:"Sovg'alar va chegirmalar" },
+    ];
+
+    document.getElementById('pro-mentor-grid').innerHTML = mentor.map(m => `
+      <div class="pro-tool-card " onclick="showToast('🤝 ${m.name} ochilmoqda...')">
+        <span class="pro-tool-icon">${m.icon}</span>
+        <div class="pro-tool-name">${m.name}</div>
+        <div class="pro-tool-desc">${m.desc}</div>
+      </div>`).join('');
+
+    // ========== CERTIFICATES LIST ==========
+    if (certs.length > 0) {
+      document.getElementById('pro-certs-list').innerHTML = certs.map(c => `
+        <div style="display:flex;align-items:center;gap:16px;padding:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:14px;margin-bottom:10px;">
+          <span style="font-size:2rem;">🏅</span>
+          <div style="flex:1;">
+            <div style="font-weight:700;font-size:0.9rem;">${c.course}</div>
+            <div style="font-size:0.75rem;color:var(--text-tertiary);">${c.date} • ID: ${c.id}</div>
+          </div>
+          <button onclick="generateCertificate({userName:'${c.user}',courseName:'${c.course}'})" class="btn btn-secondary btn-sm" style="font-size:0.75rem;">📥 Yuklab olish</button>
+        </div>`).join('');
+    }
+
+    // Open course
+    window.openProCourse = function(courseId) {
+      showToast('📚 Kurs ochilmoqda: ' + courseId);
+      // Could navigate to a lesson page
+      // window.location.href = 'lesson.html?course=' + courseId + '&pro=1';
+    };
+
+  })();
+  </script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/shared-loader.js"></script>
+</body>
+</html>

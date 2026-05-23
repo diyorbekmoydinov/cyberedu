@@ -3,266 +3,171 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HunterEdu.uz Peshqadamlar Doskasi — Eng faol o'quvchilar reytingi, yutuqlar va sertifikatlar.">
-  <title>Reyting va Yutuqlar — HunterEdu.uz</title>
+  <title>Reyting — HunterEdu.uz</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
   <style>
-    .leaderboard-row { transition: all var(--transition-fast); }
-    .leaderboard-row:hover { background: rgba(0,255,136,0.03) !important; }
-    .leaderboard-row.current-user { animation: glow 3s ease infinite; }
-    .xp-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: var(--space-2xl); text-align: center; position: relative; overflow: hidden; }
-    .xp-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent-green), var(--accent-blue), var(--accent-purple)); }
-    .xp-big { font-family: var(--font-mono); font-size: 3.5rem; font-weight: 900; background: linear-gradient(135deg, var(--accent-green), var(--accent-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-md); }
-    .badge-card { transition: all var(--transition-normal); }
-    .badge-card.earned:hover { transform: translateY(-4px); box-shadow: var(--shadow-glow-green); }
-    .cert-card { cursor: pointer; transition: all var(--transition-normal); }
-    .cert-card:hover { transform: translateY(-3px); border-color: var(--accent-green); box-shadow: var(--shadow-glow-green); }
-    .tabs-container { margin-bottom: var(--space-2xl); }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-    @media (max-width: 768px) {
-      .leaderboard-row { grid-template-columns: 40px 36px 1fr 80px !important; }
-      .leaderboard-row > div:nth-child(5), .leaderboard-row > div:nth-child(6) { display: none; }
-      .xp-big { font-size: 2.5rem; }
-    }
+    .lb-hero { padding: calc(var(--nav-height) + var(--space-3xl)) 0 var(--space-2xl); text-align: center; }
+    .lb-podium { display: flex; justify-content: center; align-items: flex-end; gap: var(--space-lg); margin: var(--space-2xl) auto; max-width: 600px; }
+    .lb-podium-item { text-align: center; flex: 1; }
+    .lb-podium-avatar { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: #fff; }
+    .lb-podium-name { font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+    .lb-podium-xp { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; }
+    .lb-podium-bar { border-radius: var(--radius-lg) var(--radius-lg) 0 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: var(--space-md); font-size: 2rem; font-weight: 900; }
+    .lb-podium-item:nth-child(1) .lb-podium-bar { height: 160px; background: linear-gradient(to top, rgba(192,192,192,0.1), rgba(192,192,192,0.03)); border: 1px solid rgba(192,192,192,0.15); }
+    .lb-podium-item:nth-child(2) .lb-podium-bar { height: 200px; background: linear-gradient(to top, rgba(255,215,0,0.1), rgba(255,215,0,0.03)); border: 1px solid rgba(255,215,0,0.15); }
+    .lb-podium-item:nth-child(3) .lb-podium-bar { height: 130px; background: linear-gradient(to top, rgba(205,127,50,0.1), rgba(205,127,50,0.03)); border: 1px solid rgba(205,127,50,0.15); }
+
+    .lb-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+    .lb-table th { padding: 12px 16px; text-align: left; font-size: 0.75rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border-glass); }
+    .lb-table td { padding: 14px 16px; font-size: 0.88rem; }
+    .lb-table tr:not(:first-child) { background: var(--gradient-card); border: 1px solid var(--border-glass); }
+    .lb-table tr:not(:first-child):hover { background: rgba(0,255,136,0.02); }
+    .lb-table tr:not(:first-child) td:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+    .lb-table tr:not(:first-child) td:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    .lb-rank { font-weight: 900; font-family: var(--font-mono); font-size: 1rem; }
+    .lb-rank.gold { color: #ffd700; }
+    .lb-rank.silver { color: #c0c0c0; }
+    .lb-rank.bronze { color: #cd7f32; }
+    .lb-user { display: flex; align-items: center; gap: var(--space-sm); }
+    .lb-mini-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; color: #fff; flex-shrink: 0; }
+    .lb-user-name { font-weight: 600; }
+    .lb-xp { font-family: var(--font-mono); font-weight: 700; color: var(--accent-green); }
+    .lb-badges { display: flex; gap: 4px; }
+    .lb-badge { font-size: 0.9rem; }
+    .lb-current { background: rgba(0,255,136,0.04) !important; border: 1px solid rgba(0,255,136,0.15) !important; }
+
+    @media(max-width:768px) { .lb-podium { flex-direction: row; gap: var(--space-sm); } .lb-table { display: block; overflow-x: auto; } }
   </style>
 </head>
 <body>
   <div class="grid-bg"></div>
-
-  <!-- Navigation -->
   <nav class="navbar" id="navbar">
     <div class="container">
       <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
-            <div class="nav-links" id="nav-links">
+                  <div class="nav-links" id="nav-links">
         <a href="index.html">Bosh sahifa</a>
         <a href="courses.html">Kurslar</a>
         <a href="blog.html">Blog</a>
         <a href="tools.html">Asboblar</a>
         <a href="games.html">O'yinlar</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
         <a href="forum.html">Forum</a>
+        <a href="leaderboard.html" class="active">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
       </div>
-      <div class="nav-actions">
-        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
-          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
-        </button>
-        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🇬🇧 EN</button>
-        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Menyu"><span></span><span></span><span></span></button>
-      </div>
+      <div class="nav-actions"><a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a><button class="nav-toggle" id="nav-toggle" aria-label="Menyu"><span></span><span></span><span></span></button></div>
     </div>
   </nav>
 
-  <!-- Page Header -->
-  <div class="page-header">
+  <section class="lb-hero">
     <div class="container">
-      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>🏆</span> Reyting va Yutuqlar</div>
-      <h1>Peshqadamlar <span class="text-gradient">Doskasi</span></h1>
-      <p style="max-width:650px;margin:var(--space-md) auto 0;">XP yig'ing, darajangizni oshiring va sertifikatlar oling!</p>
-    </div>
-  </div>
+      <div class="section-tag " style="display:inline-flex;margin-bottom:var(--space-md);"><span>🏆</span> Reyting Jadvali</div>
+      <h1 class="">Eng <span class="text-gradient">faol o'quvchilar</span></h1>
+      <p class="" style="max-width:500px;margin:var(--space-sm) auto 0;">Kurslarni o'qing, CTF mashqlarni yeching va reytingda yuqoriga ko'taring!</p>
 
-  <!-- Content -->
-  <section class="section" style="padding-top:0;">
-    <div class="container">
-
-      <!-- Your XP Card -->
-      <div class="xp-card" style="margin-bottom:var(--space-2xl);">
-        <div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:var(--space-xl);align-items:center;">
-          <div>
-            <div class="xp-big xp-display">0 XP</div>
-            <div class="xp-level-num" style="color:var(--text-tertiary);margin-top:var(--space-xs);">Daraja 1</div>
-          </div>
-          <div>
-            <div class="level-display" style="font-size:1.3rem;font-weight:700;margin-bottom:var(--space-sm);">🐣 Yangi</div>
-            <div style="width:100%;height:10px;background:var(--bg-tertiary);border-radius:var(--radius-full);overflow:hidden;">
-              <div class="xp-progress-bar" style="height:100%;width:0%;border-radius:var(--radius-full);transition:width 1s ease;"></div>
-            </div>
-            <div class="xp-next-level" style="font-size:0.8rem;color:var(--text-tertiary);margin-top:var(--space-xs);">Keyingi daraja: 100 XP</div>
-          </div>
-          <div>
-            <div style="font-size:2rem;margin-bottom:var(--space-xs);">🏅</div>
-            <div style="font-size:0.85rem;color:var(--text-tertiary);" id="badges-count">0 yutuq</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tabs -->
-      <div class="tabs-container">
-        <div class="tabs" style="max-width:500px;">
-          <button class="tab active" onclick="switchTab('leaderboard-tab', this)">🏆 Reyting</button>
-          <button class="tab" onclick="switchTab('badges-tab', this)">🏅 Yutuqlar</button>
-          <button class="tab" onclick="switchTab('certs-tab', this)">📜 Sertifikatlar</button>
-        </div>
-      </div>
-
-      <!-- Leaderboard Tab -->
-      <div class="tab-content active" id="leaderboard-tab">
-        <div class="card" style="padding:0;overflow:hidden;">
-          <!-- Table Header -->
-          <div style="display:grid;grid-template-columns:60px 48px 1fr 100px 100px 80px;align-items:center;padding:var(--space-md) var(--space-lg);background:var(--bg-tertiary);border-bottom:1px solid var(--border-color);">
-            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);text-align:center;">O'rin</div>
-            <div></div>
-            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);">Ism</div>
-            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);">XP</div>
-            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);">Daraja</div>
-            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);text-align:center;">Yutuqlar</div>
-          </div>
-          <!-- Rows -->
-          <div id="leaderboard-table">
-            <!-- Rendered by achievements.js -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Badges Tab -->
-      <div class="tab-content" id="badges-tab">
-        <div style="margin-bottom:var(--space-xl);">
-          <h3 style="margin-bottom:var(--space-sm);">🏅 Yutuqlar (Badges)</h3>
-          <p style="color:var(--text-secondary);font-size:0.95rem;">Mashqlar ishlang, kurslar tugatang va forumda faol bo'ling — har biri uchun maxsus yutuqlar oling!</p>
-        </div>
-        <div class="badges-grid" id="badges-grid">
-          <!-- Rendered by achievements.js -->
-        </div>
-      </div>
-
-      <!-- Certificates Tab -->
-      <div class="tab-content" id="certs-tab">
-        <div style="margin-bottom:var(--space-xl);">
-          <h3 style="margin-bottom:var(--space-sm);">📜 Sertifikatlar</h3>
-          <p style="color:var(--text-secondary);font-size:0.95rem;">Kursni to'liq tugatganingizda avtomatik sertifikat generatsiya qilinadi.</p>
-        </div>
-
-        <div class="grid grid-3">
-          <div class="card cert-card" onclick="generateCertificate('Python Dasturlash Asoslari')">
-            <div style="text-align:center;">
-              <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">📜</div>
-              <h4 style="font-size:0.95rem;margin-bottom:4px;">Python Dasturlash Asoslari</h4>
-              <p style="font-size:0.8rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">15 dars tugatildi</p>
-              <span class="btn btn-primary btn-sm" style="width:100%;">🎓 Sertifikat olish</span>
-            </div>
-          </div>
-
-          <div class="card cert-card" onclick="generateCertificate('Kiberxavfsizlik Asoslari')">
-            <div style="text-align:center;">
-              <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">📜</div>
-              <h4 style="font-size:0.95rem;margin-bottom:4px;">Kiberxavfsizlik Asoslari</h4>
-              <p style="font-size:0.8rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">12 dars tugatildi</p>
-              <span class="btn btn-primary btn-sm" style="width:100%;">🎓 Sertifikat olish</span>
-            </div>
-          </div>
-
-          <div class="card cert-card" onclick="generateCertificate('Kali Linux Qo\\'llanmasi')">
-            <div style="text-align:center;">
-              <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">📜</div>
-              <h4 style="font-size:0.95rem;margin-bottom:4px;">Kali Linux Qo'llanmasi</h4>
-              <p style="font-size:0.8rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">18 dars tugatildi</p>
-              <span class="btn btn-primary btn-sm" style="width:100%;">🎓 Sertifikat olish</span>
-            </div>
-          </div>
-
-          <div class="card cert-card" onclick="generateCertificate('Tarmoq Xavfsizligi')">
-            <div style="text-align:center;">
-              <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">📜</div>
-              <h4 style="font-size:0.95rem;margin-bottom:4px;">Tarmoq Xavfsizligi</h4>
-              <p style="font-size:0.8rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">14 dars tugatildi</p>
-              <span class="btn btn-primary btn-sm" style="width:100%;">🎓 Sertifikat olish</span>
-            </div>
-          </div>
-
-          <div class="card cert-card" onclick="generateCertificate('Etik Xakerlik Kursi')">
-            <div style="text-align:center;">
-              <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">📜</div>
-              <h4 style="font-size:0.95rem;margin-bottom:4px;">Etik Xakerlik Kursi</h4>
-              <p style="font-size:0.8rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">22 dars tugatildi</p>
-              <span class="btn btn-primary btn-sm" style="width:100%;">🎓 Sertifikat olish</span>
-            </div>
-          </div>
-
-          <div class="card cert-card" onclick="generateCertificate('Web Dasturlash Asoslari')">
-            <div style="text-align:center;">
-              <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">📜</div>
-              <h4 style="font-size:0.95rem;margin-bottom:4px;">Web Dasturlash Asoslari</h4>
-              <p style="font-size:0.8rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">20 dars tugatildi</p>
-              <span class="btn btn-primary btn-sm" style="width:100%;">🎓 Sertifikat olish</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      <!-- Podium -->
+      <div class="lb-podium " id="lb-podium"></div>
     </div>
   </section>
 
-  <!-- Certificate Modal -->
-  <div class="modal-overlay" id="certificate-modal">
-    <div class="modal" style="max-width:900px;padding:var(--space-lg);">
-      <div class="modal-header">
-        <h3>🎓 Sertifikatingiz</h3>
-        <button class="modal-close" onclick="closeModal('certificate-modal')">✕</button>
-      </div>
-      <div id="certificate-display" style="display:flex;justify-content:center;overflow:auto;"></div>
-      <div style="margin-top:var(--space-lg);text-align:center;">
-        <button class="btn btn-primary" onclick="window.print()">🖨️ Chop etish / PDF saqlash</button>
-        <button class="btn btn-ghost" onclick="closeModal('certificate-modal')" style="margin-left:var(--space-sm);">Yopish</button>
-      </div>
+  <section class="section" style="padding-top:0;">
+    <div class="container" style="max-width:900px;">
+      <table class="lb-table " id="lb-table">
+        <thead><tr><th>#</th><th>O'quvchi</th><th>XP</th><th>Yutuqlar</th><th>Darslar</th></tr></thead>
+        <tbody id="lb-tbody"></tbody>
+      </table>
     </div>
-  </div>
+  </section>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
-          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
-          <div class="footer-social"><a href="#">📱</a><a href="#">🎬</a><a href="#">💻</a><a href="#">📸</a></div>
-        </div>
-                <div class="footer-col">
-          <h4>Sahifalar</h4>
-          <ul>
-            <li><a href="courses.html">Kurslar</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="tools.html">Asboblar</a></li>
-            <li><a href="games.html">O'yinlar</a></li>
-            <li><a href="career.html">Kasb xaritasi</a></li>
-            <li><a href="quiz.html">Viktorina</a></li>
-          </ul>
-        </div>
-        <div class="footer-col"><h4>Hamjamiyat</h4><ul><li><a href="forum.html">Forum</a></li><li><a href="leaderboard.html">Reyting</a></li><li><a href="login.html">Kirish</a></li></ul></div>
-        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="#">Telegram: @HunterEdu_uz</a></li><li><a href="#">Email: info@HunterEdu.uz</a></li></ul></div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
-        <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
-      </div>
+      <div class="footer-bottom"><span>© 2026 HunterEdu.uz</span><span>O'zbekiston 🇺🇿</span></div>
     </div>
   </footer>
 
-  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/achievements.js"></script>
+  <script src="js/scroll-animations.js"></script>
   <script>
-    function switchTab(tabId, btn) {
-      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
-      document.getElementById(tabId)?.classList.add('active');
-      btn.classList.add('active');
+  (function() {
+    const currentUser = JSON.parse(localStorage.getItem('hunteredu_current_user') || 'null');
+    const userXp = parseInt(localStorage.getItem('hunteredu_xp') || '0');
+    const colors = ['#00ff88,#00b4ff', '#8b5cf6,#ff6b9d', '#ff9f43,#ffc93c', '#00b4ff,#8b5cf6', '#ef4444,#f97316', '#10b981,#14b8a6', '#f59e0b,#ef4444', '#6366f1,#8b5cf6', '#ec4899,#f43f5e', '#06b6d4,#0ea5e9'];
+
+    // Generate demo leaderboard + inject current user
+    const demoUsers = [
+      { name: 'CyberHunter_UZ', xp: 2850, lessons: 45, badges: ['🚩','⚔️','⭐','💎'] },
+      { name: 'HackerQiz', xp: 2340, lessons: 38, badges: ['🚩','⚔️','⭐'] },
+      { name: 'PythonMaster', xp: 1980, lessons: 32, badges: ['🐍','⭐'] },
+      { name: 'LinuxPro_99', xp: 1750, lessons: 28, badges: ['🚩','⭐'] },
+      { name: 'WebDefender', xp: 1520, lessons: 25, badges: ['🚩'] },
+      { name: 'CryptoKing', xp: 1280, lessons: 22, badges: ['🔐'] },
+      { name: 'NetNinja', xp: 980, lessons: 18, badges: ['📡'] },
+      { name: 'BugBounty_Ali', xp: 750, lessons: 14, badges: ['🚩'] },
+      { name: 'KaliExplorer', xp: 520, lessons: 10, badges: [] },
+      { name: 'NewHacker_01', xp: 280, lessons: 6, badges: [] },
+    ];
+
+    // Insert current user
+    if (currentUser && userXp > 0) {
+      const existing = demoUsers.findIndex(u => u.name === currentUser.name);
+      if (existing === -1) {
+        let totalLessons = 0;
+        ['python','kalilinux','javascript','htmlcss','network','crypto'].forEach(c => {
+          const p = JSON.parse(localStorage.getItem(`hunteredu_progress_${c}`) || '{}');
+          totalLessons += Object.keys(p).length;
+        });
+        const userBadges = JSON.parse(localStorage.getItem('hunteredu_badges') || '[]');
+        const badgeIcons = userBadges.slice(0, 4).map(b => {
+          if (b === 'first_flag') return '🚩';
+          if (b === 'ctf_warrior') return '⚔️';
+          if (b === 'xp_500') return '⭐';
+          return '🏅';
+        });
+        demoUsers.push({ name: currentUser.name, xp: userXp, lessons: totalLessons, badges: badgeIcons, isMe: true });
+      }
     }
 
-    // Update badges count
-    const badges = JSON.parse(localStorage.getItem('HunterEdu_badges') || '[]');
-    const bc = document.getElementById('badges-count');
-    if (bc) bc.textContent = badges.length + ' yutuq';
+    demoUsers.sort((a, b) => b.xp - a.xp);
+
+    // Podium (top 3)
+    const podiumOrder = [1, 0, 2]; // silver, gold, bronze
+    const medals = ['🥈', '🥇', '🥉'];
+    const top3 = demoUsers.slice(0, 3);
+    document.getElementById('lb-podium').innerHTML = podiumOrder.map(i => {
+      const u = top3[i];
+      if (!u) return '';
+      const c = colors[i].split(',');
+      return `<div class="lb-podium-item">
+        <div class="lb-podium-avatar" style="background:linear-gradient(135deg,${c[0]},${c[1]});">${u.name.charAt(0)}</div>
+        <div class="lb-podium-name">${u.name}</div>
+        <div class="lb-podium-xp" style="color:${c[0]};">${u.xp} XP</div>
+        <div class="lb-podium-bar">${medals[i]}</div>
+      </div>`;
+    }).join('');
+
+    // Full table
+    document.getElementById('lb-tbody').innerHTML = demoUsers.map((u, i) => {
+      const rank = i + 1;
+      const c = colors[i % colors.length].split(',');
+      const rankClass = rank === 1 ? 'gold' : rank === 2 ? 'silver' : rank === 3 ? 'bronze' : '';
+      const rowClass = u.isMe ? 'lb-current' : '';
+      return `<tr class="${rowClass}">
+        <td><span class="lb-rank ${rankClass}">${rank}</span></td>
+        <td><div class="lb-user"><div class="lb-mini-avatar" style="background:linear-gradient(135deg,${c[0]},${c[1]});">${u.name.charAt(0)}</div><span class="lb-user-name">${u.name}${u.isMe ? ' (siz)' : ''}</span></div></td>
+        <td><span class="lb-xp">${u.xp.toLocaleString()}</span></td>
+        <td><div class="lb-badges">${u.badges.map(b => `<span class="lb-badge">${b}</span>`).join('') || '—'}</div></td>
+        <td>${u.lessons}</td>
+      </tr>`;
+    }).join('');
+  })();
   </script>
   <script src="js/cyber-effects.js"></script>
-  <script src="js/page-transition.js"></script>
+  <script src="js/shared-loader.js"></script>
 </body>
 </html>

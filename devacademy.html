@@ -3,2027 +3,736 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DevAcademy.uz — O'zbek tilida IT ta'lim platformasi. HTML, CSS, JavaScript, Python, React, AI va boshqa ko'plab yo'nalishlarda professional kurslar.">
-  <meta name="keywords" content="dasturlash, python, javascript, react, node.js, IT ta'lim, o'zbek tili, web development, devacademy">
-  <title>DevAcademy.uz — IT Ta'lim Platformasi | HunterEdu.uz</title>
+  <title>DevAcademy | HunterEdu.uz</title>
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
 
   <style>
-    /* ============================================================
-       DevAcademy Page — Premium Custom Styles
-       ============================================================ */
-
-    /* === DEVACADEMY HERO === */
-    .da-hero {
-      position: relative;
-      padding: calc(var(--nav-height) + 80px) 0 80px;
-      overflow: hidden;
+    /* DevAcademy specific layout */
+    .academy-page {
+      padding-top: calc(var(--nav-height) + 40px);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-    }
-
-    .da-hero-bg {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(ellipse 70% 50% at 60% 30%, rgba(99,102,241,0.12), transparent),
-        radial-gradient(ellipse 50% 40% at 20% 70%, rgba(139,92,246,0.06), transparent),
-        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(236,72,153,0.05), transparent);
-    }
-
-    .da-hero-content {
       text-align: center;
+    }
+
+    .academy-hero {
       max-width: 800px;
-      margin: 0 auto;
-      padding: 0 var(--space-xl);
-    }
-
-    .da-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 20px;
-      background: rgba(99,102,241,0.08);
-      border: 1px solid rgba(99,102,241,0.2);
-      border-radius: var(--radius-full);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #a5b4fc;
-      margin-bottom: var(--space-xl);
-    }
-
-    .da-pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 8px rgba(16,185,129,0.6);
-      animation: daPulse 2s ease-in-out infinite;
-    }
-
-    @keyframes daPulse {
-      0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(16,185,129,0.6); }
-      50% { opacity: 0.5; box-shadow: 0 0 16px rgba(16,185,129,0.8); }
-    }
-
-    .da-hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: -0.04em;
-      margin-bottom: var(--space-md);
-    }
-
-    .da-gradient-text {
-      background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6, #fb7185);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .da-typing-pill {
-      display: inline-flex;
-      padding: 6px 20px;
-      background: rgba(99,102,241,0.1);
-      border: 1px solid rgba(99,102,241,0.25);
-      border-radius: var(--radius-full);
-      margin-bottom: var(--space-xl);
-      min-width: 140px;
-      min-height: 36px;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .da-typing-text {
-      color: #a5b4fc;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .da-typing-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1.1em;
-      background: #a5b4fc;
-      margin-left: 2px;
-      animation: daBlink 1s step-end infinite;
-      vertical-align: text-bottom;
-    }
-
-    @keyframes daBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    .da-hero-subtitle {
-      font-size: 1.05rem;
-      color: #7c8db5;
-      line-height: 1.8;
-      max-width: 550px;
-      margin: 0 auto var(--space-2xl);
-    }
-
-    .da-hero-subtitle strong {
-      color: var(--text-primary);
-      font-weight: 700;
-    }
-
-    .da-hero-actions {
-      display: flex;
-      gap: var(--space-md);
-      justify-content: center;
-      flex-wrap: wrap;
       margin-bottom: var(--space-3xl);
     }
 
-    .da-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 28px;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
-      border-radius: var(--radius-full);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.95rem;
-      box-shadow: 0 8px 32px rgba(99,102,241,0.4);
-      transition: all 0.3s ease;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
+    .academy-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: var(--space-md);
+      font-weight: 900;
     }
 
-    .da-btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 40px rgba(99,102,241,0.5);
-      color: #fff;
+    .academy-hero p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
     }
 
-    .da-btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 22px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: var(--radius-full);
-      color: var(--text-primary);
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: all 0.3s ease;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .da-btn-outline:hover {
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(255,255,255,0.2);
-      color: var(--text-primary);
-    }
-
-    .da-play-circle {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #ec4899);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      color: #fff;
-    }
-
-    /* === STATS BAR === */
-    .da-stats-bar {
+    .path-selection {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid rgba(255,255,255,0.06);
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-xl);
+      width: 100%;
+      max-width: 1200px;
+      padding: 0 var(--space-xl);
+      margin-bottom: var(--space-4xl);
+    }
+
+    .path-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--border-glass);
       border-radius: var(--radius-xl);
-      padding: var(--space-xl);
-      box-shadow: 0 0 60px rgba(99,102,241,0.04);
-      max-width: 750px;
-      margin: 0 auto;
-    }
-
-    .da-stat-item {
-      text-align: center;
+      padding: var(--space-2xl);
+      text-align: left;
+      transition: all 0.3s ease;
+      cursor: pointer;
       position: relative;
+      overflow: hidden;
     }
 
-    .da-stat-item:not(:first-child)::before {
+    .path-card::before {
       content: '';
       position: absolute;
-      left: 0;
-      top: 10%;
-      height: 80%;
-      width: 1px;
-      background: rgba(255,255,255,0.06);
+      inset: 0;
+      background: var(--gradient-primary);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 0;
     }
 
-    .da-stat-number {
-      font-size: clamp(1.3rem, 3vw, 1.6rem);
-      font-weight: 900;
-      background: linear-gradient(180deg, #fff, #a5b4fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      letter-spacing: -0.02em;
+    .path-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-hover);
+      box-shadow: 0 10px 30px rgba(0,255,136,0.1);
     }
 
-    .da-stat-suffix {
-      font-size: 0.9rem;
-      font-weight: 900;
-      color: #6366f1;
+    .path-card:hover::before {
+      opacity: 0.05;
     }
 
-    .da-stat-label {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #3d4f72;
-      letter-spacing: 0.5px;
-      margin-top: 2px;
-    }
-
-    /* === TECH SCROLL === */
-    .da-tech-scroll {
-      padding: var(--space-xl) 0;
-      background: rgba(6,10,18,0.8);
-      border-top: 1px solid rgba(255,255,255,0.04);
-      border-bottom: 1px solid rgba(255,255,255,0.04);
-      overflow: hidden;
-    }
-
-    .da-tech-title {
-      text-align: center;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #3d4f72;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+    .path-icon {
+      font-size: 3rem;
       margin-bottom: var(--space-md);
-    }
-
-    .da-tech-track {
-      display: flex;
-      animation: daScroll 40s linear infinite;
-      width: max-content;
-    }
-
-    .da-tech-track:hover {
-      animation-play-state: paused;
-    }
-
-    @keyframes daScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .da-tech-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 20px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: var(--radius-full);
-      margin-right: 10px;
-      color: #7c8db5;
-      font-size: 0.88rem;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: all 0.3s;
-    }
-
-    .da-tech-chip:hover {
-      background: rgba(99,102,241,0.1);
-      border-color: rgba(99,102,241,0.2);
-      color: #a5b4fc;
-    }
-
-    /* === SECTION HEADER === */
-    .da-section {
-      padding: var(--space-4xl) 0;
-    }
-
-    .da-section-header {
-      text-align: center;
-      margin-bottom: var(--space-2xl);
-    }
-
-    .da-tag {
-      display: inline-flex;
-      padding: 6px 18px;
-      background: rgba(99,102,241,0.08);
-      border: 1px solid rgba(99,102,241,0.2);
-      border-radius: var(--radius-full);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #a5b4fc;
-      letter-spacing: 0.8px;
-      margin-bottom: var(--space-md);
-    }
-
-    .da-section-title {
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      margin-bottom: var(--space-sm);
-    }
-
-    .da-section-subtitle {
-      font-size: 0.95rem;
-      color: #7c8db5;
-    }
-
-    /* === FILTER TABS === */
-    .da-filters {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: var(--space-2xl);
-    }
-
-    .da-filter-btn {
-      padding: 10px 20px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: var(--radius-full);
-      color: #7c8db5;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s;
-    }
-
-    .da-filter-btn.active,
-    .da-filter-btn:hover {
-      background: #6366f1;
-      border-color: #6366f1;
-      color: #fff;
-    }
-
-    /* === COURSE CARDS === */
-    .da-courses-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: var(--space-lg);
-    }
-
-    .da-course-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 18px;
-      overflow: hidden;
-      transition: all 0.3s ease;
-    }
-
-    .da-course-card:hover {
-      border-color: rgba(99,102,241,0.3);
-      transform: translateY(-4px);
-      box-shadow: 0 16px 40px rgba(99,102,241,0.1);
-    }
-
-    .da-course-gradient {
-      height: 90px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
       position: relative;
+      z-index: 1;
     }
 
-    .da-course-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 4px 12px;
-      background: rgba(0,0,0,0.5);
-      border-radius: var(--radius-full);
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #fff;
-      backdrop-filter: blur(4px);
-    }
-
-    .da-course-body {
-      padding: var(--space-lg);
-    }
-
-    .da-course-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .path-title {
+      font-size: 1.4rem;
+      font-weight: 800;
       margin-bottom: var(--space-sm);
-    }
-
-    .da-level-badge {
-      padding: 4px 12px;
-      border-radius: var(--radius-full);
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .da-level-beginner {
-      background: rgba(16,185,129,0.15);
-      color: #10b981;
-    }
-
-    .da-level-intermediate {
-      background: rgba(245,158,11,0.15);
-      color: #f59e0b;
-    }
-
-    .da-level-advanced {
-      background: rgba(239,68,68,0.15);
-      color: #ef4444;
-    }
-
-    .da-course-lessons {
-      font-size: 0.82rem;
-      color: #7c8db5;
-    }
-
-    .da-course-title {
-      font-size: 1.15rem;
-      font-weight: 800;
       color: var(--text-primary);
-      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
     }
 
-    .da-course-desc {
-      font-size: 0.88rem;
-      color: #7c8db5;
-      line-height: 1.6;
-      margin-bottom: var(--space-sm);
-    }
-
-    .da-course-uses {
-      background: rgba(255,255,255,0.02);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: var(--space-sm);
-    }
-
-    .da-course-uses-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-    }
-
-    .da-course-uses-text {
-      font-size: 0.82rem;
-      color: #7c8db5;
-      line-height: 1.5;
-    }
-
-    .da-progress-bar {
-      height: 4px;
-      background: rgba(255,255,255,0.06);
-      border-radius: 4px;
-      overflow: hidden;
-      margin-bottom: 6px;
-    }
-
-    .da-progress-fill {
-      height: 100%;
-      background: #6366f1;
-      border-radius: 4px;
-      transition: width 1s ease;
-    }
-
-    .da-progress-label {
-      font-size: 0.75rem;
-      color: #3d4f72;
-      margin-bottom: var(--space-sm);
-    }
-
-    .da-course-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .da-course-rating {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.88rem;
-    }
-
-    .da-course-rating-num {
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .da-course-rating-count {
-      font-size: 0.82rem;
-      color: #7c8db5;
-    }
-
-    .da-course-start-btn {
-      padding: 7px 16px;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      border-radius: var(--radius-full);
-      color: #fff;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.3s;
-    }
-
-    .da-course-start-btn:hover {
-      box-shadow: 0 4px 16px rgba(99,102,241,0.4);
-      color: #fff;
-    }
-
-    /* === HOWTO STEPS === */
-    .da-steps {
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .da-step {
-      display: flex;
-      gap: var(--space-md);
-      align-items: flex-start;
-    }
-
-    .da-step-timeline {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .da-step-number {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1rem;
-      color: #fff;
-      box-shadow: 0 0 20px rgba(99,102,241,0.3);
-      flex-shrink: 0;
-    }
-
-    .da-step-line {
-      width: 2px;
-      height: 60px;
-      background: rgba(99,102,241,0.2);
-    }
-
-    .da-step-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 16px;
-      padding: var(--space-xl);
-      flex: 1;
-      margin-bottom: 8px;
-    }
-
-    .da-step-icon {
-      font-size: 1.8rem;
-      margin-bottom: 10px;
-    }
-
-    .da-step-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-    }
-
-    .da-step-desc {
-      font-size: 0.88rem;
-      color: #7c8db5;
-      line-height: 1.6;
-    }
-
-    /* === FEATURES === */
-    .da-features-grid {
-      display: grid;
-      gap: var(--space-sm);
-    }
-
-    .da-feature-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 18px;
-      padding: var(--space-xl);
-      transition: all 0.3s ease;
-    }
-
-    .da-feature-card:hover {
-      border-color: rgba(99,102,241,0.25);
-      transform: translateY(-2px);
-    }
-
-    .da-feature-card.large {
-      padding: var(--space-2xl);
-    }
-
-    .da-feature-icon {
-      font-size: 2.2rem;
-      margin-bottom: var(--space-md);
-    }
-
-    .da-feature-card.large .da-feature-icon {
-      font-size: 2.8rem;
-    }
-
-    .da-feature-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .da-feature-card.large .da-feature-title {
-      font-size: 1.3rem;
-    }
-
-    .da-feature-desc {
-      font-size: 0.85rem;
-      color: #7c8db5;
-      line-height: 1.6;
-    }
-
-    .da-feature-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: var(--space-sm);
-    }
-
-    .da-feature-tag {
-      padding: 5px 14px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: var(--radius-full);
-      font-size: 0.75rem;
-      color: #7c8db5;
-      font-weight: 600;
-    }
-
-    .da-features-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-sm);
-    }
-
-    /* === ROADMAP === */
-    .da-roadmap {
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .da-phase {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-
-    .da-phase-timeline {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .da-phase-num {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
+    .path-desc {
       font-size: 0.95rem;
-      color: #fff;
-      box-shadow: 0 0 18px rgba(99,102,241,0.35);
-      flex-shrink: 0;
-    }
-
-    .da-phase-line {
-      width: 2px;
-      height: 30px;
-      background: rgba(99,102,241,0.2);
-    }
-
-    .da-phase-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 16px;
-      padding: 18px;
-      flex: 1;
-      margin-bottom: 4px;
-    }
-
-    .da-phase-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: rgba(99,102,241,0.8);
-      margin-bottom: 8px;
-    }
-
-    .da-phase-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .da-phase-desc {
-      font-size: 0.88rem;
-      color: #7c8db5;
-      line-height: 1.5;
-      margin-bottom: var(--space-sm);
-    }
-
-    .da-phase-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .da-phase-tag {
-      padding: 5px 12px;
-      border-radius: var(--radius-full);
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    /* === TESTIMONIALS === */
-    .da-testimonials-grid {
-      display: grid;
-      gap: var(--space-md);
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .da-testimonial-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 18px;
-      padding: var(--space-xl);
-      transition: all 0.3s;
-    }
-
-    .da-testimonial-card.featured {
-      background: rgba(99,102,241,0.06);
-      border-color: rgba(99,102,241,0.2);
-    }
-
-    .da-testimonial-card:hover {
-      border-color: rgba(99,102,241,0.3);
-      transform: translateY(-2px);
-    }
-
-    .da-testimonial-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: var(--space-sm);
-    }
-
-    .da-testimonial-quote {
-      font-size: 2.5rem;
-      font-weight: 900;
-      line-height: 0.8;
-      background: linear-gradient(135deg, #a5b4fc, #c084fc, #f472b6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .da-testimonial-text {
-      font-size: 0.95rem;
-      color: var(--text-primary);
-      line-height: 1.7;
+      color: var(--text-secondary);
       margin-bottom: var(--space-lg);
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
     }
 
-    .da-testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
+    .path-details {
+      display: none;
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+      z-index: 1;
     }
 
-    .da-testimonial-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: #fff;
-      flex-shrink: 0;
-    }
-
-    .da-testimonial-name {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text-primary);
-    }
-
-    .da-testimonial-role {
-      font-size: 0.82rem;
-      color: #7c8db5;
-    }
-
-    .da-testimonial-result {
-      padding: 6px 14px;
-      background: rgba(16,185,129,0.12);
-      border: 1px solid rgba(16,185,129,0.25);
-      border-radius: var(--radius-full);
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #10b981;
-      margin-left: auto;
-    }
-
-    /* === CTA BANNER === */
-    .da-cta-banner {
-      background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(236,72,153,0.1));
-      border: 1px solid rgba(99,102,241,0.2);
-      border-radius: var(--radius-xl);
-      padding: var(--space-3xl);
-      text-align: center;
-      box-shadow: 0 0 60px rgba(99,102,241,0.08);
-      max-width: 700px;
-      margin: var(--space-2xl) auto 0;
-    }
-
-    .da-cta-title {
-      font-size: clamp(1.4rem, 3vw, 1.6rem);
-      font-weight: 900;
-      color: var(--text-primary);
-      margin-bottom: var(--space-sm);
-    }
-
-    .da-cta-subtitle {
-      font-size: 0.95rem;
-      color: #7c8db5;
-      margin-bottom: var(--space-xl);
-    }
-
-    /* === CONTACT SECTION === */
-    .da-contact-cards {
-      display: grid;
-      gap: 10px;
-      max-width: 600px;
-      margin: 0 auto var(--space-2xl);
-    }
-
-    .da-contact-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: var(--space-md);
-      border-radius: 14px;
-      text-decoration: none;
-      transition: all 0.3s;
-    }
-
-    .da-contact-item:hover {
-      transform: translateX(4px);
-    }
-
-    .da-contact-icon {
-      font-size: 1.5rem;
-    }
-
-    .da-contact-label {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text-primary);
-    }
-
-    .da-contact-value {
-      font-size: 0.82rem;
-      color: #7c8db5;
-    }
-
-    .da-contact-arrow {
-      margin-left: auto;
-      font-size: 1.1rem;
-      font-weight: 700;
-    }
-
-    /* === FORM === */
-    .da-form-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 20px;
-      padding: var(--space-2xl);
-      max-width: 600px;
-      margin: 0 auto;
-      box-shadow: 0 0 40px rgba(99,102,241,0.04);
-    }
-
-    .da-form-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-    }
-
-    .da-form-subtitle {
-      font-size: 0.88rem;
-      color: #7c8db5;
-      margin-bottom: var(--space-xl);
-    }
-
-    .da-form-label {
+    .path-card.active .path-details {
       display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #7c8db5;
-      margin-bottom: 8px;
+      animation: fadeIn 0.5s ease forwards;
     }
 
-    .da-input-wrapper {
+    .path-card.active {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 20px rgba(0,255,136,0.15);
+    }
+
+    .what-you-build {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 var(--space-xl) 0;
+    }
+
+    .what-you-build li {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px;
-      padding: 0 14px;
-      margin-bottom: var(--space-md);
+      gap: 8px;
+    }
+
+    .what-you-build li::before {
+      content: '✅';
+      font-size: 0.8rem;
+    }
+
+    .form-section {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto var(--space-4xl);
+      padding: var(--space-2xl);
+      background: var(--gradient-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl);
+      display: none; /* Hidden until a path is selected */
+    }
+
+    .form-group {
+      margin-bottom: var(--space-lg);
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: inherit;
       transition: border-color 0.3s;
     }
 
-    .da-input-wrapper:focus-within {
-      border-color: rgba(99,102,241,0.4);
-    }
-
-    .da-input-icon {
-      font-size: 1rem;
-    }
-
-    .da-input-wrapper input,
-    .da-input-wrapper select {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text-primary);
-      font-family: var(--font-main);
-      font-size: 0.95rem;
-      padding: 14px 0;
+    .form-input:focus {
       outline: none;
+      border-color: var(--accent-green);
     }
 
-    .da-input-wrapper select {
-      cursor: pointer;
-    }
-
-    .da-input-wrapper select option {
-      background: #0a1020;
-      color: var(--text-primary);
-    }
-
-    .da-input-wrapper input::placeholder {
-      color: #3d4f72;
-    }
-
-    .da-submit-btn {
-      width: 100%;
-      padding: 16px;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
-      border: none;
-      border-radius: 14px;
-      color: #fff;
-      font-family: var(--font-main);
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(99,102,241,0.35);
-      transition: all 0.3s;
-      margin-bottom: var(--space-sm);
-    }
-
-    .da-submit-btn:hover {
-      box-shadow: 0 12px 32px rgba(99,102,241,0.5);
-      transform: translateY(-1px);
-    }
-
-    .da-submit-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .da-form-trust {
-      font-size: 0.75rem;
-      color: #3d4f72;
+    .success-message {
+      display: none;
       text-align: center;
+      padding: var(--space-3xl) var(--space-xl);
     }
 
-    .da-success-box {
-      text-align: center;
-      padding: var(--space-xl);
-    }
-
-    .da-success-emoji {
-      font-size: 3.5rem;
+    .success-icon {
+      font-size: 4rem;
       margin-bottom: var(--space-md);
+      animation: bounce 1s infinite alternate;
     }
 
-    .da-success-title {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: var(--text-primary);
-      margin-bottom: 10px;
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-10px); }
     }
 
-    .da-success-text {
-      font-size: 0.95rem;
-      color: #7c8db5;
-      margin-bottom: var(--space-xl);
-    }
-
-    /* === FOOTER === */
-    .da-footer {
-      padding: var(--space-3xl) var(--space-xl) var(--space-xl);
-      background: rgba(6,10,18,0.9);
-      border-top: 1px solid rgba(255,255,255,0.04);
-    }
-
-    .da-footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: var(--space-sm);
-    }
-
-    .da-footer-logo {
-      width: 36px;
-      height: 36px;
-      background: linear-gradient(135deg, #6366f1, #8b5cf6);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 1rem;
-      color: #fff;
-    }
-
-    .da-footer-name {
-      font-size: 1.15rem;
+    .success-title {
+      font-size: 1.8rem;
       font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .da-footer-name span {
-      background: linear-gradient(135deg, #6366f1, #ec4899);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .da-footer-desc {
-      font-size: 0.88rem;
-      color: #7c8db5;
-      line-height: 1.6;
-      margin-bottom: var(--space-lg);
-    }
-
-    .da-footer-socials {
-      display: flex;
-      gap: 10px;
-      margin-bottom: var(--space-2xl);
-    }
-
-    .da-social-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      text-decoration: none;
-      transition: all 0.3s;
-    }
-
-    .da-social-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .da-footer-columns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-xl);
-      margin-bottom: var(--space-2xl);
-    }
-
-    .da-footer-col h4 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-primary);
+      color: var(--accent-green);
       margin-bottom: var(--space-sm);
     }
 
-    .da-footer-col a {
-      display: block;
-      font-size: 0.88rem;
-      color: #7c8db5;
-      padding: 5px 0;
-      text-decoration: none;
-      transition: color 0.2s;
+    .success-desc {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.6;
     }
 
-    .da-footer-col a:hover {
-      color: #a5b4fc;
-    }
-
-    .da-footer-bottom {
-      padding-top: var(--space-lg);
-      border-top: 1px solid rgba(255,255,255,0.04);
-      text-align: center;
-    }
-
-    .da-footer-copyright {
-      font-size: 0.82rem;
-      color: #3d4f72;
-    }
-
-    .da-footer-love {
-      font-size: 0.75rem;
-      color: #3d4f72;
-      margin-top: 4px;
-    }
-
-    /* === RESPONSIVE === */
+    /* ===== TELEFON UCHUN MOSLASHUV (768px dan past) ===== */
     @media (max-width: 768px) {
-      .da-stats-bar {
-        grid-template-columns: repeat(2, 1fr);
+      .academy-page {
+        padding-top: calc(var(--nav-height) + 20px);
+      }
+
+      .academy-hero {
+        margin-bottom: var(--space-xl);
+        padding: 0 var(--space-sm);
+      }
+
+      .academy-hero h1 {
+        font-size: clamp(1.5rem, 6vw, 2.2rem);
+        line-height: 1.3;
+      }
+
+      .academy-hero p {
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .path-selection {
+        grid-template-columns: 1fr;
         gap: var(--space-md);
+        padding: 0 var(--space-sm);
+        margin-bottom: var(--space-2xl);
       }
-      .da-stat-item:nth-child(3)::before { display: none; }
-      .da-courses-grid {
-        grid-template-columns: 1fr;
+
+      .path-card {
+        padding: var(--space-lg);
       }
-      .da-features-row {
-        grid-template-columns: 1fr;
-      }
-      .da-footer-columns {
-        grid-template-columns: 1fr 1fr;
-      }
-      .da-hero h1 {
+
+      .path-icon {
         font-size: 2.2rem;
+        margin-bottom: var(--space-sm);
+      }
+
+      .path-title {
+        font-size: 1.15rem;
+      }
+
+      .path-desc {
+        font-size: 0.88rem;
+        margin-bottom: var(--space-md);
+      }
+
+      .what-you-build li {
+        font-size: 0.85rem;
+      }
+
+      .form-section {
+        margin: 0 var(--space-sm) var(--space-2xl);
+        padding: var(--space-lg);
+        width: calc(100% - var(--space-xl));
+      }
+
+      .form-input {
+        padding: 12px 14px;
+        font-size: 16px; /* 16px telefonlarda zoom qilib ketmaslik uchun */
+      }
+
+      .success-title {
+        font-size: 1.4rem;
+      }
+
+      .success-desc {
+        font-size: 0.95rem;
       }
     }
 
+    /* ===== JUDA KICHIK TELEFONLAR (480px dan past) ===== */
     @media (max-width: 480px) {
-      .da-stats-bar {
-        grid-template-columns: repeat(2, 1fr);
+      .academy-hero h1 {
+        font-size: 1.4rem;
       }
-      .da-hero-actions {
-        flex-direction: column;
-        align-items: center;
+
+      .path-card {
+        padding: var(--space-md);
+      }
+
+      .path-title {
+        font-size: 1.05rem;
+      }
+
+      .form-section {
+        padding: var(--space-md);
+        margin: 0 var(--space-xs) var(--space-xl);
+        width: calc(100% - var(--space-md));
       }
     }
+
+    /* ===== KATTA EKRANLAR (1400px dan yuqori) ===== */
+    @media (min-width: 1400px) {
+      .path-selection {
+        max-width: 1400px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
   </style>
+
 </head>
 <body>
-  <!-- Grid Background -->
   <div class="grid-bg"></div>
 
-  <!-- Navigation -->
+  <!-- Navbar -->
   <nav class="navbar" id="navbar">
     <div class="container">
       <a href="index.html" class="nav-logo">
         <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
         Hunter<span>Edu</span>
       </a>
-
-      <div class="nav-links" id="nav-links">
+                  <div class="nav-links" id="nav-links">
         <a href="index.html">Bosh sahifa</a>
         <a href="courses.html">Kurslar</a>
-        <a href="devacademy.html" class="active">DevAcademy</a>
         <a href="blog.html">Blog</a>
         <a href="tools.html">Asboblar</a>
         <a href="games.html">O'yinlar</a>
-        <a href="career.html">Kasb xaritasi</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
         <a href="forum.html">Forum</a>
         <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
       </div>
-
       <div class="nav-actions">
-        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
-          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
-        </button>
         <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Menyuni ochish">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+        <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
       </div>
     </div>
   </nav>
 
-  <!-- ============================================================
-       HERO SECTION
-       ============================================================ -->
-  <section class="da-hero" id="da-hero">
-    <div class="da-hero-bg"></div>
-    <div class="da-hero-content">
-      <div class="da-pill">
-        <span class="da-pill-dot"></span>
-        O'zbekiston #1 IT Ta'lim Platformasi 🇺🇿
+  <main class="academy-page container">
+    
+    <div id="selection-phase" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+      <div class="academy-hero ">
+        <h1>Qaysi dasturlash tilini o'rganmoqchisiz?</h1>
+        <p>Kelajak kasbini tanlang. Biz sizga noldan professional darajagacha o'rgatamiz va ish topishingizga yordam beramiz.</p>
       </div>
 
-      <h1>
-        Kod Orqali<br>
-        <span class="da-gradient-text">Kelajagingni</span><br>
-        Yubor
-      </h1>
+      <div class="path-selection " data-stagger="0.1">
+        <!-- Path 1 -->
+        <div class="path-card" onclick="selectPath(this, 'Python Backend Dasturlash')">
+          <div class="path-icon">🐍</div>
+          <div class="path-title">Python Backend Dasturlash</div>
+          <div class="path-desc">Eng mashhur dasturlash tili. Tizimlar va sun'iy intellekt logikasini yozishni o'rganing.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>Murakkab veb-saytlar orqa qismini (Backend) yaratish</li>
+              <li>Telegram botlar va avtomatlashtirish dasturlari</li>
+              <li>Ma'lumotlar bazasi (PostgreSQL) bilan ishlash</li>
+              <li>API tizimlarini (Django, FastAPI) qurish</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('Python Backend Dasturlash')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
 
-      <div class="da-typing-pill">
-        <span class="da-typing-text" id="da-typing-text">&nbsp;</span>
-        <span class="da-typing-cursor"></span>
+        <!-- Path: Kiberxavfsizlik (New) -->
+        <div class="path-card" onclick="selectPath(this, 'Kiberxavfsizlik (Ethical Hacking)')">
+          <div class="path-icon">🛡️</div>
+          <div class="path-title">Kiberxavfsizlik (Hacking)</div>
+          <div class="path-desc">Tizimlarni himoya qilish, xatoliklarni topish va raqamli xavfsizlikni ta'minlashni o'rganing.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>Veb-saytlardagi zaifliklarni topish (Pentesting)</li>
+              <li>Tarmoq xavfsizligini tekshirish</li>
+              <li>Zararli kodlarni tahlil qilish (Malware Analysis)</li>
+              <li>Kompaniyalar xavfsizligini ta'minlash</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('Kiberxavfsizlik (Ethical Hacking)')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
+
+        <!-- Path 2 -->
+        <div class="path-card" onclick="selectPath(this, 'Frontend Dasturlash')">
+          <div class="path-icon">⚛️</div>
+          <div class="path-title">Zamonaviy Frontend (React)</div>
+          <div class="path-desc">Foydalanuvchilar sevib ishlatadigan chiroyli va tezkor veb-ilovalarni yarating.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>Chiroyli va moslashuvchan veb-saytlar dizayni</li>
+              <li>React.js orqali murakkab veb-ilovalar</li>
+              <li>Mobil qurilmalarga mos UI/UX interfeyslar</li>
+              <li>E-commerce (Internet magazin) platformalari</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('Frontend Dasturlash')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
+
+        <!-- Path 3 -->
+        <div class="path-card" onclick="selectPath(this, 'Mobil Dasturlash')">
+          <div class="path-icon">📱</div>
+          <div class="path-title">Mobil Dasturlash (Flutter)</div>
+          <div class="path-desc">Bir marta kod yozib, ham iOS, ham Android uchun ilovalar yarating.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>Android va iPhone uchun zamonaviy dasturlar</li>
+              <li>O'yinlar va utilita ilovalari</li>
+              <li>Play Market va App Store ga joylash</li>
+              <li>API lar bilan ishlash</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('Mobil Dasturlash')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
+
+        <!-- Path 4 -->
+        <div class="path-card" onclick="selectPath(this, 'Java & Enterprise Backend')">
+          <div class="path-icon">☕</div>
+          <div class="path-title">Java & Enterprise Backend</div>
+          <div class="path-desc">Yirik korporatsiyalar va bank tizimlari uchun mustahkam backend dasturlar yozish.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>Spring Boot yordamida bank tizimlari yaratish</li>
+              <li>Mikroservislar arxitekturasini qurish</li>
+              <li>Yuqori yuklamali (High-load) tizimlar tuzish</li>
+              <li>Ma'lumotlar bazalarini xavfsiz boshqarish</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('Java & Enterprise Backend')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
+
+        <!-- Path 5 -->
+        <div class="path-card" onclick="selectPath(this, 'C++ / C# (.NET) Dasturlash')">
+          <div class="path-icon">🎮</div>
+          <div class="path-title">C++ / C# (.NET) Dasturlash</div>
+          <div class="path-desc">Katta o'yinlar (GameDev) va kompyuter (Desktop) uchun professional dasturlar yaratish.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>Unity yoki Unreal Engine da 3D/2D o'yinlar yaratish</li>
+              <li>Windows OS uchun dasturlar (.NET Desktop)</li>
+              <li>Uskunalar uchun pastki darajadagi dasturlash</li>
+              <li>Sanoat avtomatizatsiyasi tizimlari</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('C++ / C# (.NET) Dasturlash')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
+
+        <!-- Path 6 -->
+        <div class="path-card" onclick="selectPath(this, 'Sun\\'iy Intellekt (AI & Data Science)')">
+          <div class="path-icon">🤖</div>
+          <div class="path-title">Sun'iy Intellekt (AI)</div>
+          <div class="path-desc">Katta ma'lumotlarni tahlil qilish va kompyuterga fikrlashni (Machine Learning) o'rgatish.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>Ma'lumotlarni tahlil qilish va bashorat qilish</li>
+              <li>Neyron tarmoqlar yaratish va o'qitish</li>
+              <li>Chatbot va ovoz aniqlovchi tizimlar (NLP)</li>
+              <li>Kompyuter ko'rishi (Computer Vision) loyihalari</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('Sun\\'iy Intellekt (AI & Data Science)')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
+
+        <!-- Path 7 -->
+        <div class="path-card" onclick="selectPath(this, 'UI/UX Dizayn')">
+          <div class="path-icon">🎨</div>
+          <div class="path-title">UI/UX Dizayn</div>
+          <div class="path-desc">Foydalanuvchilar uchun chiroyli, qulay va zamonaviy interfeyslar yaratish san'ati.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>Veb-saytlar dizaynini (Figma) tayyorlash</li>
+              <li>Mobil ilovalar interfeyslarini chizish</li>
+              <li>Foydalanuvchi tajribasini (UX) tahlil qilish</li>
+              <li>Interaktiv prototiplar va animatsiyalar yaratish</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('UI/UX Dizayn')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
+
+        <!-- Path 8 -->
+        <div class="path-card" onclick="selectPath(this, 'Go (Golang) Dasturlash')">
+          <div class="path-icon">🐹</div>
+          <div class="path-title">Go (Golang) Dasturlash</div>
+          <div class="path-desc">Google tomonidan yaratilgan, bulutli texnologiyalar uchun eng tezkor dasturlash tili.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>Bulutli tizimlar (Cloud Computing) yaratish</li>
+              <li>Microservices arxitekturalarini tezkor qurish</li>
+              <li>Docker/Kubernetes kabi tizim vositalarini yozish</li>
+              <li>Blockchain va Fintech loyihalarini tuzish</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('Go (Golang) Dasturlash')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
+
+        <!-- Path 9 -->
+        <div class="path-card" onclick="selectPath(this, 'PHP & Laravel (Veb Dasturlash)')">
+          <div class="path-icon">🐘</div>
+          <div class="path-title">PHP & Laravel</div>
+          <div class="path-desc">Katta va tezkor veb platformalar yaratish uchun eng ommabop yechimlardan biri.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>CRM va ERP tizimlarini qurish</li>
+              <li>Murakkab E-commerce do'konlari</li>
+              <li>Tezkor va xavfsiz web API lar yozish</li>
+              <li>Katta biznes platformalari backendini yozish</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('PHP & Laravel (Veb Dasturlash)')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
+
+        <!-- Path 10 -->
+        <div class="path-card" onclick="selectPath(this, 'Swift (iOS Dasturlash)')">
+          <div class="path-icon">🍎</div>
+          <div class="path-title">Swift (iOS)</div>
+          <div class="path-desc">Faqatgina iPhone, iPad va Mac qurilmalari uchun yuqori sifatli ilovalar yaratish.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>App Store uchun daromadli ilovalar chizish</li>
+              <li>Apple Watch va Mac OS dasturlari</li>
+              <li>ARKit yordamida qo'shimcha reallik ilovalari</li>
+              <li>Yuqori performansli iOS arxitekturalari</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('Swift (iOS Dasturlash)')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
+
+        <!-- Path 11 -->
+        <div class="path-card" onclick="selectPath(this, 'Rust Dasturlash')">
+          <div class="path-icon">🦀</div>
+          <div class="path-title">Rust Dasturlash</div>
+          <div class="path-desc">Xatolarsiz, o'ta tez va xavfsiz tizim dasturlari va Web3 loyihalarini yaratish tili.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>Xotira bilan xavfsiz ishlovchi dasturlar</li>
+              <li>WebAssembly (WASM) arxitekturasi</li>
+              <li>Blockchain va smart kontraktlar (Web3)</li>
+              <li>Yuqori tezlikdagi tizim dasturlari</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('Rust Dasturlash')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
+
+        <!-- Path 12 -->
+        <div class="path-card" onclick="selectPath(this, 'DevOps & Cloud Engineering')">
+          <div class="path-icon">☁️</div>
+          <div class="path-title">DevOps & Cloud</div>
+          <div class="path-desc">Dasturlarni serverlarga xavfsiz joylash va minglab foydalanuvchilarga moslash (AWS, Docker).</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>Docker va Kubernetes orqali tizimlarni boshqarish</li>
+              <li>CI/CD jarayonlarini avtomatlashtirish</li>
+              <li>AWS va Google Cloud da infratuzilma qurish</li>
+              <li>Serverlar himoyasi va monitoringi</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('DevOps & Cloud Engineering')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
+
+        <!-- Path 13 -->
+        <div class="path-card" onclick="selectPath(this, 'TypeScript (Katta Frontend)')">
+          <div class="path-icon">📘</div>
+          <div class="path-title">TypeScript</div>
+          <div class="path-desc">Katta va jiddiy veb-loyihalarni xatolarsiz, mustahkam tuzilma asosida ishlab chiqish.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>Angular yoki React bilan yirik ilovalar</li>
+              <li>Qat'iy tipiklashtirilgan backend (Node.js)</li>
+              <li>Xatolarni yozish jarayonidayoq oldini olish</li>
+              <li>Jamoaviy yirik proyektlarni boshqarish</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('TypeScript (Katta Frontend)')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
+
+        <!-- Path 14 -->
+        <div class="path-card" onclick="selectPath(this, 'Kotlin (Android Dasturlash)')">
+          <div class="path-icon">📱</div>
+          <div class="path-title">Kotlin (Android)</div>
+          <div class="path-desc">Faqatgina Android tizimi va aqlli qurilmalar uchun rasmiy Google tilida dasturlash.</div>
+          
+          <div class="path-details">
+            <h4 style="margin-bottom:10px; color:var(--text-primary);">Siz nimalar qila olasiz:</h4>
+            <ul class="what-you-build">
+              <li>Play Market uchun sof Android dasturlar</li>
+              <li>Android TV va Wear OS ilovalari</li>
+              <li>App arxitekturasi (MVVM, Clean) bilan ishlash</li>
+              <li>Katta biznes ilovalarining Android versiyasi</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="event.stopPropagation(); showForm('Kotlin (Android Dasturlash)')">Shu yo'nalishni tanlash</button>
+          </div>
+        </div>
       </div>
+    </div>
 
-      <p class="da-hero-subtitle">
-        Noldan professional darajaga. HTML, CSS, JavaScript, Python, React, AI — hammasi
-        <strong>o'zbek tilida</strong>, amaliy loyihalar bilan.
+    <!-- Registration Form -->
+    <div id="form-phase" class="form-section ">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 24px;">
+        <h2 style="font-size:1.5rem;">Ro'yxatdan o'tish</h2>
+        <button onclick="goBack()" class="btn btn-ghost btn-sm">← Orqaga</button>
+      </div>
+      
+      <p style="color:var(--text-secondary); margin-bottom: 24px; text-align:left;">
+        Siz tanlagan yo'nalish: <strong id="selected-path-display" class="text-gradient" style="font-size:1.1rem;"></strong><br>
+        Ma'lumotlaringizni qoldiring, biz siz bilan bog'lanamiz.
       </p>
 
-      <div class="da-hero-actions">
-        <a href="#da-contact" class="da-btn-primary">Bepul Boshlash →</a>
-        <a href="#da-howto" class="da-btn-outline">
-          <span class="da-play-circle">▶</span>
-          Qanday?
-        </a>
-      </div>
+      <form id="academy-form" onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label class="form-label">Ism va familiyangiz</label>
+          <input type="text" id="user-name" class="form-input" placeholder="Masalan: Alisher Navoiy" required>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Telefon raqamingiz</label>
+          <input type="tel" id="user-phone" class="form-input" placeholder="+998 90 123 45 67" required>
+        </div>
 
-      <!-- Stats Bar -->
-      <div class="da-stats-bar">
-        <div class="da-stat-item">
-          <div><span class="da-stat-number" data-target="5000">0</span><span class="da-stat-suffix">+</span></div>
-          <div class="da-stat-label">O'quvchi</div>
-        </div>
-        <div class="da-stat-item">
-          <div><span class="da-stat-number" data-target="50">0</span><span class="da-stat-suffix">+</span></div>
-          <div class="da-stat-label">Kurs</div>
-        </div>
-        <div class="da-stat-item">
-          <div><span class="da-stat-number" data-target="200">0</span><span class="da-stat-suffix">+</span></div>
-          <div class="da-stat-label">Dars</div>
-        </div>
-        <div class="da-stat-item">
-          <div><span class="da-stat-number" data-target="98">0</span><span class="da-stat-suffix">%</span></div>
-          <div class="da-stat-label">Mamnunlik</div>
-        </div>
-      </div>
+        <button type="submit" id="submit-btn" class="btn btn-primary" style="width:100%; padding: 14px; font-size: 1.1rem; margin-top:10px;">
+          Yuborish 🚀
+        </button>
+      </form>
     </div>
-  </section>
 
-  <!-- ============================================================
-       TECH SCROLL
-       ============================================================ -->
-  <div class="da-tech-scroll">
-    <div class="da-tech-title">O'RGATILADIGAN TEXNOLOGIYALAR</div>
-    <div style="overflow:hidden;">
-      <div class="da-tech-track" id="da-tech-track">
-        <!-- Filled by JS -->
-      </div>
+    <!-- Success Message -->
+    <div id="success-phase" class="success-message ">
+      <div class="success-icon">🎉</div>
+      <h2 class="success-title">Tabriklaymiz!</h2>
+      <p class="success-desc">
+        Guruhimizga qo'shilganingizdan xursandmiz. Darsliklar <strong>online va offline</strong> formatda bo'ladi.<br><br>
+        Tez orada menejerlarimiz sizga qo'ng'iroq qilib, batafsil ma'lumot berishadi.
+      </p>
+      <br>
+      <a href="index.html" class="btn btn-secondary">Bosh sahifaga qaytish</a>
     </div>
-  </div>
 
-  <!-- ============================================================
-       COURSES SECTION
-       ============================================================ -->
-  <section class="da-section" id="da-courses">
-    <div class="container">
-      <div class="da-section-header reveal">
-        <div class="da-tag">📚 Kurslar</div>
-        <div class="da-section-title">Ommabop <span class="da-gradient-text">Yo'nalishlar</span></div>
-        <p class="da-section-subtitle">Har bir daraja va maqsad uchun maxsus kurslar</p>
-      </div>
+  </main>
 
-      <div class="da-filters reveal" id="da-filters">
-        <button class="da-filter-btn active" data-filter="all">Barchasi</button>
-        <button class="da-filter-btn" data-filter="frontend">🌐 Frontend</button>
-        <button class="da-filter-btn" data-filter="backend">⚙️ Backend</button>
-        <button class="da-filter-btn" data-filter="mobile">📱 Mobile</button>
-        <button class="da-filter-btn" data-filter="ai">🤖 AI & Data</button>
-        <button class="da-filter-btn" data-filter="gamedev">🎮 Game Dev</button>
-        <button class="da-filter-btn" data-filter="devops">🐳 DevOps</button>
-      </div>
-
-      <div class="da-courses-grid reveal" id="da-courses-grid">
-        <!-- Filled by JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       HOW TO SECTION
-       ============================================================ -->
-  <section class="da-section" id="da-howto">
-    <div class="container">
-      <div class="da-section-header reveal">
-        <div class="da-tag">🚀 Jarayon</div>
-        <div class="da-section-title">3 Qadamda <span class="da-gradient-text">Professional</span></div>
-        <p class="da-section-subtitle">Oddiy va aniq yo'l — noldan ish topishgacha</p>
-      </div>
-
-      <div class="da-steps reveal">
-        <div class="da-step">
-          <div class="da-step-timeline">
-            <div class="da-step-number">01</div>
-            <div class="da-step-line"></div>
-          </div>
-          <div class="da-step-card">
-            <div class="da-step-icon">📝</div>
-            <div class="da-step-title">Ro'yxatdan O'ting</div>
-            <div class="da-step-desc">Bepul ro'yxatdan o'ting va o'zingizga mos kursni tanlang. Hech qanday tajriba talab qilinmaydi.</div>
-          </div>
-        </div>
-
-        <div class="da-step">
-          <div class="da-step-timeline">
-            <div class="da-step-number">02</div>
-            <div class="da-step-line"></div>
-          </div>
-          <div class="da-step-card">
-            <div class="da-step-icon">💻</div>
-            <div class="da-step-title">O'rganing va Qurang</div>
-            <div class="da-step-desc">Video darslar, amaliy mashqlar va haqiqiy loyihalar orqali o'rganing. Mentor yordamida.</div>
-          </div>
-        </div>
-
-        <div class="da-step">
-          <div class="da-step-timeline">
-            <div class="da-step-number">03</div>
-          </div>
-          <div class="da-step-card">
-            <div class="da-step-icon">🏆</div>
-            <div class="da-step-title">Sertifikat va Ish</div>
-            <div class="da-step-desc">Kursni tugatib sertifikat oling. Portfolio tayyorlang va freelance yoki ish topishni boshlang.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       FEATURES SECTION
-       ============================================================ -->
-  <section class="da-section" id="da-features" style="background: radial-gradient(ellipse 60% 40% at 50% 30%, rgba(139,92,246,0.04), transparent);">
-    <div class="container">
-      <div class="da-section-header reveal">
-        <div class="da-tag">✨ Afzalliklar</div>
-        <div class="da-section-title">Nima uchun <span class="da-gradient-text">DevAcademy.uz?</span></div>
-        <p class="da-section-subtitle">Boshqa platformalardan nimasi bilan farq qiladi</p>
-      </div>
-
-      <div class="da-features-grid reveal" style="max-width:700px;margin:0 auto;">
-        <!-- Large card -->
-        <div class="da-feature-card large">
-          <div class="da-feature-icon">🎯</div>
-          <div class="da-feature-title">100% Amaliy Loyihalar</div>
-          <div class="da-feature-desc">Har bir kurs haqiqiy loyiha bilan tugaydi. Nazariya emas — amaliyot. Siz portfolio uchun tayyor ishlar ishlaysiz.</div>
-          <div class="da-feature-tags">
-            <span class="da-feature-tag">Portfolio</span>
-            <span class="da-feature-tag">Real Projects</span>
-            <span class="da-feature-tag">GitHub</span>
-          </div>
-        </div>
-
-        <!-- Row of 2 -->
-        <div class="da-features-row">
-          <div class="da-feature-card">
-            <div class="da-feature-icon">🇺🇿</div>
-            <div class="da-feature-title">O'zbek tilida</div>
-            <div class="da-feature-desc">Barcha darslar tushunarli o'zbek tilida.</div>
-          </div>
-          <div class="da-feature-card">
-            <div class="da-feature-icon">♾️</div>
-            <div class="da-feature-title">Umrbod Kirish</div>
-            <div class="da-feature-desc">Bir marta to'lang — umrbod foydalaning.</div>
-          </div>
-        </div>
-
-        <!-- Row of 2 -->
-        <div class="da-features-row">
-          <div class="da-feature-card">
-            <div class="da-feature-icon">🏆</div>
-            <div class="da-feature-title">Rasmiy Sertifikat</div>
-            <div class="da-feature-desc">CV-ga qo'yiladigan sertifikat.</div>
-          </div>
-          <div class="da-feature-card">
-            <div class="da-feature-icon">💬</div>
-            <div class="da-feature-title">Mentor Yordami</div>
-            <div class="da-feature-desc">Telegram guruh + mentor.</div>
-          </div>
-        </div>
-
-        <!-- Full width -->
-        <div class="da-feature-card">
-          <div class="da-feature-icon">📱</div>
-          <div class="da-feature-title">Istalgan Qurilma</div>
-          <div class="da-feature-desc">Telefon, planshet, kompyuter — istalgan vaqt, istalgan joyda.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       ROADMAP SECTION
-       ============================================================ -->
-  <section class="da-section" id="da-roadmap">
-    <div class="container">
-      <div class="da-section-header reveal">
-        <div class="da-tag">🗺️ Yo'l Xaritasi</div>
-        <div class="da-section-title">Dasturchi Yo'li <span class="da-gradient-text">Bosqichlari</span></div>
-        <p class="da-section-subtitle">Qaerdan boshlashni bilmaysizmi? Mana aniq yo'lingiz</p>
-      </div>
-
-      <div class="da-roadmap reveal">
-        <!-- Phase 1 -->
-        <div class="da-phase">
-          <div class="da-phase-timeline">
-            <div class="da-phase-num">01</div>
-            <div class="da-phase-line"></div>
-          </div>
-          <div class="da-phase-card">
-            <div class="da-phase-label">Phase 1 • 1-2 oy</div>
-            <div class="da-phase-title">Asoslar — Web Foundations</div>
-            <div class="da-phase-desc">Veb-dunyo tilini o'rganing. Bu bosqichsiz hech narsa qurib bo'lmaydi.</div>
-            <div class="da-phase-tags">
-              <span class="da-phase-tag" style="background:rgba(227,79,38,0.12);border:1px solid rgba(227,79,38,0.25);color:#e34f26;">HTML5</span>
-              <span class="da-phase-tag" style="background:rgba(38,77,228,0.12);border:1px solid rgba(38,77,228,0.25);color:#264de4;">CSS3</span>
-              <span class="da-phase-tag" style="background:rgba(247,223,30,0.12);border:1px solid rgba(247,223,30,0.25);color:#f7df1e;">JavaScript</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Phase 2 -->
-        <div class="da-phase">
-          <div class="da-phase-timeline">
-            <div class="da-phase-num">02</div>
-            <div class="da-phase-line"></div>
-          </div>
-          <div class="da-phase-card">
-            <div class="da-phase-label">Phase 2 • 2-3 oy</div>
-            <div class="da-phase-title">Framework — React & Backend</div>
-            <div class="da-phase-desc">Haqiqiy ilovalar yarating. Professionallar ishlatadigan vositalarni o'rganing.</div>
-            <div class="da-phase-tags">
-              <span class="da-phase-tag" style="background:rgba(97,218,251,0.12);border:1px solid rgba(97,218,251,0.25);color:#61dafb;">React.js</span>
-              <span class="da-phase-tag" style="background:rgba(51,153,51,0.12);border:1px solid rgba(51,153,51,0.25);color:#339933;">Node.js</span>
-              <span class="da-phase-tag" style="background:rgba(255,111,0,0.12);border:1px solid rgba(255,111,0,0.25);color:#ff6f00;">SQL/DB</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Phase 3 -->
-        <div class="da-phase">
-          <div class="da-phase-timeline">
-            <div class="da-phase-num">03</div>
-          </div>
-          <div class="da-phase-card">
-            <div class="da-phase-label">Phase 3 • 1-2 oy</div>
-            <div class="da-phase-title">Portfolio va Ish Topish</div>
-            <div class="da-phase-desc">Tayyor loyihalar, CV, GitHub profil. Intervyuga tayyorlanish va birinchi ish.</div>
-            <div class="da-phase-tags">
-              <span class="da-phase-tag" style="background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.25);color:#6366f1;">Portfolio</span>
-              <span class="da-phase-tag" style="background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.25);color:#8b5cf6;">GitHub</span>
-              <span class="da-phase-tag" style="background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.25);color:#ec4899;">Freelance</span>
-              <span class="da-phase-tag" style="background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.25);color:#06b6d4;">Intervyu</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       TESTIMONIALS SECTION
-       ============================================================ -->
-  <section class="da-section" id="da-testimonials" style="background: radial-gradient(ellipse 50% 40% at 50% 60%, rgba(236,72,153,0.03), transparent);">
-    <div class="container">
-      <div class="da-section-header reveal">
-        <div class="da-tag">💬 Muvaffaqiyatlar</div>
-        <div class="da-section-title">O'quvchilarimiz <span class="da-gradient-text">Nima Deydi?</span></div>
-        <p class="da-section-subtitle">Haqiqiy natijalar, haqiqiy odamlar</p>
-      </div>
-
-      <div class="da-testimonials-grid reveal">
-        <!-- Testimonial 1 (Featured) -->
-        <div class="da-testimonial-card featured">
-          <div class="da-testimonial-header">
-            <span class="da-testimonial-quote">"</span>
-            <span>⭐⭐⭐⭐⭐</span>
-          </div>
-          <div class="da-testimonial-text">DevAcademy.uz orqali 4 oy ichida JavaScript o'rgandim. Hozir freelance orqali oyiga $500-800 ishlayapman. Hayotim o'zgardi desam mubolag'a emas!</div>
-          <div class="da-testimonial-author">
-            <div class="da-testimonial-avatar" style="background:linear-gradient(135deg,#f97316,#ef4444);">A</div>
-            <div>
-              <div class="da-testimonial-name">Alisher T.</div>
-              <div class="da-testimonial-role">Frontend Developer — Toshkent</div>
-            </div>
-            <span class="da-testimonial-result">💰 $500+/oy</span>
-          </div>
-        </div>
-
-        <!-- Testimonial 2 -->
-        <div class="da-testimonial-card">
-          <div class="da-testimonial-header">
-            <span class="da-testimonial-quote">"</span>
-            <span>⭐⭐⭐⭐⭐</span>
-          </div>
-          <div class="da-testimonial-text">O'zbek tilida shunday sifatli kurs topishni kutmagan edim. Python kursini tugatdim, endi AI loyihalar ustida ishlamoqdaman. Juda minnatdorman!</div>
-          <div class="da-testimonial-author">
-            <div class="da-testimonial-avatar" style="background:linear-gradient(135deg,#8b5cf6,#6366f1);">M</div>
-            <div>
-              <div class="da-testimonial-name">Malika R.</div>
-              <div class="da-testimonial-role">Python Developer — Samarqand</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 3 -->
-        <div class="da-testimonial-card">
-          <div class="da-testimonial-header">
-            <span class="da-testimonial-quote">"</span>
-            <span>⭐⭐⭐⭐⭐</span>
-          </div>
-          <div class="da-testimonial-text">React kursidan keyin birinchi ish joyimni topdim. Sertifikat intervyuda juda yaxshi ta'sir qoldirdi. Yangi komandama DevAcademy.uz ni tavsiya qildim!</div>
-          <div class="da-testimonial-author">
-            <div class="da-testimonial-avatar" style="background:linear-gradient(135deg,#10b981,#06b6d4);">J</div>
-            <div>
-              <div class="da-testimonial-name">Jasur K.</div>
-              <div class="da-testimonial-role">React Developer — Buxoro</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- CTA Banner -->
-      <div class="da-cta-banner reveal">
-        <div class="da-cta-title">Siz ham Muvaffaqiyat Sari Qadamlang! 🚀</div>
-        <div class="da-cta-subtitle">Bugun ro'yxatdan o'ting — kelajakni o'zgartirishni boshlang</div>
-        <a href="#da-contact" class="da-btn-primary">Bepul Ro'yxatdan O'tish →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       CONTACT SECTION
-       ============================================================ -->
-  <section class="da-section" id="da-contact">
-    <div class="container">
-      <div class="da-section-header reveal">
-        <div class="da-tag">📬 Aloqa</div>
-        <div class="da-section-title">Bugun <span class="da-gradient-text">Boshlang!</span></div>
-        <p class="da-section-subtitle">Savolingiz bormi yoki ro'yxatdan o'tmoqchimisiz?<br>Biz bilan bog'laning!</p>
-      </div>
-
-      <!-- Contact Cards -->
-      <div class="da-contact-cards reveal">
-        <a href="https://t.me/HunterProjects_uz" target="_blank" class="da-contact-item" style="background:rgba(42,171,238,0.06);border:1px solid rgba(42,171,238,0.15);border-radius:14px;">
-          <span class="da-contact-icon">✈️</span>
-          <div>
-            <div class="da-contact-label">Telegram</div>
-            <div class="da-contact-value">@HunterProjects_uz</div>
-          </div>
-          <span class="da-contact-arrow" style="color:#2aabee;">→</span>
-        </a>
-        <a href="mailto:diyorbekmoydinov80@gmail.com" class="da-contact-item" style="background:rgba(234,67,53,0.06);border:1px solid rgba(234,67,53,0.15);border-radius:14px;">
-          <span class="da-contact-icon">📧</span>
-          <div>
-            <div class="da-contact-label">Gmail</div>
-            <div class="da-contact-value">diyorbekmoydinov80@gmail.com</div>
-          </div>
-          <span class="da-contact-arrow" style="color:#ea4335;">→</span>
-        </a>
-        <a href="https://instagram.com/diyorbek__02__04" target="_blank" class="da-contact-item" style="background:rgba(228,64,95,0.06);border:1px solid rgba(228,64,95,0.15);border-radius:14px;">
-          <span class="da-contact-icon">📸</span>
-          <div>
-            <div class="da-contact-label">Instagram</div>
-            <div class="da-contact-value">@diyorbek__02__04</div>
-          </div>
-          <span class="da-contact-arrow" style="color:#e4405f;">→</span>
-        </a>
-      </div>
-
-      <!-- Registration Form -->
-      <div class="da-form-card reveal" id="da-form-card">
-        <div id="da-form-container">
-          <div class="da-form-title">🎓 Bepul Ro'yxatdan O'tish</div>
-          <div class="da-form-subtitle">1 daqiqa ichida ro'yxatdan o'ting</div>
-
-          <form id="da-register-form" onsubmit="return daSubmitForm(event)">
-            <label class="da-form-label">Ismingiz</label>
-            <div class="da-input-wrapper">
-              <span class="da-input-icon">👤</span>
-              <input type="text" id="da-name" placeholder="To'liq ismingiz" required>
-            </div>
-
-            <label class="da-form-label">Telefon raqam</label>
-            <div class="da-input-wrapper">
-              <span class="da-input-icon">📞</span>
-              <input type="tel" id="da-phone" placeholder="+998 90 123 45 67" required>
-            </div>
-
-            <label class="da-form-label">Qaysi kursni tanlaysiz?</label>
-            <div class="da-input-wrapper">
-              <span class="da-input-icon">📚</span>
-              <select id="da-course-select">
-                <option value="">Kursni tanlang...</option>
-                <option>HTML & CSS Asoslari</option>
-                <option>JavaScript To'liq Kurs</option>
-                <option>TypeScript Dasturlash</option>
-                <option>React.js Frameworki</option>
-                <option>Next.js Framework</option>
-                <option>Vue.js Frameworki</option>
-                <option>Python Dasturlash</option>
-                <option>Node.js & Express</option>
-                <option>Java Dasturlash Tili</option>
-                <option>Go (Golang) Dasturlash</option>
-                <option>C++ Dasturlash Tili</option>
-                <option>Sun'iy Intellekt (AI)</option>
-                <option>React Native</option>
-                <option>Flutter — Cross Platform</option>
-                <option>Kotlin — Android Dev</option>
-                <option>SQL va Ma'lumotlar Bazasi</option>
-                <option>Data Science</option>
-                <option>Docker & DevOps</option>
-              </select>
-            </div>
-
-            <button type="submit" class="da-submit-btn" id="da-submit-btn">Ro'yxatdan O'tish ✨</button>
-            <div class="da-form-trust">✅ Bepul · 📵 Spam yubormaymiz · 🔒 Ma'lumotlar xavfsiz</div>
-          </form>
-        </div>
-
-        <!-- Success State (hidden by default) -->
-        <div class="da-success-box" id="da-success-box" style="display:none;">
-          <div class="da-success-emoji">🎉</div>
-          <div class="da-success-title">Tabriklaymiz!</div>
-          <div class="da-success-text">Arizangiz qabul qilindi! Tez orada siz bilan bog'lanamiz.</div>
-          <button class="da-btn-primary" onclick="daResetForm()">Qayta yuborish ↺</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       DEVACADEMY FOOTER
-       ============================================================ -->
-  <div class="da-footer">
-    <div class="container">
-      <div class="da-footer-brand">
-        <div class="da-footer-logo">D</div>
-        <div class="da-footer-name">Dev<span>Academy</span></div>
-      </div>
-
-      <div class="da-footer-desc">O'zbek tilida sifatli IT ta'lim. Kelajak dasturchilarini tarbiyalaymiz.</div>
-
-      <div class="da-footer-socials">
-        <a href="https://t.me/HunterProjects_uz" target="_blank" class="da-social-btn" style="background:rgba(42,171,238,0.1);border:1px solid rgba(42,171,238,0.2);">✈️</a>
-        <a href="https://instagram.com/diyorbek__02__04" target="_blank" class="da-social-btn" style="background:rgba(228,64,95,0.1);border:1px solid rgba(228,64,95,0.2);">📸</a>
-        <a href="mailto:diyorbekmoydinov80@gmail.com" class="da-social-btn" style="background:rgba(234,67,53,0.1);border:1px solid rgba(234,67,53,0.2);">📧</a>
-      </div>
-
-      <div class="da-footer-columns">
-        <div class="da-footer-col">
-          <h4>Kurslar</h4>
-          <a href="#">HTML & CSS</a>
-          <a href="#">JavaScript</a>
-          <a href="#">React.js</a>
-          <a href="#">Python</a>
-          <a href="#da-courses">Barchasi →</a>
-        </div>
-        <div class="da-footer-col">
-          <h4>Platforma</h4>
-          <a href="#da-features">Afzalliklar</a>
-          <a href="#da-roadmap">Yo'l xaritasi</a>
-          <a href="#da-testimonials">Fikrlar</a>
-          <a href="#da-contact">Aloqa</a>
-        </div>
-      </div>
-
-      <div class="da-footer-bottom">
-        <div class="da-footer-copyright">© 2026 DevAcademy.uz. Barcha huquqlar himoyalangan. 🇺🇿</div>
-        <div class="da-footer-love">Developed with ❤️ for Uzbek developers</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============================================================
-       MAIN SITE FOOTER
-       ============================================================ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="nav-logo">
-            <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
-            Hunter<span>Edu</span>
-          </a>
-          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali. Bilim — bu kuch!</p>
-          <div class="footer-social">
-            <a href="#" aria-label="Telegram">📱</a>
-            <a href="#" aria-label="YouTube">🎬</a>
-            <a href="#" aria-label="GitHub">💻</a>
-            <a href="#" aria-label="Instagram">📸</a>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h4>Sahifalar</h4>
-          <ul>
-            <li><a href="courses.html">Kurslar</a></li>
-            <li><a href="devacademy.html">DevAcademy</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="tools.html">Asboblar</a></li>
-            <li><a href="games.html">O'yinlar</a></li>
-            <li><a href="career.html">Kasb xaritasi</a></li>
-            <li><a href="quiz.html">Viktorina</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Amaliyot</h4>
-          <ul>
-            <li><a href="ctf.html">CTF Mashqlar</a></li>
-            <li><a href="compiler.html">Kod yozish</a></li>
-            <li><a href="terminal.html">Terminal</a></li>
-            <li><a href="forum.html">Forum</a></li>
-            <li><a href="leaderboard.html">Reyting</a></li>
-            <li><a href="community.html">Hamjamiyat</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Aloqa</h4>
-          <ul>
-            <li><a href="#">Telegram: @HunterEdu_uz</a></li>
-            <li><a href="#">Email: info@HunterEdu.uz</a></li>
-            <li><a href="#">Biz haqimizda</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
-        <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ============================================================
-       SCRIPTS
-       ============================================================ -->
-  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/achievements.js"></script>
-  <script src="js/realtime.js"></script>
-  <script src="js/ai-mentor.js"></script>
   <script src="js/cyber-effects.js"></script>
-  <script src="js/page-transition.js"></script>
-
   <script>
-  // ============================================================
-  // DevAcademy Page JavaScript
-  // ============================================================
+    let selectedCourse = '';
 
-  // === TYPING EFFECT ===
-  (function() {
-    const words = ['Dasturlash', 'Frontend', 'Backend', 'Python', 'React.js', 'AI', 'Data Science'];
-    let wordIndex = 0, charIndex = 0, isDeleting = false;
-    const el = document.getElementById('da-typing-text');
+    function selectPath(element, courseName) {
+      document.querySelectorAll('.path-card').forEach(c => c.classList.remove('active'));
+      element.classList.add('active');
+    }
 
-    function type() {
-      const word = words[wordIndex];
-      if (!isDeleting) {
-        charIndex++;
-        el.textContent = word.substring(0, charIndex);
-        if (charIndex === word.length) {
-          isDeleting = true;
-          setTimeout(type, 2000);
-          return;
-        }
-        setTimeout(type, 80);
-      } else {
-        charIndex--;
-        el.textContent = word.substring(0, charIndex) || '\u00A0';
-        if (charIndex === 0) {
-          isDeleting = false;
-          wordIndex = (wordIndex + 1) % words.length;
-          setTimeout(type, 300);
-          return;
-        }
-        setTimeout(type, 50);
+    function showForm(courseName) {
+      selectedCourse = courseName;
+      document.getElementById('selected-path-display').innerText = courseName;
+      
+      document.getElementById('selection-phase').style.display = 'none';
+      document.getElementById('form-phase').style.display = 'block';
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function goBack() {
+      document.getElementById('form-phase').style.display = 'none';
+      document.getElementById('selection-phase').style.display = 'flex';
+    }
+
+    async function submitForm(e) {
+      e.preventDefault();
+      
+      const btn = document.getElementById('submit-btn');
+      const name = document.getElementById('user-name').value;
+      const phone = document.getElementById('user-phone').value;
+
+      btn.disabled = true;
+      btn.innerText = 'Yuborilmoqda...';
+
+      // Send to Telegram Logic
+      const DA_BOT_TOKEN = '8683772143:AAEHBLNPN-uMywzjkbijhtoCm6hG_QnVXHY';
+      const DA_CHAT_ID = '7344137213';
+      
+      const message = `🎯 <b>Yangi O'quvchi (DevAcademy)</b>\n\n` +
+                      `👤 <b>Ism:</b> ${name}\n` +
+                      `📞 <b>Telefon:</b> ${phone}\n` +
+                      `📚 <b>Yo'nalish:</b> ${selectedCourse}\n` +
+                      `🌐 <b>Manba:</b> DevAcademy Landing`;
+
+      try {
+        await fetch(`https://api.telegram.org/bot${DA_BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: DA_CHAT_ID, text: message, parse_mode: 'HTML' })
+        });
+      } catch (err) {
+        console.error("Telegram xatosi:", err);
       }
+
+      // Show success screen regardless to not block user flow
+      document.getElementById('form-phase').style.display = 'none';
+      document.getElementById('success-phase').style.display = 'block';
+      if(window.playSuccessSound) window.playSuccessSound();
     }
-    type();
-  })();
-
-  // === COUNTER ANIMATION ===
-  (function() {
-    const counters = document.querySelectorAll('.da-stat-number[data-target]');
-    let started = false;
-
-    function startCounters() {
-      if (started) return;
-      started = true;
-      counters.forEach(el => {
-        const target = parseInt(el.dataset.target);
-        const step = Math.ceil(target / 60);
-        let current = 0;
-        const timer = setInterval(() => {
-          current = Math.min(current + step, target);
-          el.textContent = target >= 1000 ? (current / 1000).toFixed(current % 1000 === 0 ? 0 : 1) + 'K' : current;
-          if (current >= target) clearInterval(timer);
-        }, 30);
-      });
-    }
-
-    // Start counters after a short delay
-    setTimeout(startCounters, 500);
-  })();
-
-  // === TECH SCROLL ===
-  (function() {
-    const techs = [
-      {emoji:'🌐',name:'HTML5'},{emoji:'🎨',name:'CSS3'},{emoji:'⚡',name:'JavaScript'},
-      {emoji:'🔷',name:'TypeScript'},{emoji:'⚛️',name:'React'},{emoji:'▲',name:'Next.js'},
-      {emoji:'💚',name:'Vue.js'},{emoji:'🟢',name:'Node.js'},{emoji:'🐍',name:'Python'},
-      {emoji:'☕',name:'Java'},{emoji:'⚙️',name:'C++'},{emoji:'🐹',name:'Go'},
-      {emoji:'🎯',name:'Kotlin'},{emoji:'🦋',name:'Flutter'},{emoji:'📱',name:'React Native'},
-      {emoji:'🤖',name:'AI/ML'},{emoji:'🗄️',name:'SQL'},{emoji:'🐳',name:'Docker'},
-      {emoji:'📊',name:'Data Science'},{emoji:'🔒',name:'Cybersecurity'}
-    ];
-
-    const track = document.getElementById('da-tech-track');
-    // Duplicate 3x for seamless scroll
-    const html = Array(3).fill(techs.map(t =>
-      `<div class="da-tech-chip"><span>${t.emoji}</span>${t.name}</div>`
-    ).join('')).join('');
-    track.innerHTML = html;
-  })();
-
-  // === COURSES DATA & RENDERING ===
-  const daCourses = [
-    {emoji:'🌐',title:'HTML & CSS Asoslari',description:"Veb-sahifa yaratishning poydevori. O'z saytingizni qurasiz.",category:'frontend',level:"Boshlang'ich",lessons:24,rating:4.9,reviews:312,progress:88,gradient:'linear-gradient(135deg,#f97316,#ef4444)',badge:'🔥 Ommabop'},
-    {emoji:'⚡',title:"JavaScript To'liq Kurs",description:'Interaktiv ilovalar. ES6+, DOM, Async, API integratsiya.',category:'frontend',level:"O'rta",lessons:36,rating:4.8,reviews:248,progress:72,gradient:'linear-gradient(135deg,#eab308,#f97316)',badge:'⚡ Tez-tez'},
-    {emoji:'⚛️',title:'React.js Frameworki',description:'Zamonaviy SPA ilovalar. Hooks, Context, React Router, Redux.',category:'frontend',level:"O'rta",lessons:42,rating:4.9,reviews:189,progress:65,gradient:'linear-gradient(135deg,#06b6d4,#3b82f6)'},
-    {emoji:'🐍',title:'Python Dasturlash',description:"Eng ko'p ishlatiladigan til. Backend, avtomatlashtirish, AI uchun.",category:'backend',level:"Boshlang'ich",lessons:40,rating:4.9,reviews:421,progress:91,gradient:'linear-gradient(135deg,#3b82f6,#6366f1)',badge:'🔥 Ommabop'},
-    {emoji:'🟢',title:'Node.js & Express',description:"Server tomonini o'rganing. REST API, autentifikatsiya, DB.",category:'backend',level:"O'rta",lessons:32,rating:4.7,reviews:156,progress:58,gradient:'linear-gradient(135deg,#10b981,#06b6d4)'},
-    {emoji:'🤖',title:"Sun'iy Intellekt (AI)",description:'Machine Learning asoslari. TensorFlow, neural networks, real loyihalar.',category:'ai',level:"Ilg'or",lessons:28,rating:4.8,reviews:98,progress:44,gradient:'linear-gradient(135deg,#ec4899,#8b5cf6)',badge:'✨ Yangi'},
-    {emoji:'📱',title:'React Native',description:"iOS va Android uchun bitta kod. Haqiqiy app store'ga chiqaring.",category:'mobile',level:"O'rta",lessons:38,rating:4.7,reviews:134,progress:52,gradient:'linear-gradient(135deg,#8b5cf6,#ec4899)'},
-    {emoji:'🗄️',title:"SQL va Ma'lumotlar Bazasi",description:"PostgreSQL, MySQL. So'rovlar, optimizatsiya, real loyihalar.",category:'backend',level:"Boshlang'ich",lessons:20,rating:4.8,reviews:203,progress:79,gradient:'linear-gradient(135deg,#f59e0b,#ef4444)'},
-    {emoji:'📊',title:'Data Science',description:"Pandas, NumPy, Matplotlib. Ma'lumotlarni tahlil va vizualizatsiya.",category:'ai',level:"O'rta",lessons:26,rating:4.6,reviews:112,progress:61,gradient:'linear-gradient(135deg,#6366f1,#06b6d4)'},
-    {emoji:'🔷',title:'TypeScript Dasturlash',description:"JavaScript'ning kuchliroq versiyasi. Katta loyihalar, xavfsiz kod yozish.",category:'frontend',level:"O'rta",lessons:30,rating:4.8,reviews:167,progress:55,gradient:'linear-gradient(135deg,#3b82f6,#1d4ed8)',badge:'✨ Yangi',uses:"Enterprise web ilovalar, API'lar, kuchli kutubxonalar"},
-    {emoji:'▲',title:'Next.js Framework',description:"React ustiga qurilgan eng mashhur framework. SEO-optimizatsiya, server rendering.",category:'frontend',level:"O'rta",lessons:35,rating:4.9,reviews:142,progress:48,gradient:'linear-gradient(135deg,#1a1a2e,#333)',badge:'⚡ Trend',uses:'E-commerce saytlar, blog platformalar, SaaS web ilovalar'},
-    {emoji:'💚',title:'Vue.js Frameworki',description:"O'rganish oson, kuchli framework. Vuex, Vue Router, Composition API.",category:'frontend',level:"O'rta",lessons:34,rating:4.7,reviews:118,progress:47,gradient:'linear-gradient(135deg,#42b883,#35495e)',uses:"Admin panellar, dashboard'lar, real-time chat ilovalar"},
-    {emoji:'⚙️',title:'C++ Dasturlash Tili',description:"Eng tez ishlaydigan til. O'yin yaratish, operatsion tizimlar.",category:'gamedev',level:"Boshlang'ich",lessons:45,rating:4.7,reviews:287,progress:62,gradient:'linear-gradient(135deg,#6366f1,#1e1b4b)',badge:'🔥 Mashhur',uses:"🎮 O'yinlar (Unreal Engine), robotlar dasturi, IoT"},
-    {emoji:'☕',title:'Java Dasturlash Tili',description:"Dunyodagi eng ko'p ishlatiladigan til. Android, backend, korporativ tizimlar.",category:'backend',level:"Boshlang'ich",lessons:48,rating:4.8,reviews:341,progress:73,gradient:'linear-gradient(135deg,#f97316,#b91c1c)',uses:'📱 Android ilovalar, bank tizimlari, Spring Boot'},
-    {emoji:'🐹',title:'Go (Golang) Dasturlash',description:"Google yaratgan zamonaviy til. Yuqori tezlik, microservices, cloud.",category:'backend',level:"O'rta",lessons:28,rating:4.8,reviews:89,progress:38,gradient:'linear-gradient(135deg,#00add8,#005f73)',badge:'✨ Yangi',uses:"Cloud serverlar, API gateway'lar, blockchain, CLI"},
-    {emoji:'🦋',title:'Flutter — Cross Platform',description:"Google'ning framework'i. Bitta kod bilan iOS, Android, Web ilovalar.",category:'mobile',level:"O'rta",lessons:36,rating:4.9,reviews:178,progress:43,gradient:'linear-gradient(135deg,#0553b1,#54c5f8)',badge:'⚡ Trend',uses:"📱 Mobil ilovalar, e-commerce app'lar, fitness tracker"},
-    {emoji:'🎯',title:'Kotlin — Android Dev',description:"Android'ning rasmiy tili. Google Play'ga ilovalar chiqaring.",category:'mobile',level:"O'rta",lessons:32,rating:4.7,reviews:145,progress:41,gradient:'linear-gradient(135deg,#7f52ff,#c084fc)',uses:"Android ilovalar, server backend (Ktor), Jetpack Compose"},
-    {emoji:'🐳',title:'Docker & DevOps',description:"Konteynerlar, CI/CD, cloud deployment. Zamonaviy dasturchi bo'lish uchun.",category:'devops',level:"O'rta",lessons:24,rating:4.6,reviews:76,progress:35,gradient:'linear-gradient(135deg,#0db7ed,#384d54)',badge:'✨ Yangi',uses:"Avtomatik deploy tizimlar, cloud, AWS/GCP, CI/CD pipeline'lar"}
-  ];
-
-  function getLevelClass(level) {
-    if (level === "Boshlang'ich") return 'da-level-beginner';
-    if (level === "O'rta") return 'da-level-intermediate';
-    if (level === "Ilg'or") return 'da-level-advanced';
-    return '';
-  }
-
-  function renderCourses(filter) {
-    const grid = document.getElementById('da-courses-grid');
-    const filtered = filter === 'all' ? daCourses : daCourses.filter(c => c.category === filter);
-
-    grid.innerHTML = filtered.map(c => `
-      <div class="da-course-card">
-        <div class="da-course-gradient" style="background:${c.gradient};">
-          <span>${c.emoji}</span>
-          ${c.badge ? `<span class="da-course-badge">${c.badge}</span>` : ''}
-        </div>
-        <div class="da-course-body">
-          <div class="da-course-meta">
-            <span class="da-level-badge ${getLevelClass(c.level)}">${c.level}</span>
-            <span class="da-course-lessons">📖 ${c.lessons} dars</span>
-          </div>
-          <div class="da-course-title">${c.title}</div>
-          <div class="da-course-desc">${c.description}</div>
-          ${c.uses ? `
-            <div class="da-course-uses">
-              <div class="da-course-uses-title">🛠 Nima yaratish mumkin:</div>
-              <div class="da-course-uses-text">${c.uses}</div>
-            </div>
-          ` : ''}
-          <div class="da-progress-bar"><div class="da-progress-fill" style="width:${c.progress}%"></div></div>
-          <div class="da-progress-label">${c.progress}% o'quvchi tugatgan</div>
-          <div class="da-course-footer">
-            <div class="da-course-rating">
-              <span>⭐</span>
-              <span class="da-course-rating-num">${c.rating}</span>
-              <span class="da-course-rating-count">(${c.reviews})</span>
-            </div>
-            <a href="#da-contact" class="da-course-start-btn">Boshlash →</a>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  // Filter buttons
-  document.getElementById('da-filters').addEventListener('click', function(e) {
-    const btn = e.target.closest('.da-filter-btn');
-    if (!btn) return;
-    document.querySelectorAll('.da-filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderCourses(btn.dataset.filter);
-  });
-
-  // Initial render
-  renderCourses('all');
-
-  // === FORM SUBMISSION ===
-  const DA_BOT_TOKEN = '8683772143:AAEHBLNPN-uMywzjkbijhtoCm6hG_QnVXHY';
-  const DA_CHAT_ID = '7344137213';
-
-  async function daSubmitForm(e) {
-    e.preventDefault();
-    const btn = document.getElementById('da-submit-btn');
-    const name = document.getElementById('da-name').value.trim();
-    const phone = document.getElementById('da-phone').value.trim();
-    const course = document.getElementById('da-course-select').value || 'Tanlanmagan';
-
-    if (!name || phone.length < 9) return false;
-
-    btn.disabled = true;
-    btn.textContent = '⏳ Yuborilmoqda...';
-
-    const now = new Date();
-    const time = now.toISOString().slice(0, 19).replace('T', ' ');
-
-    const message = `🎓 <b>Yangi O'quvchi Ro'yxatdan O'tdi!</b>\n\n` +
-      `👤 <b>Ism:</b> ${name}\n` +
-      `📞 <b>Telefon:</b> ${phone}\n` +
-      `📚 <b>Kurs:</b> ${course}\n` +
-      `🕐 <b>Vaqt:</b> ${time}\n` +
-      `🌐 <b>DevAcademy web sahifadan</b>`;
-
-    try {
-      const res = await fetch(`https://api.telegram.org/bot${DA_BOT_TOKEN}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: DA_CHAT_ID, text: message, parse_mode: 'HTML' })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        document.getElementById('da-form-container').style.display = 'none';
-        document.getElementById('da-success-box').style.display = 'block';
-      } else {
-        throw new Error(data.description);
-      }
-    } catch (err) {
-      alert('❌ Xatolik: ' + err.message);
-      btn.disabled = false;
-      btn.textContent = "Ro'yxatdan O'tish ✨";
-    }
-    return false;
-  }
-
-  function daResetForm() {
-    document.getElementById('da-form-container').style.display = 'block';
-    document.getElementById('da-success-box').style.display = 'none';
-    document.getElementById('da-register-form').reset();
-    const btn = document.getElementById('da-submit-btn');
-    btn.disabled = false;
-    btn.textContent = "Ro'yxatdan O'tish ✨";
-  }
   </script>
+  <script src="js/shared-loader.js"></script>
 </body>
 </html>

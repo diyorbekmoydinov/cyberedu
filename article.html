@@ -3,12 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Python'da oddiy shifrlash dasturi — HunterEdu.uz maqolasi. Caesar shifrlash algoritmini o'rganing.">
-  <title>Python'da oddiy shifrlash dasturi — HunterEdu.uz</title>
+  <meta name="description" content="Python'da oddiy shifrlash dasturi  HunterEdu.uz maqolasi. Caesar shifrlash algoritmini o'rganing.">
+  <title>Python'da oddiy shifrlash dasturi  HunterEdu.uz</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
+
+  <!-- PWA Setup -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 </head>
 <body>
   <div class="grid-bg"></div>
@@ -20,13 +29,17 @@
         <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
         Hunter<span>Edu</span>
       </a>
-            <div class="nav-links" id="nav-links">
+                        <div class="nav-links" id="nav-links">
         <a href="index.html">Bosh sahifa</a>
         <a href="courses.html">Kurslar</a>
         <a href="blog.html">Blog</a>
         <a href="tools.html">Asboblar</a>
         <a href="games.html">O'yinlar</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
         <a href="forum.html">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
       </div>
       <div class="nav-actions">
         <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
@@ -35,7 +48,7 @@
         <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
           <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
         </button>
-        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🇬🇧 EN</button>
+        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🌐 EN</button>
         <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
         <button class="nav-toggle" id="nav-toggle" aria-label="Menyuni ochish">
           <span></span><span></span><span></span>
@@ -49,7 +62,7 @@
     <div class="container">
       <div style="max-width:800px;">
         <a href="courses.html" style="color:var(--text-tertiary);font-size:0.9rem;display:inline-flex;align-items:center;gap:6px;margin-bottom:var(--space-lg);">
-          ← Maqolalarga qaytish
+          ? Maqolalarga qaytish
         </a>
         <div style="display:flex;gap:var(--space-sm);margin-bottom:var(--space-md);">
           <span class="tag">Python</span>
@@ -83,17 +96,17 @@
         <article class="article-content">
 
           <h2 id="kirish">Kirish</h2>
-          <p>Shifrlash — bu ma'lumotlarni maxfiy saqlash usuli. Qadimda ham odamlar muhim xabarlarni shifrlashgan. Eng mashhur usullardan biri <strong>Caesar shifrlash</strong> deb ataladi.</p>
+          <p>Shifrlash  bu ma'lumotlarni maxfiy saqlash usuli. Qadimda ham odamlar muhim xabarlarni shifrlashgan. Eng mashhur usullardan biri <strong>Caesar shifrlash</strong> deb ataladi.</p>
 
           <blockquote>
-            <p>Caesar shifrlash — Rim imperatori Yuliy Tsezar ishlatgan usul. Har bir harf alfavitda ma'lum miqdordagi o'ringa suriladi.</p>
+            <p>Caesar shifrlash  Rim imperatori Yuliy Tsezar ishlatgan usul. Har bir harf alfavitda ma'lum miqdordagi o'ringa suriladi.</p>
           </blockquote>
 
           <p>Masalan, agar siljish = 3 bo'lsa:</p>
           <ul>
-            <li><code>A</code> → <code>D</code></li>
-            <li><code>B</code> → <code>E</code></li>
-            <li><code>SALOM</code> → <code>VDORP</code></li>
+            <li><code>A</code> ? <code>D</code></li>
+            <li><code>B</code> ? <code>E</code></li>
+            <li><code>SALOM</code> ? <code>VDORP</code></li>
           </ul>
 
           <h2 id="tayyorgarlik">Tayyorgarlik</h2>
@@ -178,14 +191,14 @@ def deshifrlash(matn, siljish):
 
 # === Asosiy dastur ===
 print("=" * 40)
-print("  🔐 Caesar Shifrlash Dasturi")
+print("  🛡️ Caesar Shifrlash Dasturi")
 print("=" * 40)
 
 while True:
     print("\nTanlang:")
-    print("1 — Shifrlash")
-    print("2 — Deshifrlash")
-    print("3 — Chiqish")
+    print("1  Shifrlash")
+    print("2  Deshifrlash")
+    print("3  Chiqish")
     
     tanlov = input("\nSizning tanlovingiz: ")
     
@@ -193,33 +206,33 @@ while True:
         matn = input("Matnni kiriting: ")
         siljish = int(input("Siljish sonini kiriting (1-25): "))
         natija = shifrlash(matn, siljish)
-        print(f"\n✅ Shifrlangan: {natija}")
+        print(f"\n? Shifrlangan: {natija}")
         
     elif tanlov == "2":
         matn = input("Shifrlangan matnni kiriting: ")
         siljish = int(input("Siljish sonini kiriting: "))
         natija = deshifrlash(matn, siljish)
-        print(f"\n✅ Tiklangan: {natija}")
+        print(f"\n? Tiklangan: {natija}")
         
     elif tanlov == "3":
         print("\nRahmat! Xayr! 👋")
         break
     else:
-        print("\n❌ Noto'g'ri tanlov!")</code></pre>
+        print("\n? Noto'g'ri tanlov!")</code></pre>
 
           <h2 id="xulosa">Xulosa</h2>
           <p>Biz Caesar shifrlash algoritmining Python'dagi amalga oshirilishini o'rgandik. Bu juda oddiy shifrlash usuli va haqiqiy xavfsizlik uchun ishlatilmaydi, lekin kriptografiyaning asosiy tushunchalarini o'rganish uchun juda foydali.</p>
 
           <p>Keyingi darsliklarda biz quyidagilarni o'rganamiz:</p>
           <ul>
-            <li>Vigenère shifrlash — ko'p harfli siljish</li>
-            <li>XOR shifrlash — binary darajada shifrlash</li>
-            <li>Hashlarning — parollarni xavfsiz saqlash</li>
-            <li>AES shifrlash — zamonaviy standart shifrlash</li>
+            <li>Vigenre shifrlash  ko'p harfli siljish</li>
+            <li>XOR shifrlash  binary darajada shifrlash</li>
+            <li>Hashlarning  parollarni xavfsiz saqlash</li>
+            <li>AES shifrlash  zamonaviy standart shifrlash</li>
           </ul>
 
           <div style="margin-top:var(--space-2xl);padding:var(--space-xl);background:rgba(0,255,136,0.04);border:1px solid rgba(0,255,136,0.15);border-radius:var(--radius-lg);">
-            <h4 style="margin-bottom:var(--space-sm);">💡 Mashq</h4>
+            <h4 style="margin-bottom:var(--space-sm);">🏋️ Mashq</h4>
             <p style="margin-bottom:0;">Uy vazifasi sifatida quyidagilarni sinab ko'ring:</p>
             <ol style="margin-top:var(--space-sm);padding-left:var(--space-lg);">
               <li style="color:var(--text-secondary);margin-bottom:var(--space-xs);">Brute force usuli bilan barcha mumkin bo'lgan siljishlarni sinab ko'ruvchi dastur yozing</li>
@@ -247,7 +260,7 @@ while True:
               <div class="comment-body">
                 <div class="comment-author">Nodira</div>
                 <div class="comment-date">1 kun oldin</div>
-                <div class="comment-text">Brute force mashqini bajardim! 26 ta variantning hammasini ko'rsatuvchi dastur yozdim. Keyingi maqolani kutaman 😊</div>
+                <div class="comment-text">Brute force mashqini bajardim! 26 ta variantning hammasini ko'rsatuvchi dastur yozdim. Keyingi maqolani kutaman 🔥</div>
               </div>
             </div>
 
@@ -264,7 +277,7 @@ while True:
             <div style="margin-top:var(--space-xl);padding:var(--space-lg);background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);">
               <h4 style="margin-bottom:var(--space-md);">Izoh qoldirish</h4>
               <textarea class="form-input" placeholder="Izohingizni yozing..." style="margin-bottom:var(--space-md);"></textarea>
-              <button class="btn btn-primary btn-sm" onclick="showToast('Izohingiz yuborildi! ✅')">Yuborish</button>
+              <button class="btn btn-primary btn-sm" onclick="showToast('Izohingiz yuborildi! ?')">Yuborish</button>
             </div>
           </div>
         </article>
@@ -321,7 +334,7 @@ while True:
           </a>
           <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
           <div class="footer-social">
-            <a href="#">📱</a><a href="#">🎬</a><a href="#">💻</a><a href="#">📸</a>
+            <a href="#">🔗</a><a href="#">🔗</a><a href="#">🔗</a><a href="#">🔗</a>
           </div>
         </div>
                 <div class="footer-col">
@@ -349,13 +362,13 @@ while True:
         <div class="footer-col">
           <h4>Aloqa</h4>
           <ul>
-            <li><a href="#">Telegram: @HunterEdu_uz</a></li>
+            <li><a href="https://t.me/HunterProjects_uz">Telegram: @HunterProjects_uz</a></li>
             <li><a href="#">Email: info@HunterEdu.uz</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
+        <span> 2026 HunterEdu.uz  Barcha huquqlar himoyalangan</span>
         <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
       </div>
     </div>
@@ -367,5 +380,22 @@ while True:
   <script src="js/achievements.js"></script>
   <script src="js/cyber-effects.js"></script>
   <script src="js/page-transition.js"></script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(registration => {
+            console.log('[PWA] ServiceWorker registered with scope:', registration.scope);
+          })
+          .catch(error => {
+            console.error('[PWA] ServiceWorker registration failed:', error);
+          });
+      });
+    }
+  </script>
+
+  <script src="js/shared-loader.js"></script>
 </body>
 </html>

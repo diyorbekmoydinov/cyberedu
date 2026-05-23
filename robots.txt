@@ -1,0 +1,16 @@
+# HunterEdu.uz Robots.txt
+# IT va Kiberxavfsizlik Ta'lim Platformasi
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://hunteredu.uz/sitemap.xml
+
+# Disallow private/utility paths
+Disallow: /sw.js
+Disallow: /manifest.json
+Disallow: /assets/icons/
+
+# Crawl-delay for politeness
+Crawl-delay: 1

@@ -3,139 +3,215 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HunterEdu.uz — Interaktiv o'quv xaritasi. O'yin xaritasi shaklida darslarni o'rganing!">
-  <title>O'quv Xaritasi — HunterEdu.uz</title>
+  <title>O'quv Yo'l Xaritasi | HunterEdu.uz</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
+  <style>
+    .roadmap-page { padding-top: calc(var(--nav-height) + 40px); min-height: 100vh; }
+
+    .path-tabs { display: flex; gap: var(--space-sm); margin-bottom: var(--space-2xl); flex-wrap: wrap; justify-content: center; }
+    .path-tab {
+      padding: 10px 20px; border-radius: var(--radius-full); border: 1px solid var(--border-glass);
+      background: transparent; color: var(--text-secondary); cursor: pointer; font-size: 0.9rem;
+      font-weight: 600; transition: all 0.3s; font-family: inherit;
+    }
+    .path-tab:hover { border-color: var(--border-hover); }
+    .path-tab.active { background: var(--gradient-primary); border-color: transparent; color: var(--text-inverse); }
+
+    .timeline { position: relative; max-width: 700px; margin: 0 auto; padding: var(--space-xl) 0; }
+    .timeline::before {
+      content: ''; position: absolute; left: 24px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(to bottom, var(--accent-green), var(--accent-blue), var(--accent-purple));
+      opacity: 0.3;
+    }
+
+    .timeline-item {
+      position: relative; padding-left: 64px; margin-bottom: var(--space-2xl);
+      animation: fadeInUp 0.5s ease forwards; opacity: 0;
+    }
+    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+    .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+    .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+
+    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(15px); } }
+
+    .timeline-dot {
+      position: absolute; left: 14px; top: 4px; width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 800;
+      color: var(--text-inverse); z-index: 1; box-shadow: 0 0 12px rgba(0,255,136,0.3);
+    }
+    .timeline-dot.green { background: var(--accent-green); }
+    .timeline-dot.blue { background: var(--accent-blue); }
+    .timeline-dot.purple { background: var(--accent-purple); }
+
+    .timeline-card {
+      background: var(--gradient-card); border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg); padding: var(--space-lg);
+      transition: all 0.3s;
+    }
+    .timeline-card:hover { border-color: var(--border-hover); transform: translateX(4px); }
+
+    .timeline-month { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-green); font-weight: 700; margin-bottom: 4px; }
+    .timeline-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+    .timeline-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: var(--space-md); }
+
+    .timeline-skills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-tag {
+      padding: 3px 10px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 600;
+      background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.15); color: var(--accent-green);
+    }
+    .skill-tag.blue { background: rgba(0,180,255,0.08); border-color: rgba(0,180,255,0.15); color: var(--accent-blue); }
+    .skill-tag.purple { background: rgba(139,92,246,0.08); border-color: rgba(139,92,246,0.15); color: var(--accent-purple); }
+
+    .timeline-result {
+      margin-top: var(--space-2xl); text-align: center;
+      background: linear-gradient(135deg, rgba(0,255,136,0.05), rgba(0,180,255,0.05));
+      border: 1px solid rgba(0,255,136,0.15); border-radius: var(--radius-xl); padding: var(--space-2xl);
+    }
+    .timeline-result h3 { color: var(--accent-green); margin-bottom: var(--space-sm); }
+    .timeline-result p { color: var(--text-secondary); font-size: 0.95rem; }
+
+    @media (max-width: 768px) {
+      .path-tabs { overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; }
+      .path-tab { white-space: nowrap; flex-shrink: 0; }
+    }
+  </style>
 </head>
 <body>
   <div class="grid-bg"></div>
-
-  <!-- Navigation -->
   <nav class="navbar" id="navbar">
     <div class="container">
       <a href="index.html" class="nav-logo">
         <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
         Hunter<span>Edu</span>
       </a>
-            <div class="nav-links" id="nav-links">
+                  <div class="nav-links" id="nav-links">
         <a href="index.html">Bosh sahifa</a>
         <a href="courses.html">Kurslar</a>
         <a href="blog.html">Blog</a>
         <a href="tools.html">Asboblar</a>
         <a href="games.html">O'yinlar</a>
+        <a href="roadmap.html" class="active">Kasb xaritasi</a>
         <a href="forum.html">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
       </div>
       <div class="nav-actions">
-        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
-          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
-        </button>
-        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🇬🇧 EN</button>
         <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Menyuni ochish">
-          <span></span><span></span><span></span>
-        </button>
+        <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
       </div>
     </div>
   </nav>
 
-  <!-- Page Header -->
-  <div class="page-header" style="padding-bottom:var(--space-md);">
+  <main class="roadmap-page">
     <div class="container">
-      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);">
-        <span>🗺️</span> Interaktiv o'quv xaritasi
+      <div style="text-align:center; margin-bottom: var(--space-2xl);" class="">
+        <div class="section-tag" style="display:inline-flex; margin-bottom: var(--space-md);"><span>🗺</span> Yo'l Xaritasi</div>
+        <h1>O'quv <span class="text-gradient">Yo'l Xaritasi</span></h1>
+        <p style="color:var(--text-secondary); max-width:550px; margin: var(--space-md) auto 0;">Yo'nalishingizni tanlang — biz sizga oyma-oy aniq reja beramiz</p>
       </div>
-      <h1>O'quv <span class="text-gradient">Xaritasi</span></h1>
-      <p style="max-width:600px;margin:var(--space-md) auto 0;">Kiberxavfsizlik sayohatingizni xaritada kuzating. Darslarni tugating — yangi hududlar oching!</p>
+
+      <div class="path-tabs " id="path-tabs"></div>
+      <div class="timeline " id="timeline-container"></div>
     </div>
-  </div>
+  </main>
 
-  <!-- Roadmap Controls -->
-  <section class="section" style="padding-top:0;">
-    <div class="container">
-      <div style="display:flex;gap:var(--space-md);margin-bottom:var(--space-lg);flex-wrap:wrap;align-items:center;">
-        <div style="display:flex;gap:var(--space-sm);align-items:center;">
-          <span style="width:12px;height:12px;border-radius:50%;background:#00ff88;"></span>
-          <span style="font-size:0.8rem;color:var(--text-secondary);">Tugatilgan</span>
-        </div>
-        <div style="display:flex;gap:var(--space-sm);align-items:center;">
-          <span style="width:12px;height:12px;border-radius:50%;background:#00d4ff;"></span>
-          <span style="font-size:0.8rem;color:var(--text-secondary);">Hozirgi</span>
-        </div>
-        <div style="display:flex;gap:var(--space-sm);align-items:center;">
-          <span style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);"></span>
-          <span style="font-size:0.8rem;color:var(--text-secondary);">Qulflangan</span>
-        </div>
-        <div style="margin-left:auto;font-size:0.8rem;color:var(--text-tertiary);">
-          🖱️ Sichqoncha bilan surish · Tugunlarni bosish
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 280px;gap:var(--space-xl);align-items:start;">
-        <!-- Canvas -->
-        <div style="position:relative;background:rgba(10,14,23,0.7);border:1px solid var(--border-color);border-radius:var(--radius-lg);overflow:hidden;height:600px;">
-          <canvas id="roadmap-canvas" style="width:100%;height:100%;"></canvas>
-        </div>
-
-        <!-- Info Panel -->
-        <div>
-          <div class="card" id="roadmap-info" style="padding:var(--space-xl);display:none;">
-            <!-- Filled by JS -->
-          </div>
-
-          <!-- Stats -->
-          <div class="card" style="padding:var(--space-lg);margin-top:var(--space-md);">
-            <h4 style="margin-bottom:var(--space-md);font-size:0.9rem;">📊 Taraqqiyot</h4>
-            <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-tertiary);margin-bottom:6px;">
-              <span>Tugatilgan</span>
-              <span>3 / 15</span>
-            </div>
-            <div style="width:100%;height:8px;background:var(--bg-tertiary);border-radius:8px;overflow:hidden;">
-              <div style="width:20%;height:100%;background:linear-gradient(90deg,#00ff88,#00d4ff);border-radius:8px;"></div>
-            </div>
-            <div style="margin-top:var(--space-md);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm);">
-              <div style="text-align:center;padding:var(--space-sm);background:rgba(0,255,136,0.05);border-radius:var(--radius-md);">
-                <div style="font-size:1.2rem;font-weight:700;color:var(--accent-green);">3</div>
-                <div style="font-size:0.7rem;color:var(--text-tertiary);">Tugatilgan</div>
-              </div>
-              <div style="text-align:center;padding:var(--space-sm);background:rgba(0,212,255,0.05);border-radius:var(--radius-md);">
-                <div style="font-size:1.2rem;font-weight:700;color:var(--accent-blue);">2</div>
-                <div style="font-size:0.7rem;color:var(--text-tertiary);">Hozirgi</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Live Activity -->
-          <div class="card" style="padding:var(--space-lg);margin-top:var(--space-md);" id="live-activity">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-bottom" style="border-top:none;">
-        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
-        <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/achievements.js"></script>
-  <script src="js/roadmap.js"></script>
-  <script src="js/realtime.js"></script>
-  <script src="js/ai-mentor.js"></script>
   <script src="js/cyber-effects.js"></script>
-  <script src="js/page-transition.js"></script>
+  <script>
+    const roadmaps = {
+      python: {
+        label: '🐍 Python',
+        steps: [
+          { month: '1-oy', title: 'Python Asoslari', desc: "O'zgaruvchilar, sikllar, funksiyalar, shartli operatorlar. Kompyuter bilan suhbat boshlang.", skills: ['Sintaksis', 'Sikllar', 'Funksiyalar'], color: 'green' },
+          { month: '2-oy', title: 'OOP va Ma\'lumot Tuzilmalari', desc: "Klasslar, obyektlar, meros, ro'yxatlar, lug'atlar va fayllar bilan ishlash.", skills: ['OOP', 'List/Dict', 'Fayllar'], color: 'green' },
+          { month: '3-oy', title: 'Django/FastAPI Backend', desc: "Veb-sayt backend qismini yaratish. REST API, autentifikatsiya tizimi.", skills: ['Django', 'REST API', 'PostgreSQL'], color: 'blue' },
+          { month: '4-oy', title: 'Amaliy Loyiha', desc: "Telegram bot, CRM tizim yoki blog platformasi yarating.", skills: ['Bot yaratish', 'Deploy', 'Git'], color: 'blue' },
+          { month: '5-6 oy', title: 'Portfolio va Ish Qidirish', desc: "GitHub portfolio, CV tayyorlash va ish intervyusiga tayyorgarlik.", skills: ['GitHub', 'Portfolio', 'Intervyu'], color: 'purple' },
+        ],
+        result: { title: '🎯 Python Backend Developer', desc: "6 oyda siz mustaqil backend dasturlar yaratib, real loyihalar uchun ish topishingiz mumkin bo'ladi." }
+      },
+      cyber: {
+        label: '🛡️ Kiberxavfsizlik',
+        steps: [
+          { month: '1-oy', title: 'IT va Tarmoq Asoslari', desc: "Kompyuter tarixi, OSI modeli, TCP/IP, portlar va protokollar.", skills: ['TCP/IP', 'DNS', 'OSI'], color: 'green' },
+          { month: '2-oy', title: 'Linux va Terminal', desc: "Kali Linux o'rnatish, asosiy buyruqlar, foydalanuvchi boshqaruvi.", skills: ['Linux', 'Bash', 'Kali'], color: 'green' },
+          { month: '3-oy', title: 'Tarmoq Skanerlash', desc: "Nmap, Wireshark, tarmoq skanerlash va port analiz.", skills: ['Nmap', 'Wireshark', 'Recon'], color: 'blue' },
+          { month: '4-oy', title: 'Web Xavfsizlik', desc: "SQL Injection, XSS, CSRF va boshqa OWASP Top 10 zaifliklar.", skills: ['SQLi', 'XSS', 'Burp Suite'], color: 'blue' },
+          { month: '5-oy', title: 'Penetration Testing', desc: "Metasploit, exploit yozish, privilege escalation texnikalari.", skills: ['Metasploit', 'Exploits', 'PrivEsc'], color: 'purple' },
+          { month: '6 oy', title: 'CTF va Sertifikat', desc: "CTF musobaqalarda ishtirok, CEH/CompTIA tayyorgarlik.", skills: ['CTF', 'CEH', 'Report'], color: 'purple' },
+        ],
+        result: { title: '🎯 Junior Penetration Tester', desc: "6 oyda siz tizimlar xavfsizligini tekshirish va zaifliklarni topish bo'yicha mutaxassis bo'lasiz." }
+      },
+      frontend: {
+        label: '⚛️ Frontend',
+        steps: [
+          { month: '1-oy', title: 'HTML va CSS', desc: "Web sahifa tuzilishi, CSS Flexbox, Grid va responsive dizayn.", skills: ['HTML5', 'CSS3', 'Flexbox'], color: 'green' },
+          { month: '2-oy', title: 'JavaScript Asoslari', desc: "DOM manipulyatsiya, hodisalar (events), fetch API.", skills: ['JS', 'DOM', 'API'], color: 'green' },
+          { month: '3-oy', title: 'React.js', desc: "Komponentlar, hooks, state management, routing.", skills: ['React', 'Hooks', 'Router'], color: 'blue' },
+          { month: '4-oy', title: 'Amaliy Loyiha', desc: "E-commerce, portfolio yoki dashboard loyihasi yarating.", skills: ['Next.js', 'Tailwind', 'Deploy'], color: 'purple' },
+        ],
+        result: { title: '🎯 Frontend Developer', desc: "4 oyda zamonaviy va chiroyli veb-saytlar yaratib, frilanser yoki kompaniyada ishlashni boshlashingiz mumkin." }
+      },
+      ai: {
+        label: '🤖 AI/ML',
+        steps: [
+          { month: '1-oy', title: 'Python va Matematika', desc: "Python asoslari, NumPy, statistika va chiziqli algebra.", skills: ['Python', 'NumPy', 'Statistika'], color: 'green' },
+          { month: '2-oy', title: "Ma'lumotlar Tahlili", desc: "Pandas, Matplotlib, ma'lumotlarni tozalash va vizualizatsiya.", skills: ['Pandas', 'Matplotlib', 'EDA'], color: 'green' },
+          { month: '3-oy', title: 'Machine Learning', desc: "Scikit-learn, regressiya, klassifikatsiya, klasterlash.", skills: ['Scikit-learn', 'Regressiya', 'KNN'], color: 'blue' },
+          { month: '4-oy', title: 'Deep Learning', desc: "Neyron tarmoqlar, TensorFlow/PyTorch, CNN, RNN.", skills: ['TensorFlow', 'CNN', 'PyTorch'], color: 'blue' },
+          { month: '5-6 oy', title: 'NLP va Loyiha', desc: "Chatbot, ovoz tanish, kompyuter ko'rishi loyihalari.", skills: ['NLP', 'CV', 'Deployment'], color: 'purple' },
+        ],
+        result: { title: '🎯 ML Engineer / Data Scientist', desc: "6 oyda sun'iy intellekt loyihalarini mustaqil tuzib, IT kompaniyalarida ishlashga tayyor bo'lasiz." }
+      }
+    };
+
+    function renderTabs() {
+      const tabs = document.getElementById('path-tabs');
+      tabs.innerHTML = Object.keys(roadmaps).map((key, i) =>
+        `<button class="path-tab ${i===0?'active':''}" onclick="renderRoadmap('${key}', this)">${roadmaps[key].label}</button>`
+      ).join('');
+    }
+
+    function renderRoadmap(key, btn) {
+      if (btn) {
+        document.querySelectorAll('.path-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const rm = roadmaps[key];
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = rm.steps.map((s, i) => `
+        <div class="timeline-item" style="animation-delay:${(i+1)*0.1}s">
+          <div class="timeline-dot ${s.color}">${i+1}</div>
+          <div class="timeline-card">
+            <div class="timeline-month">${s.month}</div>
+            <div class="timeline-title">${s.title}</div>
+            <div class="timeline-desc">${s.desc}</div>
+            <div class="timeline-skills">
+              ${s.skills.map(sk => `<span class="skill-tag ${s.color === 'blue' ? 'blue' : s.color === 'purple' ? 'purple' : ''}">${sk}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('') + `
+        <div class="timeline-result">
+          <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">🎓</div>
+          <h3>${rm.result.title}</h3>
+          <p>${rm.result.desc}</p>
+          <a href="devacademy.html" class="btn btn-primary" style="margin-top:var(--space-lg);">Hoziroq boshlash →</a>
+        </div>
+      `;
+    }
+
+    renderTabs();
+    renderRoadmap('python');
+  </script>
+  <script src="js/shared-loader.js"></script>
 </body>
 </html>

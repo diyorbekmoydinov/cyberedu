@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HunterEdu.uz Hacker O'yinlari — Password Cracker, Phishing Detector, Hacker Typing va boshqa interaktiv o'yinlar.">
-  <title>Hacker O'yinlari — HunterEdu.uz</title>
+  <meta name="description" content="HunterEdu.uz Hacker O'yinlari   Password Cracker, Phishing Detector, Hacker Typing va boshqa interaktiv o'yinlar.">
+  <title>Hacker O'yinlari   HunterEdu.uz</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
   <style>
     .games-hero{padding:calc(var(--nav-height)+var(--space-3xl)) 0 var(--space-2xl);text-align:center;position:relative}
     .games-hero::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--border-color),transparent)}
@@ -71,19 +72,31 @@
 
     @media(max-width:640px){.games-grid{grid-template-columns:1fr}.typing-stats,.attack-stats{grid-template-columns:repeat(2,1fr)}}
   </style>
+
+  <!-- PWA Setup -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 </head>
 <body>
   <div class="grid-bg"></div>
   <nav class="navbar" id="navbar">
     <div class="container">
       <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
-      <div class="nav-links" id="nav-links">
+                  <div class="nav-links" id="nav-links">
         <a href="index.html">Bosh sahifa</a>
         <a href="courses.html">Kurslar</a>
         <a href="blog.html">Blog</a>
         <a href="tools.html">Asboblar</a>
         <a href="games.html" class="active">O'yinlar</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
         <a href="forum.html">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
       </div>
       <div class="nav-actions">
         <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
@@ -98,25 +111,34 @@
     </div>
   </nav>
 
-  <section class="games-hero">
+  <section class="games-hero" style="background:#000;">
     <div class="container">
-      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>🎮</span> Interaktiv o'yinlar</div>
-      <h1>Hacker <span class="text-gradient">O'yinlar</span></h1>
-      <p style="max-width:600px;margin:var(--space-md) auto 0;">O'yin orqali o'rganing! Kiberxavfsizlik ko'nikmalarini qiziqarli mini-o'yinlar bilan oshiring.</p>
+      <div class="hk-section-header">
+        <div class="hk-section-tag"><span>🎮</span> CYBER GAMES</div>
+        <h2>Hacker <span>O'yinlar</span></h2>
+        <p>O'yin orqali o'rganing! Kiberxavfsizlik ko'nikmalarini qiziqarli mini-o'yinlar bilan oshiring.</p>
+      </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0;">
+  <section class="section" style="padding-top:0;background:#000;">
     <div class="container">
-      <div class="games-grid">
-        <div class="game-card" onclick="openGame('typing')"><span class="game-icon">⌨️</span><h3>Hacker Typing</h3><p>Tez yozish mashqi — hacker uslubidagi terminal kod</p><span class="game-tag">⏱️ Tezlik o'yini</span></div>
-        <div class="game-card" onclick="openGame('phishing')"><span class="game-icon">🎣</span><h3>Phishing Detector</h3><p>Haqiqiy va soxta saytlarni ajrata olasizmi?</p><span class="game-tag">🧠 Bilim o'yini</span></div>
-        <div class="game-card" onclick="openGame('password')"><span class="game-icon">🔐</span><h3>Password Cracker</h3><p>Parol buzish simulyatori — qanchalik xavfsiz?</p><span class="game-tag">🔓 Simulyatsiya</span></div>
-        <div class="game-card" onclick="openGame('binary')"><span class="game-icon">🔢</span><h3>Binary Challenge</h3><p>Ikkilik sanoq tizimini tez konvert qiling!</p><span class="game-tag">🧮 Matematik</span></div>
-        <div class="game-card" onclick="openGame('attackmap')"><span class="game-icon">🗺️</span><h3>Cyber Attack Map</h3><p>Global kiberhujumlarni real-time vizualizatsiya</p><span class="game-tag">🌐 Vizualizatsiya</span></div>
-        <div class="game-card" onclick="openGame('network')"><span class="game-icon">🌐</span><h3>Network Visualizer</h3><p>Tarmoq hujumlarini animatsiya bilan ko'ring</p><span class="game-tag">📡 Ta'limiy</span></div>
-        <div class="game-card" onclick="openGame('osint')"><span class="game-icon">🔍</span><h3>OSINT Challenge</h3><p>Ochiq ma'lumotlardan topshiriq yeching</p><span class="game-tag">🕵️ Detektiv</span></div>
-        <div class="game-card" onclick="openGame('morse')"><span class="game-icon">📡</span><h3>Morse Code Game</h3><p>Morze kodini tez deshifrlang!</p><span class="game-tag">🔤 Deshifrlash</span></div>
+      <div class="hk-grid hk-grid-3">
+        <div class="hk-game-card" onclick="openGame('typing')"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">typing_test.sh</span><span class="hk-status">READY</span></div><div class="hk-card-body" style="text-align:center;"><span class="hk-game-icon">⌨️</span><h3>Hacker Typing</h3><p>Tez yozish mashqi — hacker uslubidagi terminal kod</p><span class="hk-tag">⏱️ Tezlik o'yini</span></div></div>
+
+        <div class="hk-game-card" onclick="openGame('phishing')"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">phish_detect.py</span><span class="hk-status">ACTIVE</span></div><div class="hk-card-body" style="text-align:center;"><span class="hk-game-icon">🎣</span><h3>Phishing Detector</h3><p>Haqiqiy va soxta saytlarni ajrata olasizmi?</p><span class="hk-tag blue">🧠 Bilim o'yini</span></div></div>
+
+        <div class="hk-game-card" onclick="openGame('password')"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">brute_force.sh</span><span class="hk-status">ARMED</span></div><div class="hk-card-body" style="text-align:center;"><span class="hk-game-icon">🔐</span><h3>Password Cracker</h3><p>Parol buzish simulyatori — qanchalik xavfsiz?</p><span class="hk-tag red">🛡️ Simulyatsiya</span></div></div>
+
+        <div class="hk-game-card" onclick="openGame('binary')"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">binary_conv.js</span><span class="hk-status">LOADED</span></div><div class="hk-card-body" style="text-align:center;"><span class="hk-game-icon">🔢</span><h3>Binary Challenge</h3><p>Ikkilik sanoq tizimini tez konvert qiling!</p><span class="hk-tag orange">➕ Matematik</span></div></div>
+
+        <div class="hk-game-card" onclick="openGame('attackmap')"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">attack_map.exe</span><span class="hk-status">LIVE</span></div><div class="hk-card-body" style="text-align:center;"><span class="hk-game-icon">🗺️</span><h3>Cyber Attack Map</h3><p>Global kiberhujumlarni real-time vizualizatsiya</p><span class="hk-tag purple">👁️ Vizualizatsiya</span></div></div>
+
+        <div class="hk-game-card" onclick="openGame('network')"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">net_visual.py</span><span class="hk-status">SCANNING</span></div><div class="hk-card-body" style="text-align:center;"><span class="hk-game-icon">🌐</span><h3>Network Visualizer</h3><p>Tarmoq hujumlarini animatsiya bilan ko'ring</p><span class="hk-tag blue">📚 Ta'limiy</span></div></div>
+
+        <div class="hk-game-card" onclick="openGame('osint')"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">osint_recon.sh</span><span class="hk-status">INTEL</span></div><div class="hk-card-body" style="text-align:center;"><span class="hk-game-icon">🕵️</span><h3>OSINT Challenge</h3><p>Ochiq ma'lumotlardan topshiriq yeching</p><span class="hk-tag yellow">🔍 Detektiv</span></div></div>
+
+        <div class="hk-game-card" onclick="openGame('morse')"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">morse_decode.c</span><span class="hk-status">DECRYPT</span></div><div class="hk-card-body" style="text-align:center;"><span class="hk-game-icon">📻</span><h3>Morse Code Game</h3><p>Morze kodini tez deshifrlang!</p><span class="hk-tag">🔓 Deshifrlash</span></div></div>
       </div>
     </div>
   </section>
@@ -124,7 +146,7 @@
   <!-- Game Modals -->
   <div class="game-modal" id="modal-typing">
     <div class="game-modal-content">
-      <div class="game-modal-header"><h2>⌨️ Hacker Typing</h2><button class="game-close" onclick="closeGame('typing')">✕</button></div>
+      <div class="game-modal-header"><h2>⌨️ Hacker Typing</h2><button class="game-close" onclick="closeGame('typing')"> </button></div>
       <div class="game-area">
         <p style="color:var(--text-tertiary);font-size:.85rem;margin-bottom:var(--space-lg);">Quyidagi kodni imkon qadar tez va to'g'ri yozing. Vaqt boshlang'ich harfni bosgandan boshlanadi.</p>
         <div id="typing-display"></div>
@@ -144,9 +166,9 @@
 
   <div class="game-modal" id="modal-phishing">
     <div class="game-modal-content">
-      <div class="game-modal-header"><h2>🎣 Phishing Detector</h2><button class="game-close" onclick="closeGame('phishing')">✕</button></div>
+      <div class="game-modal-header"><h2>🎣 Phishing Detector</h2><button class="game-close" onclick="closeGame('phishing')"> </button></div>
       <div class="game-area">
-        <p style="color:var(--text-tertiary);font-size:.85rem;margin-bottom:var(--space-lg);">Har bir URL yoki email haqiqiymi yoki firibgarlikmi — aniqlang! <strong style="color:var(--accent-green)">Ball: <span id="phishing-score">0</span>/10</strong></p>
+        <p style="color:var(--text-tertiary);font-size:.85rem;margin-bottom:var(--space-lg);">Har bir URL yoki email haqiqiymi yoki firibgarlikmi   aniqlang! <strong style="color:var(--accent-green)">Ball: <span id="phishing-score">0</span>/10</strong></p>
         <div id="phishing-area"></div>
       </div>
     </div>
@@ -154,13 +176,13 @@
 
   <div class="game-modal" id="modal-password">
     <div class="game-modal-content">
-      <div class="game-modal-header"><h2>🔐 Password Cracker Simulator</h2><button class="game-close" onclick="closeGame('password')">✕</button></div>
+      <div class="game-modal-header"><h2>🔐 Password Cracker Simulator</h2><button class="game-close" onclick="closeGame('password')"> </button></div>
       <div class="game-area">
         <p style="color:var(--text-tertiary);font-size:.85rem;margin-bottom:var(--space-lg);">Parol kiriting va brute-force simulyatsiyasini ko'ring:</p>
         <div class="tool-input-group">
           <input type="text" id="crack-input" placeholder="Parol kiriting..." class="form-input" style="font-family:var(--font-mono)">
         </div>
-        <button class="btn btn-primary" onclick="startCrack()" id="crack-btn">💥 Buzishni boshlash</button>
+        <button class="btn btn-primary" onclick="startCrack()" id="crack-btn">🔓 Buzishni boshlash</button>
         <div class="crack-visual" id="crack-visual">Parol kiriting...</div>
         <div id="crack-info" style="font-size:.88rem;color:var(--text-secondary);line-height:1.7"></div>
       </div>
@@ -169,10 +191,10 @@
 
   <div class="game-modal" id="modal-binary">
     <div class="game-modal-content">
-      <div class="game-modal-header"><h2>🔢 Binary Challenge</h2><button class="game-close" onclick="closeGame('binary')">✕</button></div>
+      <div class="game-modal-header"><h2>🔢 Binary Challenge</h2><button class="game-close" onclick="closeGame('binary')"> </button></div>
       <div class="game-area">
         <p style="color:var(--text-tertiary);font-size:.85rem;margin-bottom:var(--space-md);">
-          Ikkilik sonni o'nlikka aylantiring! <strong style="color:var(--accent-green)">Ball: <span id="bin-score">0</span></strong> · <strong style="color:var(--accent-blue)">Savol: <span id="bin-qnum">1</span>/10</strong>
+          Ikkilik sonni o'nlikka aylantiring! <strong style="color:var(--accent-green)">Ball: <span id="bin-score">0</span></strong>   <strong style="color:var(--accent-blue)">Savol: <span id="bin-qnum">1</span>/10</strong>
         </p>
         <div class="binary-q" id="bin-question">10101010</div>
         <div class="binary-options" id="bin-options"></div>
@@ -183,7 +205,7 @@
 
   <div class="game-modal" id="modal-attackmap">
     <div class="game-modal-content" style="max-width:900px">
-      <div class="game-modal-header"><h2>🗺️ Cyber Attack Map</h2><button class="game-close" onclick="closeGame('attackmap')">✕</button></div>
+      <div class="game-modal-header"><h2>🗺️ Cyber Attack Map</h2><button class="game-close" onclick="closeGame('attackmap')"> </button></div>
       <div class="game-area">
         <div class="attack-map-container">
           <svg class="map-svg" id="attack-svg" viewBox="0 0 800 400"></svg>
@@ -200,11 +222,11 @@
 
   <div class="game-modal" id="modal-network">
     <div class="game-modal-content">
-      <div class="game-modal-header"><h2>🌐 Network Attack Visualizer</h2><button class="game-close" onclick="closeGame('network')">✕</button></div>
+      <div class="game-modal-header"><h2>🌐 Network Attack Visualizer</h2><button class="game-close" onclick="closeGame('network')"> </button></div>
       <div class="game-area">
         <p style="color:var(--text-tertiary);font-size:.85rem;margin-bottom:var(--space-lg);">Hujum turini tanlang va tarmoq diagrammasida vizual ko'ring:</p>
         <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-bottom:var(--space-lg)">
-          <button class="btn btn-secondary btn-sm" onclick="showNetAttack('ddos')">💥 DDoS</button>
+          <button class="btn btn-secondary btn-sm" onclick="showNetAttack('ddos')">🛑 DDoS</button>
           <button class="btn btn-secondary btn-sm" onclick="showNetAttack('mitm')">🕵️ MITM</button>
           <button class="btn btn-secondary btn-sm" onclick="showNetAttack('portscan')">🔍 Port Scan</button>
         </div>
@@ -218,7 +240,7 @@
 
   <div class="game-modal" id="modal-osint">
     <div class="game-modal-content">
-      <div class="game-modal-header"><h2>🔍 OSINT Challenge</h2><button class="game-close" onclick="closeGame('osint')">✕</button></div>
+      <div class="game-modal-header"><h2>🕵️ OSINT Challenge</h2><button class="game-close" onclick="closeGame('osint')"> </button></div>
       <div class="game-area">
         <p style="color:var(--text-tertiary);font-size:.85rem;margin-bottom:var(--space-lg);">Berilgan ma'lumotlardan foydalanib javobni toping! <strong style="color:var(--accent-green)">Ball: <span id="osint-score">0</span></strong></p>
         <div id="osint-area"></div>
@@ -228,14 +250,14 @@
 
   <div class="game-modal" id="modal-morse">
     <div class="game-modal-content">
-      <div class="game-modal-header"><h2>📡 Morse Code Game</h2><button class="game-close" onclick="closeGame('morse')">✕</button></div>
+      <div class="game-modal-header"><h2>📻 Morse Code Game</h2><button class="game-close" onclick="closeGame('morse')"> </button></div>
       <div class="game-area">
-        <p style="color:var(--text-tertiary);font-size:.85rem;margin-bottom:var(--space-lg);">Morze kodini deshifrlang! <strong style="color:var(--accent-green)">Ball: <span id="mg-score">0</span></strong> · <strong style="color:var(--accent-blue)">Savol: <span id="mg-qnum">1</span>/10</strong></p>
+        <p style="color:var(--text-tertiary);font-size:.85rem;margin-bottom:var(--space-lg);">Morze kodini deshifrlang! <strong style="color:var(--accent-green)">Ball: <span id="mg-score">0</span></strong>   <strong style="color:var(--accent-blue)">Savol: <span id="mg-qnum">1</span>/10</strong></p>
         <div class="binary-q" id="mg-code" style="letter-spacing:6px;font-size:1.5rem;">... --- ...</div>
         <div class="tool-input-group" style="margin-top:var(--space-lg)">
           <input type="text" id="mg-input" placeholder="Javobni yozing..." class="form-input" style="text-align:center;font-size:1.2rem;text-transform:uppercase" autocomplete="off">
         </div>
-        <div style="text-align:center"><button class="btn btn-primary" onclick="checkMorseGame()">Tekshirish ✓</button></div>
+        <div style="text-align:center"><button class="btn btn-primary" onclick="checkMorseGame()">Tekshirish ➡️</button></div>
         <div id="mg-result" style="text-align:center;margin-top:var(--space-md);font-size:.95rem;min-height:30px"></div>
       </div>
     </div>
@@ -247,7 +269,7 @@
         <div class="footer-brand"><a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a><p>O'zbek tilida IT va Kiberxavfsizlik ta'lim portali.</p></div>
         <div class="footer-col"><h4>Sahifalar</h4><ul><li><a href="courses.html">Kurslar</a></li><li><a href="blog.html">Blog</a></li></ul></div>
         <div class="footer-col"><h4>Amaliyot</h4><ul><li><a href="ctf.html">CTF</a></li><li><a href="quiz.html">Viktorina</a></li></ul></div>
-        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="#">Telegram: @HunterEdu_uz</a></li></ul></div>
+        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="https://t.me/HunterProjects_uz">Telegram: @HunterProjects_uz</a></li></ul></div>
       </div>
       <div class="footer-bottom"><span>© 2026 HunterEdu.uz</span><span>O'zbekiston 🇺🇿</span></div>
     </div>
@@ -276,10 +298,10 @@
   function renderTyping(){
     let html='';
     for(let i=0;i<typingText.length;i++){
-      let ch=typingText[i];if(ch==='\n')ch='↵\n';
-      if(i<typingPos){html+=`<span class="${i<typingCorrect||true?'correct':'wrong'}">${ch==='↵\n'?'↵<br>':escHtml(ch)}</span>`}
+      let ch=typingText[i];if(ch==='\n')ch=' \n';
+      if(i<typingPos){html+=`<span class="${i<typingCorrect ? 'correct':'wrong'}">${ch===' \n' ? ' <br>':escHtml(ch)}</span>`}
       else if(i===typingPos){html+=`<span class="cursor-char">${escHtml(ch)}</span>`}
-      else{html+=escHtml(ch==='↵\n'?'↵\n':ch)}
+      else{html+=escHtml(ch===' \n' ? ' \n':ch)}
     }
     document.getElementById('typing-display').innerHTML=html;
   }
@@ -314,20 +336,20 @@
   // ===== PHISHING DETECTOR =====
   const phishingData=[
     {url:"https://www.google.com/login",from:"Google Security <no-reply@google.com>",real:true,explain:"Bu Google'ning haqiqiy login sahifasi."},
-    {url:"https://www.g00gle-secure.com/verify",from:"Google <security@g00gle-secure.com>",real:false,explain:"'g00gle' — nol harfi bilan yozilgan soxta domen!"},
+    {url:"https://www.g00gle-secure.com/verify",from:"Google <security@g00gle-secure.com>",real:false,explain:"'g00gle'   nol harfi bilan yozilgan soxta domen!"},
     {url:"https://www.paypal.com/myaccount",from:"PayPal <service@paypal.com>",real:true,explain:"Bu PayPal'ning rasmiy sahifasi."},
-    {url:"https://paypal-secure-login.com/verify",from:"PayPal <alert@paypal-secure-login.com>",real:false,explain:"'paypal-secure-login.com' — bu rasmiy PayPal domeni emas!"},
+    {url:"https://paypal-secure-login.com/verify",from:"PayPal <alert@paypal-secure-login.com>",real:false,explain:"'paypal-secure-login.com'   bu rasmiy PayPal domeni emas!"},
     {url:"https://login.microsoftonline.com",from:"Microsoft <account@microsoft.com>",real:true,explain:"Bu Microsoft'ning rasmiy login portali."},
-    {url:"https://microsoft-password-reset.xyz/urgent",from:"Microsoft <urgent@microsoft-reset.xyz>",real:false,explain:"'.xyz' domeni va 'urgent' — firibgarlik belgilari!"},
+    {url:"https://microsoft-password-reset.xyz/urgent",from:"Microsoft <urgent@microsoft-reset.xyz>",real:false,explain:"'.xyz' domeni va 'urgent'   firibgarlik belgilari!"},
     {url:"https://github.com/settings/security",from:"GitHub <noreply@github.com>",real:true,explain:"Bu GitHub'ning rasmiy xavfsizlik sozlamalari."},
-    {url:"https://githubb.com/free-premium",from:"GitHub <free@githubb.com>",real:false,explain:"'githubb' — ikki 'b' harfi bilan yozilgan soxta domen!"},
+    {url:"https://githubb.com/free-premium",from:"GitHub <free@githubb.com>",real:false,explain:"'githubb'   ikki 'b' harfi bilan yozilgan soxta domen!"},
     {url:"https://www.instagram.com/accounts/login",from:"Instagram <no-reply@mail.instagram.com>",real:true,explain:"Bu Instagram'ning rasmiy login sahifasi."},
-    {url:"https://insta-verify.com/account-secure",from:"Instagram <verify@insta-verify.com>",real:false,explain:"'insta-verify.com' — bu Instagram domeni emas!"}
+    {url:"https://insta-verify.com/account-secure",from:"Instagram <verify@insta-verify.com>",real:false,explain:"'insta-verify.com'   bu Instagram domeni emas!"}
   ];
   let phishIdx=0,phishScore=0,phishAnswered=false;
   function startPhishing(){phishIdx=0;phishScore=0;phishAnswered=false;document.getElementById('phishing-score').textContent='0';showPhishing()}
   function showPhishing(){
-    if(phishIdx>=10){document.getElementById('phishing-area').innerHTML=`<div style="text-align:center;padding:var(--space-2xl)"><div style="font-size:3rem;margin-bottom:var(--space-md)">${phishScore>=7?'🎉':'📚'}</div><h3>${phishScore}/10 to'g'ri!</h3><p style="margin:var(--space-md) 0">${phishScore>=7?'Ajoyib! Siz phishing ustasiz!':'Ko\'proq mashq qiling!'}</p><button class="btn btn-primary" onclick="startPhishing()">🔄 Qaytadan</button></div>`;return}
+    if(phishIdx>=10){document.getElementById('phishing-area').innerHTML=`<div style="text-align:center;padding:var(--space-2xl)"><div style="font-size:3rem;margin-bottom:var(--space-md)">${phishScore>=7 ? '✅':'❌'}</div><h3>${phishScore}/10 to'g'ri!</h3><p style="margin:var(--space-md) 0">${phishScore>=7 ? 'Ajoyib! Siz phishing ustasiz!':'Ko\'proq mashq qiling!'}</p><button class="btn btn-primary" onclick="startPhishing()">🔄 Qaytadan</button></div>`;return}
     phishAnswered=false;const d=phishingData[phishIdx];
     document.getElementById('phishing-area').innerHTML=`
       <div class="phishing-card">
@@ -335,8 +357,8 @@
         <div style="font-size:.85rem;color:var(--text-secondary);margin-bottom:var(--space-sm)">📧 Yuboruvchi: <span style="color:var(--text-primary)">${d.from}</span></div>
         <div class="phishing-url">${d.url}</div>
         <div class="phishing-btns">
-          <button class="btn btn-primary btn-sm" onclick="answerPhish(true)">✅ Haqiqiy</button>
-          <button class="btn btn-sm" style="background:rgba(255,71,87,.1);color:var(--accent-red);border:1px solid rgba(255,71,87,.2)" onclick="answerPhish(false)">🚫 Firibgarlik</button>
+          <button class="btn btn-primary btn-sm" onclick="answerPhish(true)">  Haqiqiy</button>
+          <button class="btn btn-sm" style="background:rgba(255,71,87,.1);color:var(--accent-red);border:1px solid rgba(255,71,87,.2)" onclick="answerPhish(false)">   Firibgarlik</button>
         </div>
         <div class="phishing-result" id="phish-result"></div>
       </div>`;
@@ -347,8 +369,8 @@
     if(correct)phishScore++;
     document.getElementById('phishing-score').textContent=phishScore;
     const el=document.getElementById('phish-result');
-    el.className='phishing-result '+(correct?'correct':'wrong');
-    el.textContent=(correct?'✅ To\'g\'ri! ':'❌ Noto\'g\'ri! ')+d.explain;
+    el.className='phishing-result '+(correct ? 'correct':'wrong');
+    el.textContent=(correct ? '  To\'g\'ri! ':'  Noto\'g\'ri! ')+d.explain;
     el.style.display='block';
     setTimeout(()=>{phishIdx++;showPhishing()},2500);
   }
@@ -371,14 +393,14 @@
         else guess+=chars[Math.floor(Math.random()*chars.length)];
       }
       visual.textContent=guess;
-      visual.style.color=guess===pwd?'var(--accent-green)':'var(--accent-red)';
+      visual.style.color=guess===pwd ? 'var(--accent-green)':'var(--accent-red)';
       if(attempts>=maxAttempts){
         clearInterval(interval);found=true;visual.textContent=pwd;visual.style.color='var(--accent-green)';
         document.getElementById('crack-btn').disabled=false;
-        const charset=(/[a-z]/.test(pwd)?26:0)+(/[A-Z]/.test(pwd)?26:0)+(/[0-9]/.test(pwd)?10:0)+(/[^A-Za-z0-9]/.test(pwd)?32:0)||1;
+        const charset=(/[a-z]/.test(pwd) ? 26:0)+(/[A-Z]/.test(pwd) ? 26:0)+(/[0-9]/.test(pwd) ? 10:0)+(/[^A-Za-z0-9]/.test(pwd) ? 32:0)||1;
         const combos=Math.pow(charset,pwd.length);const secs=combos/1e10;
-        let timeStr=secs<1?'bir zumda':secs<60?Math.round(secs)+' soniya':secs<3600?Math.round(secs/60)+' daqiqa':secs<86400?Math.round(secs/3600)+' soat':secs<31536000?Math.round(secs/86400)+' kun':secs<31536000*1000?Math.round(secs/31536000)+' yil':'millionlab yil';
-        info.innerHTML=`<strong>📊 Tahlil:</strong><br>• Parol uzunligi: ${pwd.length} belgi<br>• Mumkin bo'lgan kombinatsiyalar: ${combos.toExponential(2)}<br>• Taxminiy buzilish vaqti: <strong style="color:${secs>31536000?'var(--accent-green)':'var(--accent-red)'}">${timeStr}</strong><br>• Xavfsizlik darajasi: <strong>${pwd.length>=12&&/[A-Z]/.test(pwd)&&/[0-9]/.test(pwd)&&/[^A-Za-z0-9]/.test(pwd)?'🟢 Kuchli':'🔴 Zaif'}</strong>`;
+        let timeStr=secs<1 ? 'bir zumda':secs<60 ? Math.round(secs)+' soniya':secs<3600 ? Math.round(secs/60)+' daqiqa':secs<86400 ? Math.round(secs/3600)+' soat':secs<31536000 ? Math.round(secs/86400)+' kun':secs<31536000*1000 ? Math.round(secs/31536000)+' yil':'millionlab yil';
+        info.innerHTML=`<strong>📊 Tahlil:</strong><br>  Parol uzunligi: ${pwd.length} belgi<br>  Mumkin bo'lgan kombinatsiyalar: ${combos.toExponential(2)}<br>  Taxminiy buzilish vaqti: <strong style="color:${secs>31536000 ? 'var(--accent-green)':'var(--accent-red)'}">${timeStr}</strong><br>  Xavfsizlik darajasi: <strong>${pwd.length>=12&&/[A-Z]/.test(pwd)&&/[0-9]/.test(pwd)&&/[^A-Za-z0-9]/.test(pwd) ? '🟢 Kuchli':'🔴 Zaif'}</strong>`;
       }
     },30);
   }
@@ -387,7 +409,7 @@
   let binQ=0,binScore=0;
   function startBinary(){binQ=0;binScore=0;document.getElementById('bin-score').textContent='0';document.getElementById('bin-qnum').textContent='1';nextBinQ()}
   function nextBinQ(){
-    if(binQ>=10){document.getElementById('bin-options').innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:var(--space-xl)"><div style="font-size:3rem;margin-bottom:var(--space-md)">${binScore>=7?'🎉':'📚'}</div><h3>${binScore}/10 to'g'ri!</h3><button class="btn btn-primary" onclick="startBinary()" style="margin-top:var(--space-md)">🔄 Qaytadan</button></div>`;document.getElementById('bin-question').style.display='none';return}
+    if(binQ>=10){document.getElementById('bin-options').innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:var(--space-xl)"><div style="font-size:3rem;margin-bottom:var(--space-md)">${binScore>=7 ? '✅':'❌'}</div><h3>${binScore}/10 to'g'ri!</h3><button class="btn btn-primary" onclick="startBinary()" style="margin-top:var(--space-md)">🔄 Qaytadan</button></div>`;document.getElementById('bin-question').style.display='none';return}
     document.getElementById('bin-question').style.display='';
     const num=Math.floor(Math.random()*256);
     const binary=num.toString(2).padStart(8,'0');
@@ -400,7 +422,7 @@
     document.getElementById('bin-options').innerHTML=opts.map(o=>`<div class="binary-opt" onclick="answerBin(${o},${num})">${o}</div>`).join('');
   }
   function answerBin(sel,correct){
-    if(sel===correct){binScore++;document.getElementById('bin-result').innerHTML='<span style="color:var(--accent-green)">✅ To\'g\'ri!</span>'}
+    if(sel===correct){binScore++;document.getElementById('bin-result').innerHTML='<span style="color:var(--accent-green)">  To\'g\'ri!</span>'}
     else{document.getElementById('bin-result').innerHTML=`<span style="color:var(--accent-red)">❌ Noto'g'ri! Javob: ${correct}</span>`}
     document.getElementById('bin-score').textContent=binScore;
     binQ++;setTimeout(nextBinQ,1200);
@@ -444,54 +466,54 @@
     ctx.strokeStyle='rgba(0,255,136,0.15)';ctx.lineWidth=1;
     [[0,1],[0,2],[0,3],[0,4],[3,4]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(nodes[a].x,nodes[a].y);ctx.lineTo(nodes[b].x,nodes[b].y);ctx.stroke()});
     // Draw nodes
-    nodes.forEach(n=>{ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle=n.evil?'rgba(255,71,87,0.2)':'rgba(0,255,136,0.1)';ctx.fill();ctx.strokeStyle=n.evil?'rgba(255,71,87,0.5)':'rgba(0,255,136,0.3)';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=n.evil?'#ff4757':'#00ff88';ctx.font='11px Inter';ctx.textAlign='center';ctx.fillText(n.label,n.x,n.y+n.r+15)});
+    nodes.forEach(n=>{ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle=n.evil ? 'rgba(255,71,87,0.2)':'rgba(0,255,136,0.1)';ctx.fill();ctx.strokeStyle=n.evil ? 'rgba(255,71,87,0.5)':'rgba(0,255,136,0.3)';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=n.evil ? '#ff4757':'#00ff88';ctx.font='11px Inter';ctx.textAlign='center';ctx.fillText(n.label,n.x,n.y+n.r+15)});
     // Animate attack
     const desc=document.getElementById('net-description');
     if(type==='ddos'){
-      desc.innerHTML='<strong>💥 DDoS (Jumlai Xizmat Ko\'rsatmaslik) Hujumi:</strong><br>Minglab soxta so\'rovlar serverga yuboriladi va u javob bera olmay qoladi. Himoya: CDN, rate limiting, WAF.';
+      desc.innerHTML='<strong>🛑 DDoS (Jumlai Xizmat Ko\'rsatmaslik) Hujumi:</strong><br>Minglab soxta so\'rovlar serverga yuboriladi va u javob bera olmay qoladi. Himoya: CDN, rate limiting, WAF.';
       let i=0;const iv=setInterval(()=>{if(i>20){clearInterval(iv);return}
       ctx.strokeStyle='rgba(255,71,87,0.6)';ctx.lineWidth=2;ctx.beginPath();const sx=Math.random()*700,sy=Math.random()*40;ctx.moveTo(sx,sy);ctx.lineTo(350,150);ctx.stroke();i++},150);
     }else if(type==='mitm'){
       desc.innerHTML='<strong>🕵️ MITM (Man in the Middle) Hujumi:</strong><br>Hujumchi ikki tomon orasiga kirib, barcha trafikni tinglaydi. Himoya: HTTPS, sertifikat tekshiruvi.';
       ctx.strokeStyle='rgba(255,159,67,0.8)';ctx.lineWidth=3;ctx.setLineDash([5,5]);
       ctx.beginPath();ctx.moveTo(100,80);ctx.lineTo(350,40);ctx.lineTo(350,150);ctx.stroke();ctx.setLineDash([]);
-      ctx.fillStyle='rgba(255,159,67,0.15)';ctx.fillRect(280,25,140,30);ctx.fillStyle='#ff9f43';ctx.font='12px Inter';ctx.fillText('🕵️ Trafikni tinglash',350,45);
+      ctx.fillStyle='rgba(255,159,67,0.15)';ctx.fillRect(280,25,140,30);ctx.fillStyle='#ff9f43';ctx.font='12px Inter';ctx.fillText('👁️ Trafikni tinglash',350,45);
     }else{
       desc.innerHTML='<strong>🔍 Port Scanning Hujumi:</strong><br>Hujumchi serverning ochiq portlarini tekshirib, zaif nuqtalarni qidiradi. Himoya: Firewall, IDS/IPS.';
       let port=0;const iv=setInterval(()=>{if(port>15){clearInterval(iv);return}
-      ctx.fillStyle=Math.random()>.7?'rgba(0,255,136,0.8)':'rgba(255,71,87,0.6)';ctx.font='11px monospace';ctx.textAlign='left';
-      ctx.fillText(`Port ${20+port*5}: ${Math.random()>.7?'OPEN':'CLOSED'}`,380,60+port*14);port++},200);
+      ctx.fillStyle=Math.random()>.7 ? 'rgba(0,255,136,0.8)':'rgba(255,71,87,0.6)';ctx.font='11px monospace';ctx.textAlign='left';
+      ctx.fillText(`Port ${20+port*5}: ${Math.random()>.7 ? 'OPEN':'CLOSED'}`,380,60+port*14);port++},200);
     }
   }
 
   // ===== OSINT CHALLENGE =====
   const osintData=[
-    {clue:"Quyidagi email manzil qaysi kompaniyaga tegishli: admin@tesla.com?",answer:"tesla",hint:"Domen nomiga e'tibor bering."},
-    {clue:"IP manzili 8.8.8.8 qaysi kompaniyaga tegishli?",answer:"google",hint:"Bu dunyodagi eng mashhur DNS server."},
-    {clue:"GitHub'da eng ko'p yulduz olgan dasturlash tili repository nomi nima? (2 so'z)",answer:"freeCodeCamp",hint:"Bu bepul dasturlash o'rgatuvchi platforma.".toLowerCase()},
-    {clue:"'sudo' buyrug'i qaysi operatsion tizimda ishlatiladi?",answer:"linux",hint:"Pingvin maskotli OS."},
-    {clue:"WHOIS ma'lumotlarida 'Registrar' nima?",answer:"domen",hint:"Bu domen nomini ro'yxatdan o'tkazgan kompaniya haqida."}
+    {clue:"Quyidagi email manzil qaysi kompaniyaga tegishli: admin@tesla.com ",answer:"tesla",hint:"Domen nomiga e'tibor bering."},
+    {clue:"IP manzili 8.8.8.8 qaysi kompaniyaga tegishli ",answer:"google",hint:"Bu dunyodagi eng mashhur DNS server."},
+    {clue:"GitHub'da eng ko'p yulduz olgan dasturlash tili repository nomi nima  (2 so'z)",answer:"freeCodeCamp",hint:"Bu bepul dasturlash o'rgatuvchi platforma.".toLowerCase()},
+    {clue:"'sudo' buyrug'i qaysi operatsion tizimda ishlatiladi ",answer:"linux",hint:"Pingvin maskotli OS."},
+    {clue:"WHOIS ma'lumotlarida 'Registrar' nima ",answer:"domen",hint:"Bu domen nomini ro'yxatdan o'tkazgan kompaniya haqida."}
   ];
   let osintIdx=0,osintScore=0;
   function startOsint(){osintIdx=0;osintScore=0;document.getElementById('osint-score').textContent='0';showOsint()}
   function showOsint(){
-    if(osintIdx>=osintData.length){document.getElementById('osint-area').innerHTML=`<div style="text-align:center;padding:var(--space-2xl)"><div style="font-size:3rem;margin-bottom:var(--space-md)">🏆</div><h3>${osintScore}/${osintData.length} to'g'ri!</h3><button class="btn btn-primary" onclick="startOsint()" style="margin-top:var(--space-md)">🔄 Qaytadan</button></div>`;return}
+    if(osintIdx>=osintData.length){document.getElementById('osint-area').innerHTML=`<div style="text-align:center;padding:var(--space-2xl)"><div style="font-size:3rem;margin-bottom:var(--space-md)">  </div><h3>${osintScore}/${osintData.length} to'g'ri!</h3><button class="btn btn-primary" onclick="startOsint()" style="margin-top:var(--space-md)">🔄 Qaytadan</button></div>`;return}
     const d=osintData[osintIdx];
     document.getElementById('osint-area').innerHTML=`
-      <div class="phishing-card"><div style="font-size:.82rem;color:var(--text-tertiary);margin-bottom:var(--space-md)">🔍 Savol ${osintIdx+1}/${osintData.length}</div>
+      <div class="phishing-card"><div style="font-size:.82rem;color:var(--text-tertiary);margin-bottom:var(--space-md)"> 📝 Savol ${osintIdx+1}/${osintData.length}</div>
       <p style="font-size:1rem;color:var(--text-primary);margin-bottom:var(--space-lg)">${d.clue}</p>
       <div class="tool-input-group"><input type="text" id="osint-input" placeholder="Javobingiz..." class="form-input" autocomplete="off"></div>
       <div style="display:flex;gap:var(--space-sm)">
-        <button class="btn btn-primary btn-sm" onclick="checkOsint()">Tekshirish ✓</button>
+        <button class="btn btn-primary btn-sm" onclick="checkOsint()">Tekshirish ➡️</button>
         <button class="btn btn-ghost btn-sm" onclick="document.getElementById('osint-hint').style.display='block'">💡 Maslahat</button>
       </div>
-      <div id="osint-hint" style="display:none;margin-top:var(--space-md);padding:var(--space-md);background:rgba(255,159,67,.08);border:1px solid rgba(255,159,67,.2);border-radius:var(--radius-md);font-size:.85rem;color:var(--accent-orange)">💡 ${d.hint}</div>
+      <div id="osint-hint" style="display:none;margin-top:var(--space-md);padding:var(--space-md);background:rgba(255,159,67,.08);border:1px solid rgba(255,159,67,.2);border-radius:var(--radius-md);font-size:.85rem;color:var(--accent-orange)">   ${d.hint}</div>
       <div id="osint-result" style="margin-top:var(--space-md);font-size:.9rem;min-height:20px"></div></div>`;
   }
   function checkOsint(){
     const input=document.getElementById('osint-input').value.trim().toLowerCase();
     const d=osintData[osintIdx];
-    if(input.includes(d.answer.toLowerCase())){osintScore++;document.getElementById('osint-result').innerHTML='<span style="color:var(--accent-green)">✅ To\'g\'ri!</span>'}
+    if(input.includes(d.answer.toLowerCase())){osintScore++;document.getElementById('osint-result').innerHTML='<span style="color:var(--accent-green)">  To\'g\'ri!</span>'}
     else{document.getElementById('osint-result').innerHTML=`<span style="color:var(--accent-red)">❌ Noto'g'ri! Javob: ${d.answer}</span>`}
     document.getElementById('osint-score').textContent=osintScore;osintIdx++;setTimeout(showOsint,1500);
   }
@@ -502,7 +524,7 @@
   let mgIdx=0,mgScore=0,mgWord='';
   function startMorseGame(){mgIdx=0;mgScore=0;document.getElementById('mg-score').textContent='0';nextMorseQ()}
   function nextMorseQ(){
-    if(mgIdx>=10){document.getElementById('mg-code').textContent='🏆 Tugadi!';document.getElementById('mg-input').style.display='none';
+    if(mgIdx>=10){document.getElementById('mg-code').textContent='   Tugadi!';document.getElementById('mg-input').style.display='none';
     document.querySelector('#modal-morse .btn-primary').style.display='none';
     document.getElementById('mg-result').innerHTML=`<h3>${mgScore}/10 to'g'ri!</h3><button class="btn btn-primary" onclick="startMorseGame();document.getElementById('mg-input').style.display='';document.querySelector('#modal-morse .btn-primary').style.display=''" style="margin-top:var(--space-md)">🔄 Qaytadan</button>`;return}
     mgWord=morseWords[mgIdx%morseWords.length];
@@ -514,12 +536,29 @@
   }
   function checkMorseGame(){
     const ans=document.getElementById('mg-input').value.trim().toUpperCase();
-    if(ans===mgWord){mgScore++;document.getElementById('mg-result').innerHTML='<span style="color:var(--accent-green)">✅ To\'g\'ri!</span>'}
+    if(ans===mgWord){mgScore++;document.getElementById('mg-result').innerHTML='<span style="color:var(--accent-green)">  To\'g\'ri!</span>'}
     else{document.getElementById('mg-result').innerHTML=`<span style="color:var(--accent-red)">❌ Noto'g'ri! Javob: ${mgWord}</span>`}
     document.getElementById('mg-score').textContent=mgScore;mgIdx++;setTimeout(nextMorseQ,1200);
   }
   </script>
   <script src="js/cyber-effects.js"></script>
   <script src="js/page-transition.js"></script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(registration => {
+            console.log('[PWA] ServiceWorker registered with scope:', registration.scope);
+          })
+          .catch(error => {
+            console.error('[PWA] ServiceWorker registration failed:', error);
+          });
+      });
+    }
+  </script>
+
+  <script src="js/shared-loader.js"></script>
 </body>
 </html>

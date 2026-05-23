@@ -1,0 +1,25 @@
+{
+  "name": "HunterEdu - Kiberxavfsizlik",
+  "short_name": "HunterEdu",
+  "description": "O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali. Python, Kali Linux, va tarmoq xavfsizligi darsliklari.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "lang": "uz",
+  "orientation": "portrait-primary",
+  "categories": ["education", "developer", "security", "books"]
+}

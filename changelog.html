@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HunterEdu.uz yangilanishlar tarixi — platformadagi so'nggi o'zgarishlar va yangi xususiyatlar.">
+  <title>Yangilanishlar — HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
+  <style>
+    .changelog-hero { padding: calc(var(--nav-height) + var(--space-3xl)) 0 var(--space-2xl); text-align: center; }
+    .timeline { max-width: 700px; margin: 0 auto; position: relative; padding-left: 40px; }
+    .timeline::before { content:''; position: absolute; left: 16px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--accent-green), var(--accent-blue), var(--accent-purple), transparent); }
+    .timeline-item { position: relative; margin-bottom: var(--space-2xl); animation: fadeInUp 0.5s ease both; }
+    .timeline-item:nth-child(1){animation-delay:0s}.timeline-item:nth-child(2){animation-delay:0.1s}.timeline-item:nth-child(3){animation-delay:0.2s}
+    .timeline-item:nth-child(4){animation-delay:0.3s}.timeline-item:nth-child(5){animation-delay:0.4s}.timeline-item:nth-child(6){animation-delay:0.5s}
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .timeline-dot { position: absolute; left: -32px; top: 6px; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--accent-green); background: var(--bg-primary); z-index: 1; }
+    .timeline-item:nth-child(2) .timeline-dot { border-color: var(--accent-blue); }
+    .timeline-item:nth-child(3) .timeline-dot { border-color: var(--accent-purple); }
+    .timeline-item:nth-child(4) .timeline-dot { border-color: var(--accent-orange); }
+    .timeline-item:nth-child(5) .timeline-dot { border-color: var(--accent-cyan); }
+    .timeline-date { font-size: 0.78rem; color: var(--text-tertiary); font-family: var(--font-mono); margin-bottom: var(--space-xs); }
+    .timeline-card { background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: var(--space-xl); backdrop-filter: blur(12px); transition: all 0.3s; }
+    .timeline-card:hover { border-color: var(--border-hover); transform: translateX(4px); }
+    .timeline-card h3 { font-size: 1.1rem; margin-bottom: var(--space-sm); display: flex; align-items: center; gap: 8px; }
+    .timeline-card p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: var(--space-md); }
+    .timeline-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tl-tag { padding: 3px 10px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 600; }
+    .tl-new { background: rgba(0,255,136,0.1); color: var(--accent-green); }
+    .tl-improve { background: rgba(0,180,255,0.1); color: var(--accent-blue); }
+    .tl-fix { background: rgba(255,159,67,0.1); color: var(--accent-orange); }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <a href="#main-content" class="skip-nav" style="position:absolute;top:-100px;left:0;background:var(--accent-green);color:#000;padding:8px 16px;z-index:10000;font-weight:700;transition:top 0.3s;" onfocus="this.style.top='0'" onblur="this.style.top='-100px'">Asosiy kontentga o'tish</a>
+
+  <nav class="navbar" id="navbar" role="navigation"><div class="container">
+    <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Bosh sahifa</a><a href="courses.html">Kurslar</a><a href="blog.html">Blog</a><a href="tools.html">Asboblar</a><a href="games.html">O'yinlar</a><a href="roadmap.html">Kasb xaritasi</a><a href="forum.html">Forum</a><a href="leaderboard.html">Reyting</a>
+      <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color:var(--accent-blue);font-weight:bold;text-shadow:0 0 10px var(--accent-blue);">💎 Premium</a>
+    </div>
+    <div class="nav-actions"><a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a><button class="nav-toggle" id="nav-toggle" aria-label="Menyu"><span></span><span></span><span></span></button></div>
+  </div></nav>
+
+  <main id="main-content">
+    <section class="changelog-hero">
+      <div class="container">
+        <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>🔔</span> Yangilanishlar</div>
+        <h1>Platforma <span class="text-gradient">Yangilanishlari</span></h1>
+        <p style="max-width:600px;margin:var(--space-md) auto 0;">HunterEdu.uz platformasidagi eng so'nggi o'zgarishlar va yangi xususiyatlar</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2026-yil, 12-may</div>
+            <div class="timeline-card">
+              <h3>🚀 v3.5 — Jahon Standartlariga Moslashtirish</h3>
+              <p>Platformaga katta yangilanish: O'quv yo'llari, Maxfiylik siyosati, Foydalanish shartlari, AI Mentor integratsiyasi, Onboarding tizimi, Dark/Light mode va boshqa ko'plab xususiyatlar qo'shildi.</p>
+              <div class="timeline-tags">
+                <span class="tl-tag tl-new">✨ Yangi: O'quv yo'llari</span>
+                <span class="tl-tag tl-new">✨ Yangi: Privacy/Terms</span>
+                <span class="tl-tag tl-new">✨ Yangi: Onboarding</span>
+                <span class="tl-tag tl-improve">⬆️ Yaxshilangan: Accessibility</span>
+                <span class="tl-tag tl-improve">⬆️ Yaxshilangan: SEO</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2026-yil, 9-may</div>
+            <div class="timeline-card">
+              <h3>🎨 v3.0 — Hacker Aesthetic Redesign</h3>
+              <p>Platformaning to'liq dizayni yangilandi: Matrix uslubidagi hero, terminal mockup, yashil neon effektlar va professional qorong'u tema.</p>
+              <div class="timeline-tags">
+                <span class="tl-tag tl-improve">⬆️ Dizayn yangilandi</span>
+                <span class="tl-tag tl-new">✨ Matrix effekt</span>
+                <span class="tl-tag tl-new">✨ Terminal mockup</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2026-yil, 5-may</div>
+            <div class="timeline-card">
+              <h3>📚 v2.5 — Kurslar Kengaytirildi</h3>
+              <p>JavaScript, C++, Java, Go va Django kurslari qo'shildi. Jami 13 ta kurs mavjud.</p>
+              <div class="timeline-tags">
+                <span class="tl-tag tl-new">✨ 5 ta yangi kurs</span>
+                <span class="tl-tag tl-improve">⬆️ Darslar sifati</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2026-yil, 1-may</div>
+            <div class="timeline-card">
+              <h3>🚩 v2.0 — CTF va O'yinlar</h3>
+              <p>CTF (Capture The Flag) mashqlar, ta'limiy o'yinlar va viktorina tizimi ishga tushirildi.</p>
+              <div class="timeline-tags">
+                <span class="tl-tag tl-new">✨ CTF mashqlar</span>
+                <span class="tl-tag tl-new">✨ O'yinlar</span>
+                <span class="tl-tag tl-new">✨ Viktorina</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2026-yil, 25-aprel</div>
+            <div class="timeline-card">
+              <h3>💻 v1.5 — Sandbox va Terminal</h3>
+              <p>Ichki kod redaktori (Sandbox) va Terminal simulyatori qo'shildi. Python, JS, C++ tillarida kod yozish imkoniyati.</p>
+              <div class="timeline-tags">
+                <span class="tl-tag tl-new">✨ Kod redaktori</span>
+                <span class="tl-tag tl-new">✨ Terminal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2026-yil, 15-aprel</div>
+            <div class="timeline-card">
+              <h3>🎉 v1.0 — Platforma ishga tushirildi</h3>
+              <p>HunterEdu.uz platformasi birinchi marta internetda e'lon qilindi. Python va Kiberxavfsizlik kurslari bilan boshlandi.</p>
+              <div class="timeline-tags">
+                <span class="tl-tag tl-new">✨ Ishga tushirildi</span>
+                <span class="tl-tag tl-new">✨ 2 ta kurs</span>
+                <span class="tl-tag tl-new">✨ Blog</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a><p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p></div>
+    <div class="footer-col"><h4>Sahifalar</h4><ul><li><a href="courses.html">Kurslar</a></li><li><a href="learning-paths.html">O'quv yo'llari</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+    <div class="footer-col"><h4>Qonuniy</h4><ul><li><a href="privacy.html">Maxfiylik siyosati</a></li><li><a href="terms.html">Foydalanish shartlari</a></li><li><a href="contact.html">Aloqa</a></li></ul></div>
+  </div><div class="footer-bottom"><span>&copy; 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span><span>O'zbekiston 🇺🇿</span></div></div></footer>
+  <script src="js/app.js"></script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/shared-loader.js"></script>
+</body>
+</html>

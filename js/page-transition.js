@@ -239,3 +239,10 @@ if (sessionStorage.getItem('pt_nav') === '1') {
     document.body.classList.remove('pt-page-enter');
   }, 1500);
 }
+
+// ─── Fix BFCache Back Navigation ───
+window.addEventListener('pageshow', function(event) {
+  if (event.persisted) {
+    if (ptOverlay) ptOverlay.classList.remove('show');
+  }
+});

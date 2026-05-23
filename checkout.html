@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To'lov — HunterEdu.uz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    body {
+      background: #020617;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .checkout-container {
+      max-width: 1000px;
+      width: 100%;
+      background: linear-gradient(160deg, #0f172a 0%, #0b1222 100%);
+      border: 1px solid rgba(0,255,65,0.15);
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5), 0 0 40px rgba(0,255,65,0.05);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @media (max-width: 800px) {
+      .checkout-container { grid-template-columns: 1fr; }
+    }
+
+    /* Left: Order Summary */
+    .order-summary {
+      padding: 40px;
+      background: rgba(0,0,0,0.2);
+      border-right: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 30px;
+      transition: color 0.3s ease;
+    }
+    .back-link:hover { color: #fff; }
+
+    .order-summary h2 {
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+
+    .plan-info {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .plan-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #00ff41;
+      margin-bottom: 8px;
+    }
+
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .plan-price span {
+      font-size: 1rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .feature-list {
+      margin-top: 20px;
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+    .feature-list li::before {
+      content: '✓';
+      color: #00ff41;
+      font-weight: 900;
+    }
+
+    /* Right: Payment Form */
+    .payment-form {
+      padding: 40px;
+      position: relative;
+    }
+
+    .payment-form h3 {
+      font-size: 1.3rem;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #fff;
+      font-size: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      transition: all 0.3s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #00ff41;
+      box-shadow: 0 0 0 3px rgba(0,255,65,0.1);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .btn-pay {
+      width: 100%;
+      background: linear-gradient(135deg, #00ff41, #00cc33);
+      color: #020617;
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-pay:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,255,65,0.3);
+    }
+
+    /* Secure Badge */
+    .secure-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(2,6,23,0.95);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .loading-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(0,255,65,0.2);
+      border-top-color: #00ff41;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      font-family: 'JetBrains Mono', monospace;
+      color: #00ff41;
+      font-size: 1.1rem;
+    }
+    
+    .loading-subtext {
+      color: #64748b;
+      font-size: 0.85rem;
+      margin-top: 8px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="checkout-container">
+    
+    <!-- Left Side: Summary -->
+    <div class="order-summary">
+      <a href="index.html" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Orqaga qaytish
+      </a>
+      
+      <h2>Buyurtma xulosasi</h2>
+      
+      <div class="plan-info">
+        <div class="plan-name" id="plan-name">Intensiv PRO</div>
+        <div class="plan-price" id="plan-price">499,000 <span>UZS</span></div>
+      </div>
+
+      <ul class="feature-list" id="feature-list">
+        <li>15 ta premium kurslarga ruxsat</li>
+        <li>Virtual Hacking Lab (20+ mashina)</li>
+        <li>Professional sertifikat</li>
+        <li>Loyihalarni tekshirib berish</li>
+      </ul>
+    </div>
+
+    <!-- Right Side: Payment Form -->
+    <div class="payment-form">
+      <h3>Karta ma'lumotlari</h3>
+      
+      <form id="payment-form" onsubmit="handlePayment(event)">
+        <div class="input-group">
+          <label>Karta raqami</label>
+          <input type="text" class="input-field" id="card-num" placeholder="8600 0000 0000 0000" maxlength="19" required autocomplete="off">
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label>Muddati</label>
+            <input type="text" class="input-field" id="card-exp" placeholder="OO/YY" maxlength="5" required autocomplete="off">
+          </div>
+          <div class="input-group">
+            <label>CVV (ixtiyoriy)</label>
+            <input type="password" class="input-field" maxlength="3" placeholder="***" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Karta egasining ismi</label>
+          <input type="text" class="input-field" placeholder="IShMUUHAMEDOV AZIZ" required autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn-pay">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span id="pay-btn-text">499,000 UZS To'lash</span>
+        </button>
+      </form>
+
+      <div class="secure-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        256-bit SSL xavfsiz ulanish
+      </div>
+
+      <!-- Loading State -->
+      <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loading-text">Tizimga ulanmoqda...</div>
+        <div class="loading-subtext" id="loading-subtext">Karta ma'lumotlari tekshirilmoqda</div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // URL dan qaysi paket ekanligini aniqlash
+    const urlParams = new URLSearchParams(window.location.search);
+    const plan = urlParams.get('plan');
+
+    const elements = {
+      name: document.getElementById('plan-name'),
+      price: document.getElementById('plan-price'),
+      btnText: document.getElementById('pay-btn-text'),
+      features: document.getElementById('feature-list')
+    };
+
+    if (plan === 'vip') {
+      elements.name.textContent = "Mentorlik + Ish";
+      elements.name.style.color = "#ffd700";
+      elements.price.innerHTML = "990,000 <span>UZS</span>";
+      elements.btnText.textContent = "990,000 UZS To'lash";
+      elements.features.innerHTML = `
+        <li>Haftada 2 marta 1:1 Zoom suhbat</li>
+        <li>HR yordami va CV yasash</li>
+        <li>IT kompaniyalarga tavsiyanoma</li>
+        <li>Ishga joylashish kafolati</li>
+      `;
+    } else {
+      // Default: PRO plan
+      elements.name.textContent = "Intensiv PRO";
+      elements.name.style.color = "#00ff41";
+      elements.price.innerHTML = "499,000 <span>UZS</span>";
+      elements.btnText.textContent = "499,000 UZS To'lash";
+    }
+
+    // Karta raqamini probellar bilan ajratish
+    document.getElementById('card-num').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      value = value.replace(/(.{4})/g, '$1 ').trim();
+      e.target.value = value;
+    });
+
+    // Muddatni (OO/YY) formatlash
+    document.getElementById('card-exp').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length >= 2) {
+        value = value.substring(0,2) + '/' + value.substring(2,4);
+      }
+      e.target.value = value;
+    });
+
+    // To'lov jarayonini simulyatsiya qilish
+    function handlePayment(e) {
+      e.preventDefault();
+      
+      const overlay = document.getElementById('loading-overlay');
+      const text = document.getElementById('loading-text');
+      const subtext = document.getElementById('loading-subtext');
+      
+      overlay.classList.add('active');
+
+      // Step 1
+      setTimeout(() => {
+        text.textContent = "Tranzaksiya qayta ishlanmoqda...";
+        subtext.textContent = "Bank bilan aloqa o'rnatildi";
+      }, 1500);
+
+      // Step 2
+      setTimeout(() => {
+        text.textContent = "To'lov muvaffaqiyatli!";
+        text.style.color = "#00ff41";
+        subtext.textContent = "Platformaga kirish ruxsati berilmoqda...";
+        document.querySelector('.spinner').style.display = 'none';
+        
+        // Success mark (checkmark)
+        const check = document.createElement('div');
+        check.innerHTML = '<svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#00ff41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
+        check.style.marginBottom = '20px';
+        overlay.insertBefore(check, text);
+      }, 3500);
+
+      // Step 3 (Redirect to site)
+      setTimeout(() => {
+        // Tizimga kirish huquqini va premium statusni berish
+        localStorage.setItem('hasAccessGranted', 'true');
+        localStorage.setItem('isPremium', 'true');
+        window.location.href = 'home.html';
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

@@ -24,7 +24,7 @@ class MatrixRain {
   }
 
   draw() {
-    this.ctx.fillStyle = 'rgba(10, 14, 23, 0.05)';
+    this.ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
     this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
     this.ctx.font = this.fontSize + 'px JetBrains Mono, monospace';
@@ -36,12 +36,12 @@ class MatrixRain {
 
       // Gradient from bright green to dim
       const alpha = Math.random() * 0.5 + 0.5;
-      this.ctx.fillStyle = `rgba(0, 255, 136, ${alpha})`;
+      this.ctx.fillStyle = `rgba(0, 255, 65, ${alpha})`;
       this.ctx.fillText(char, x, y);
 
       // Trail effect - dimmer character above
       if (Math.random() > 0.95) {
-        this.ctx.fillStyle = 'rgba(0, 212, 255, 0.8)';
+        this.ctx.fillStyle = 'rgba(0, 255, 255, 0.8)';
         this.ctx.fillText(char, x, y);
       }
 

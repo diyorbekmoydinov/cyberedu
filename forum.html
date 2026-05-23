@@ -3,12 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HunterEdu.uz Forum — IT va Kiberxavfsizlik bo'yicha savol va javoblar. Hamjamiyatga qo'shiling!">
-  <title>Forum — HunterEdu.uz</title>
+  <meta name="description" content="HunterEdu.uz Forum  IT va Kiberxavfsizlik bo'yicha savol va javoblar. Hamjamiyatga qo'shiling!">
+  <title>Forum  HunterEdu.uz</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
+
+  <!-- PWA Setup -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 </head>
 <body>
   <div class="grid-bg"></div>
@@ -20,13 +29,17 @@
         <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
         Hunter<span>Edu</span>
       </a>
-            <div class="nav-links" id="nav-links">
+                        <div class="nav-links" id="nav-links">
         <a href="index.html">Bosh sahifa</a>
         <a href="courses.html">Kurslar</a>
         <a href="blog.html">Blog</a>
         <a href="tools.html">Asboblar</a>
         <a href="games.html">O'yinlar</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
         <a href="forum.html" class="active">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
       </div>
       <div class="nav-actions">
         <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
@@ -35,7 +48,7 @@
         <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
           <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
         </button>
-        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🇬🇧 EN</button>
+        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🌐 EN</button>
         <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
         <button class="nav-toggle" id="nav-toggle" aria-label="Menyuni ochish">
           <span></span><span></span><span></span>
@@ -48,7 +61,7 @@
   <div class="page-header">
     <div class="container">
       <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);">
-        <span>💬</span> Hamjamiyat forumi
+        <span>🔥</span> Hamjamiyat forumi
       </div>
       <h1>Forum <span class="text-gradient">Muhokamalar</span></h1>
       <p style="max-width:600px;margin:var(--space-md) auto 0;">Savol bering, tajribangizni ulashing va boshqa o'quvchilarga yordam bering</p>
@@ -66,7 +79,7 @@
           <input type="text" id="forum-search" placeholder="Mavzularni qidirish..." autocomplete="off">
         </div>
         <button class="btn btn-primary" onclick="openModal('new-topic-modal')">
-          ✏️ Yangi mavzu ochish
+          🔥 Yangi mavzu ochish
         </button>
       </div>
 
@@ -106,9 +119,9 @@
       <div class="filter-bar">
         <button class="filter-btn forum-filter active" data-filter="all">Barchasi</button>
         <button class="filter-btn forum-filter" data-filter="python">🐍 Python</button>
-        <button class="filter-btn forum-filter" data-filter="kiberxavfsizlik">🔐 Kiberxavfsizlik</button>
+        <button class="filter-btn forum-filter" data-filter="kiberxavfsizlik">🛡️ Kiberxavfsizlik</button>
         <button class="filter-btn forum-filter" data-filter="tarmoq">🌐 Tarmoq</button>
-        <button class="filter-btn forum-filter" data-filter="umumiy">💬 Umumiy</button>
+        <button class="filter-btn forum-filter" data-filter="umumiy">🌐 Umumiy</button>
       </div>
 
       <!-- Topic List -->
@@ -123,8 +136,8 @@
   <div class="modal-overlay" id="new-topic-modal">
     <div class="modal" style="max-width:600px;">
       <div class="modal-header">
-        <h3>✏️ Yangi mavzu ochish</h3>
-        <button class="modal-close" onclick="closeModal('new-topic-modal')">✕</button>
+        <h3>➕ Yangi mavzu ochish</h3>
+        <button class="modal-close" onclick="closeModal('new-topic-modal')">?</button>
       </div>
 
       <form id="new-topic-form">
@@ -138,10 +151,10 @@
           <select class="form-input" id="topic-category" required>
             <option value="">Kategoriyani tanlang</option>
             <option value="python">🐍 Python</option>
-            <option value="kiberxavfsizlik">🔐 Kiberxavfsizlik</option>
+            <option value="kiberxavfsizlik">🛡️ Kiberxavfsizlik</option>
             <option value="tarmoq">🌐 Tarmoq</option>
-            <option value="umumiy">💬 Umumiy</option>
-            <option value="yordam">❓ Yordam</option>
+            <option value="umumiy">🌐 Umumiy</option>
+            <option value="yordam">? Yordam</option>
           </select>
         </div>
 
@@ -169,7 +182,7 @@
           </a>
           <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
           <div class="footer-social">
-            <a href="#">📱</a><a href="#">🎬</a><a href="#">💻</a><a href="#">📸</a>
+            <a href="#">🔗</a><a href="#">🔗</a><a href="#">🔗</a><a href="#">🔗</a>
           </div>
         </div>
                 <div class="footer-col">
@@ -197,13 +210,13 @@
         <div class="footer-col">
           <h4>Aloqa</h4>
           <ul>
-            <li><a href="#">Telegram: @HunterEdu_uz</a></li>
+            <li><a href="https://t.me/HunterProjects_uz">Telegram: @HunterProjects_uz</a></li>
             <li><a href="#">Email: info@HunterEdu.uz</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
+        <span> 2026 HunterEdu.uz  Barcha huquqlar himoyalangan</span>
         <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
       </div>
     </div>
@@ -216,5 +229,22 @@
   <script src="js/forum.js"></script>
   <script src="js/cyber-effects.js"></script>
   <script src="js/page-transition.js"></script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(registration => {
+            console.log('[PWA] ServiceWorker registered with scope:', registration.scope);
+          })
+          .catch(error => {
+            console.error('[PWA] ServiceWorker registration failed:', error);
+          });
+      });
+    }
+  </script>
+
+  <script src="js/shared-loader.js"></script>
 </body>
 </html>

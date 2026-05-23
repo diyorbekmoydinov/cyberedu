@@ -74,61 +74,9 @@
   }
 
   // ===========================
-  // 1. CUSTOM CYBER CURSOR
+  // 1. CUSTOM CYBER CURSOR (REMOVED)
   // ===========================
-  const cursorOuter = document.createElement('div');
-  cursorOuter.id = 'cyber-cursor-outer';
-  const cursorInner = document.createElement('div');
-  cursorInner.id = 'cyber-cursor-inner';
-  document.body.appendChild(cursorOuter);
-  document.body.appendChild(cursorInner);
-
-  let mouseX = 0, mouseY = 0;
-  let outerX = 0, outerY = 0;
-
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    cursorInner.style.left = mouseX + 'px';
-    cursorInner.style.top = mouseY + 'px';
-  });
-
-  function animateCursor() {
-    outerX += (mouseX - outerX) * 0.15;
-    outerY += (mouseY - outerY) * 0.15;
-    cursorOuter.style.left = outerX + 'px';
-    cursorOuter.style.top = outerY + 'px';
-    requestAnimationFrame(animateCursor);
-  }
-  animateCursor();
-
-  document.addEventListener('mousedown', () => {
-    cursorOuter.classList.add('clicking');
-    cursorInner.classList.add('clicking');
-  });
-  document.addEventListener('mouseup', () => {
-    cursorOuter.classList.remove('clicking');
-    cursorInner.classList.remove('clicking');
-  });
-
-  const interactiveSelectors = 'a, button, .btn, .card, input, textarea, select, .filter-btn, .tab, .nav-toggle, [onclick]';
-  document.addEventListener('mouseover', (e) => {
-    if (e.target.closest(interactiveSelectors)) {
-      cursorOuter.classList.add('hovering');
-      cursorInner.classList.add('hovering');
-    }
-  });
-  document.addEventListener('mouseout', (e) => {
-    if (e.target.closest(interactiveSelectors)) {
-      cursorOuter.classList.remove('hovering');
-      cursorInner.classList.remove('hovering');
-    }
-  });
-
-  if ('ontouchstart' in window) {
-    cursorOuter.style.display = 'none';
-    cursorInner.style.display = 'none';
-  }
+  // Cursor has been fully restored to default browser cursor as requested.
 
   // ===========================
   // 2. CLICK RING EFFECT
@@ -454,22 +402,9 @@
   });
 
   // ===========================
-  // 10. PARTICLE TRAIL
+  // 10. PARTICLE TRAIL (REMOVED)
   // ===========================
-  document.addEventListener('mousemove', (e) => {
-    if (Math.random() > 0.82) createParticle(e.clientX, e.clientY);
-  });
-
-  function createParticle(x, y) {
-    const particle = document.createElement('div');
-    particle.className = 'cursor-particle';
-    particle.style.left = x + 'px';
-    particle.style.top = y + 'px';
-    particle.style.setProperty('--dx', (Math.random() - 0.5) * 50 + 'px');
-    particle.style.setProperty('--dy', (Math.random() - 0.5) * 50 + 'px');
-    document.body.appendChild(particle);
-    setTimeout(() => particle.remove(), 600);
-  }
+  // Removed to keep UI clean
 
   // ===========================
   // 11. SCAN LINE

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentorlik Tizimi | HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
+  <style>
+    .mentor-page { padding-top: calc(var(--nav-height) + 40px); min-height: 100vh; }
+    
+    .mentor-hero { text-align: center; margin-bottom: var(--space-3xl); max-width: 800px; margin-left: auto; margin-right: auto; }
+    
+    .mentors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-xl); margin-bottom: var(--space-3xl); }
+    
+    .mentor-card {
+      background: var(--gradient-card); border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl); overflow: hidden; padding: var(--space-xl);
+      text-align: center; transition: all 0.3s; position: relative;
+    }
+    .mentor-card:hover { transform: translateY(-5px); border-color: var(--accent-green); box-shadow: 0 10px 30px rgba(0,255,136,0.1); }
+    
+    .mentor-avatar {
+      width: 100px; height: 100px; border-radius: 50%; margin: 0 auto var(--space-md);
+      background: linear-gradient(135deg, #1a2332, #0f1923);
+      border: 2px solid var(--accent-green); padding: 4px; display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; position: relative;
+    }
+    .mentor-status {
+      position: absolute; bottom: 5px; right: 5px; width: 14px; height: 14px;
+      background: #00ff88; border-radius: 50%; border: 2px solid #0f1923;
+      box-shadow: 0 0 10px rgba(0,255,136,0.5);
+    }
+    
+    .mentor-name { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; color: var(--text-primary); }
+    .mentor-role { font-size: 0.85rem; color: var(--accent-blue); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: var(--space-md); }
+    .mentor-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: var(--space-lg); }
+    
+    .mentor-stats { display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.1); padding-top: var(--space-md); margin-bottom: var(--space-lg); }
+    .stat-item { text-align: center; }
+    .stat-val { font-weight: 800; color: var(--text-primary); font-size: 1rem; }
+    .stat-label { font-size: 0.65rem; color: var(--text-tertiary); text-transform: uppercase; }
+    
+    /* Booking Modal */
+    .booking-modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+      z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .booking-modal.active { display: flex; }
+    
+    .booking-card {
+      background: #0f1923; border: 1px solid var(--border-glass); border-radius: var(--radius-xl);
+      width: 100%; max-width: 500px; position: relative; overflow: hidden;
+    }
+    .booking-header { padding: 20px; background: rgba(0,255,136,0.1); border-bottom: 1px solid rgba(0,255,136,0.2); }
+    .booking-body { padding: 24px; }
+    
+    .booking-form .form-group { margin-bottom: 16px; }
+    .booking-form label { display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px; }
+    .booking-form input, .booking-form select, .booking-form textarea {
+      width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px; color: #fff; font-family: inherit; font-size: 0.95rem;
+    }
+    .booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus { outline: none; border-color: var(--accent-green); }
+    
+    .time-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .time-slot {
+      padding: 10px; text-align: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px; cursor: pointer; font-size: 0.85rem; color: var(--text-secondary); transition: all 0.2s;
+    }
+    .time-slot:hover { border-color: var(--accent-blue); color: #fff; }
+    .time-slot.selected { background: rgba(0,180,255,0.2); border-color: var(--accent-blue); color: #fff; font-weight: 700; }
+    
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        Hunter<span>Edu</span>
+      </a>
+                  <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
+        <a href="forum.html">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mentor-page container">
+    <div class="mentor-hero ">
+      <div class="section-tag" style="display:inline-flex; margin-bottom: var(--space-md);"><span>🤝</span> 1-on-1 Konsultatsiya</div>
+      <h1>Mutaxassisdan <span class="text-gradient">Mentorlik</span></h1>
+      <p style="color:var(--text-secondary); margin-top: var(--space-md);">Savollaringiz bormi? Xatolik topdingizmi? Yo'nalish tanlashda qiynalyapsizmi? Sohaning yetuk mutaxassislari bilan yuzma-yuz onlayn suhbat belgilang.</p>
+    </div>
+
+    <div class="mentors-grid">
+      <!-- Mentor 1 -->
+      <div class="mentor-card ">
+        <div class="mentor-avatar">👨‍💻<div class="mentor-status"></div></div>
+        <div class="mentor-name">Alisher Rustamov</div>
+        <div class="mentor-role">Senior Python Developer</div>
+        <div class="mentor-desc">Django va FastAPI bo'yicha 5 yillik tajribaga ega mutaxassis. Backend arxitekturasi va kod sifatini yaxshilashda yordam beradi.</div>
+        <div class="mentor-stats">
+          <div class="stat-item"><div class="stat-val">★ 4.9</div><div class="stat-label">Reyting</div></div>
+          <div class="stat-item"><div class="stat-val">120+</div><div class="stat-label">Sessiyalar</div></div>
+          <div class="stat-item"><div class="stat-val">Bepul</div><div class="stat-label">15 daqiqa</div></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="openBooking('Alisher Rustamov')">Suhbat belgilash</button>
+      </div>
+
+      <!-- Mentor 2 -->
+      <div class="mentor-card " style="animation-delay: 0.1s;">
+        <div class="mentor-avatar">🕵️‍♂️<div class="mentor-status"></div></div>
+        <div class="mentor-name">Sardor Xoliqov</div>
+        <div class="mentor-role">Kiberxavfsizlik Mutaxassisi</div>
+        <div class="mentor-desc">CEH, OSCP sertifikatlari egasi. Penetration Testing, Bug Bounty va tizimlar xavfsizligini ta'minlash bo'yicha mentor.</div>
+        <div class="mentor-stats">
+          <div class="stat-item"><div class="stat-val">★ 5.0</div><div class="stat-label">Reyting</div></div>
+          <div class="stat-item"><div class="stat-val">85+</div><div class="stat-label">Sessiyalar</div></div>
+          <div class="stat-item"><div class="stat-val">Bepul</div><div class="stat-label">15 daqiqa</div></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="openBooking('Sardor Xoliqov')">Suhbat belgilash</button>
+      </div>
+
+      <!-- Mentor 3 -->
+      <div class="mentor-card " style="animation-delay: 0.2s;">
+        <div class="mentor-avatar">👩‍💻<div class="mentor-status"></div></div>
+        <div class="mentor-name">Malika Asilova</div>
+        <div class="mentor-role">Frontend / UI/UX Dizayner</div>
+        <div class="mentor-desc">React.js va zamonaviy UI/UX dizayn bo'yicha kuchli tajriba. Portfolioni kuchaytirish va ishga kirish bo'yicha maslahatlar.</div>
+        <div class="mentor-stats">
+          <div class="stat-item"><div class="stat-val">★ 4.8</div><div class="stat-label">Reyting</div></div>
+          <div class="stat-item"><div class="stat-val">200+</div><div class="stat-label">Sessiyalar</div></div>
+          <div class="stat-item"><div class="stat-val">Bepul</div><div class="stat-label">15 daqiqa</div></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="openBooking('Malika Asilova')">Suhbat belgilash</button>
+      </div>
+    </div>
+    
+    <div style="background: rgba(0,180,255,0.05); border: 1px solid rgba(0,180,255,0.1); border-radius: var(--radius-xl); padding: var(--space-2xl); text-align: center; max-width: 800px; margin: 0 auto;" class="">
+      <h3 style="margin-bottom: 10px;">Siz ham mentor bo'lishni xohlaysizmi?</h3>
+      <p style="color: var(--text-secondary); margin-bottom: 20px;">Agar sizda IT bo'yicha kuchli tajriba bo'lsa, platformamizga qo'shiling va boshqalarga yordam bering!</p>
+      <button class="btn btn-secondary">Ariza topshirish</button>
+    </div>
+  </main>
+
+  <!-- Booking Modal -->
+  <div class="booking-modal" id="booking-modal" onclick="closeBooking(event)">
+    <div class="booking-card" onclick="event.stopPropagation()">
+      <button style="position:absolute; top:15px; right:15px; background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;" onclick="closeBooking()">&times;</button>
+      
+      <div class="booking-header">
+        <h3 style="margin:0;">Suhbat belgilash</h3>
+        <p style="color:var(--text-secondary); font-size:0.85rem; margin-top:4px;">Mentor: <strong id="b-mentor-name" style="color:#fff;">Ism</strong></p>
+      </div>
+      
+      <div class="booking-body booking-form">
+        <div class="form-group">
+          <label>Mavzu (Sizga nima yordam kerak?)</label>
+          <input type="text" id="b-topic" placeholder="Masalan: Kodimdagi xatoni topish, Intervyuga tayyorgarlik...">
+        </div>
+        
+        <div class="form-group">
+          <label>Qulay sana</label>
+          <input type="date" id="b-date">
+        </div>
+        
+        <div class="form-group">
+          <label>Qulay vaqt (Toshkent vaqti)</label>
+          <div class="time-slots" id="time-slots">
+            <div class="time-slot" onclick="selectTime(this)">10:00</div>
+            <div class="time-slot" onclick="selectTime(this)">11:30</div>
+            <div class="time-slot" onclick="selectTime(this)">14:00</div>
+            <div class="time-slot" onclick="selectTime(this)">16:00</div>
+            <div class="time-slot" onclick="selectTime(this)">19:30</div>
+            <div class="time-slot" onclick="selectTime(this)">21:00</div>
+          </div>
+        </div>
+        
+        <button class="btn btn-primary" style="width:100%; margin-top: 10px;" onclick="submitBooking()">So'rov yuborish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/cyber-effects.js"></script>
+  <script>
+    // Set min date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('b-date').min = today;
+    document.getElementById('b-date').value = today;
+
+    function openBooking(mentorName) {
+      document.getElementById('b-mentor-name').textContent = mentorName;
+      document.getElementById('booking-modal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBooking(e) {
+      if (e && e.target !== e.currentTarget && e.currentTarget.id === 'booking-modal') return;
+      document.getElementById('booking-modal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function selectTime(el) {
+      document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function submitBooking() {
+      const topic = document.getElementById('b-topic').value;
+      const date = document.getElementById('b-date').value;
+      const timeEl = document.querySelector('.time-slot.selected');
+      
+      if (!topic || !date || !timeEl) {
+        alert("Iltimos, barcha maydonlarni to'ldiring va vaqtni tanlang!");
+        return;
+      }
+      
+      const time = timeEl.textContent;
+      const mentor = document.getElementById('b-mentor-name').textContent;
+      
+      // Simulate API call
+      const btn = document.querySelector('.booking-body .btn-primary');
+      const originalText = btn.textContent;
+      btn.textContent = 'Yuborilmoqda...';
+      btn.disabled = true;
+      
+      setTimeout(() => {
+        alert(`✅ Muvaffaqiyatli!\n\n${mentor} bilan ${date} kuni soat ${time} ga suhbat belgilandi. Zoom ssilkasi emailingizga yuboriladi.`);
+        closeBooking();
+        btn.textContent = originalText;
+        btn.disabled = false;
+        
+        // Telegram Bot integration can be added here
+      }, 1500);
+    }
+  </script>
+  <script src="js/shared-loader.js"></script>
+</body>
+</html>

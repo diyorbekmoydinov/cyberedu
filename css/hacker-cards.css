@@ -1,0 +1,671 @@
+/* ========================================
+   HunterEdu.uz — Hacker Cards v4.0
+   Terminal windows, neon glow, glitch FX
+   ======================================== */
+
+/* ========== TERMINAL CARD ========== */
+.hk-card {
+  background: linear-gradient(180deg, #0a0e17 0%, #060a12 100%);
+  border: 1px solid rgba(0,255,65,0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.hk-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(0,255,65,0.0) 0%, rgba(0,255,65,0.03) 50%, rgba(0,255,255,0.02) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.hk-card:hover {
+  border-color: rgba(0,255,65,0.5);
+  transform: translateY(-6px) scale(1.01);
+  box-shadow:
+    0 0 15px rgba(0,255,65,0.15),
+    0 0 40px rgba(0,255,65,0.08),
+    0 20px 60px rgba(0,0,0,0.5);
+}
+
+.hk-card:hover::before {
+  opacity: 1;
+}
+
+/* Terminal Header Bar */
+.hk-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: rgba(0,0,0,0.4);
+  border-bottom: 1px solid rgba(0,255,65,0.08);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: rgba(0,255,65,0.5);
+}
+
+.hk-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.hk-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.hk-dots span:nth-child(2) { background: #ffbd2e; }
+.hk-dots span:nth-child(3) { background: #28c840; }
+
+.hk-card-header .hk-title {
+  flex: 1;
+  color: rgba(0,255,65,0.6);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.hk-card-header .hk-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #28c840;
+  font-size: 0.65rem;
+}
+
+.hk-card-header .hk-status::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #28c840;
+  box-shadow: 0 0 6px #28c840;
+  animation: hkPulse 2s ease-in-out infinite;
+}
+
+@keyframes hkPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px #28c840; }
+  50% { opacity: 0.5; box-shadow: 0 0 12px #28c840; }
+}
+
+/* Card Body */
+.hk-card-body {
+  padding: 24px 20px;
+  position: relative;
+}
+
+/* Scan line inside card on hover */
+.hk-card:hover .hk-card-body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,255,65,0.4), transparent);
+  animation: hkScan 2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes hkScan {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* Card Icon */
+.hk-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 18px;
+  background: rgba(0,255,65,0.06);
+  border: 1px solid rgba(0,255,65,0.12);
+  border-radius: 12px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.hk-card:hover .hk-icon {
+  background: rgba(0,255,65,0.1);
+  border-color: rgba(0,255,65,0.3);
+  box-shadow: 0 0 20px rgba(0,255,65,0.15);
+  transform: scale(1.05);
+}
+
+.hk-card-body h3 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #e0ffe8;
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.hk-card-body p {
+  font-size: 0.88rem;
+  color: #6b8f78;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+/* Card Tag */
+.hk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  background: rgba(0,255,65,0.06);
+  color: #00ff41;
+  border: 1px solid rgba(0,255,65,0.15);
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+.hk-tag.blue { background: rgba(0,229,255,0.06); color: #00e5ff; border-color: rgba(0,229,255,0.15); }
+.hk-tag.purple { background: rgba(176,38,255,0.06); color: #b026ff; border-color: rgba(176,38,255,0.15); }
+.hk-tag.red { background: rgba(255,0,60,0.06); color: #ff003c; border-color: rgba(255,0,60,0.15); }
+.hk-tag.orange { background: rgba(255,136,0,0.06); color: #ff8800; border-color: rgba(255,136,0,0.15); }
+.hk-tag.yellow { background: rgba(252,238,10,0.06); color: #fcee0a; border-color: rgba(252,238,10,0.15); }
+
+/* ========== NEON BORDER ANIMATION ========== */
+.hk-card.neon-border {
+  position: relative;
+}
+
+.hk-card.neon-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle, 0deg), transparent 60%, rgba(0,255,65,0.4) 80%, transparent 100%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: hkRotateBorder 4s linear infinite;
+}
+
+.hk-card.neon-border:hover::after {
+  opacity: 1;
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes hkRotateBorder {
+  to { --angle: 360deg; }
+}
+
+/* ========== GLITCH TEXT ========== */
+.hk-glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.hk-glitch::before,
+.hk-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.hk-glitch:hover::before {
+  opacity: 0.8;
+  color: #ff003c;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  animation: hkGlitch1 0.2s steps(2) infinite;
+}
+
+.hk-glitch:hover::after {
+  opacity: 0.8;
+  color: #00ffff;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  animation: hkGlitch2 0.2s steps(2) infinite reverse;
+}
+
+@keyframes hkGlitch1 {
+  0% { transform: translate(0); }
+  25% { transform: translate(-3px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  75% { transform: translate(-1px, 2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes hkGlitch2 {
+  0% { transform: translate(0); }
+  25% { transform: translate(2px, -1px); }
+  50% { transform: translate(-3px, 1px); }
+  75% { transform: translate(1px, -2px); }
+  100% { transform: translate(0); }
+}
+
+/* ========== CYBER SECTION HEADERS ========== */
+.hk-section-header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.hk-section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #00ff41;
+  background: rgba(0,255,65,0.05);
+  border: 1px solid rgba(0,255,65,0.2);
+  border-radius: 20px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hk-section-tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,255,65,0.1), transparent);
+  animation: hkShimmer 3s ease infinite;
+}
+
+@keyframes hkShimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+.hk-section-header h2 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 0 30px rgba(0,255,65,0.15);
+  margin-bottom: 12px;
+}
+
+.hk-section-header h2 span {
+  color: #00ff41;
+  text-shadow: 0 0 20px rgba(0,255,65,0.5), 0 0 40px rgba(0,255,65,0.2);
+}
+
+.hk-section-header p {
+  color: #6b8f78;
+  font-size: 1.05rem;
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ========== FEATURE GRID ========== */
+.hk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.hk-grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* ========== STATS BAR ========== */
+.hk-stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 30px 0;
+  border-top: 1px solid rgba(0,255,65,0.08);
+  border-bottom: 1px solid rgba(0,255,65,0.08);
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+.hk-stat {
+  text-align: center;
+}
+
+.hk-stat-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #00ff41;
+  text-shadow: 0 0 15px rgba(0,255,65,0.4);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.hk-stat-label {
+  font-size: 0.78rem;
+  color: #52705b;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+/* ========== CYBER BUTTON ========== */
+.hk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #000;
+  background: #00ff41;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hk-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.hk-btn:hover {
+  box-shadow: 0 0 20px rgba(0,255,65,0.5), 0 0 40px rgba(0,255,65,0.2);
+  transform: translateY(-2px);
+}
+
+.hk-btn:hover::before {
+  left: 100%;
+}
+
+.hk-btn-outline {
+  background: transparent;
+  color: #00ff41;
+  border: 1px solid rgba(0,255,65,0.4);
+}
+
+.hk-btn-outline:hover {
+  background: rgba(0,255,65,0.08);
+  border-color: #00ff41;
+}
+
+/* ========== CYBER HERO SECTION ========== */
+.hk-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 80px;
+  background: #000000;
+}
+
+.hk-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,255,65,0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(0,229,255,0.05), transparent),
+    radial-gradient(ellipse 50% 30% at 20% 80%, rgba(176,38,255,0.03), transparent);
+  pointer-events: none;
+}
+
+/* Hex grid background */
+.hk-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,65,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,65,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.hk-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hk-hero h1 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hk-hero h1 .hk-accent {
+  color: #00ff41;
+  text-shadow: 0 0 30px rgba(0,255,65,0.5), 0 0 60px rgba(0,255,65,0.2);
+}
+
+.hk-hero-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.05rem;
+  color: #6b8f78;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* ========== TYPING CURSOR ========== */
+.hk-typing-cursor::after {
+  content: '█';
+  color: #00ff41;
+  animation: hkBlink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes hkBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ========== ACCESS GRANTED BADGE ========== */
+.hk-access-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #00ff41;
+  background: rgba(0,255,65,0.05);
+  border: 1px solid rgba(0,255,65,0.3);
+  border-radius: 30px;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: hkBadgePulse 3s ease-in-out infinite;
+}
+
+@keyframes hkBadgePulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,255,65,0.1); }
+  50% { box-shadow: 0 0 25px rgba(0,255,65,0.25), 0 0 50px rgba(0,255,65,0.1); }
+}
+
+/* ========== TERMINAL MOCKUP ENHANCED ========== */
+.hk-terminal {
+  background: #000000;
+  border: 1px solid rgba(0,255,65,0.2);
+  border-radius: 12px;
+  max-width: 650px;
+  margin: 40px auto 0;
+  overflow: hidden;
+  box-shadow:
+    0 0 30px rgba(0,255,65,0.08),
+    0 20px 60px rgba(0,0,0,0.5);
+}
+
+.hk-terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba(0,255,65,0.03);
+  border-bottom: 1px solid rgba(0,255,65,0.1);
+}
+
+.hk-terminal-body {
+  padding: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: #8fb39b;
+  line-height: 1.8;
+}
+
+.hk-terminal-body .hk-prompt {
+  color: #00ff41;
+  font-weight: 600;
+}
+
+.hk-terminal-body .hk-output {
+  color: #6b8f78;
+}
+
+.hk-terminal-body .hk-success {
+  color: #28c840;
+}
+
+.hk-terminal-body .hk-cmd {
+  color: #e0ffe8;
+}
+
+/* ========== GAME CARDS ENHANCED ========== */
+.hk-game-card {
+  background: linear-gradient(180deg, #0a0e17 0%, #060a12 100%);
+  border: 1px solid rgba(0,255,65,0.08);
+  border-radius: 14px;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.hk-game-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00ff41, #00e5ff, #b026ff);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hk-game-card:hover {
+  border-color: rgba(0,255,65,0.4);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 0 20px rgba(0,255,65,0.12),
+    0 20px 60px rgba(0,0,0,0.4);
+}
+
+.hk-game-card:hover::before {
+  opacity: 1;
+}
+
+.hk-game-card .hk-card-header {
+  border-bottom-color: rgba(0,255,65,0.06);
+}
+
+.hk-game-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(0,255,65,0.3));
+  animation: hkFloat 4s ease-in-out infinite;
+}
+
+@keyframes hkFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ========== PROCESSING ANIMATION ========== */
+.hk-processing {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: #00ff41;
+}
+
+.hk-processing::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(0,255,65,0.2);
+  border-top-color: #00ff41;
+  border-radius: 50%;
+  animation: hkSpin 0.8s linear infinite;
+}
+
+@keyframes hkSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .hk-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .hk-hero h1 { font-size: 1.8rem; letter-spacing: 1px; }
+  .hk-section-header h2 { font-size: 1.6rem; }
+  .hk-stats-bar { gap: 24px; }
+  .hk-stat-num { font-size: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .hk-card-body { padding: 18px 14px; }
+  .hk-terminal { margin: 24px auto 0; }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HunterEdu Biznes Uchun | B2B Hamkorlik</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
+  <style>
+    .business-page { padding-top: calc(var(--nav-height) + 40px); min-height: 100vh; }
+    
+    .b2b-hero { text-align: center; margin-bottom: var(--space-3xl); max-width: 900px; margin-left: auto; margin-right: auto; }
+    .b2b-hero h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+    
+    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-xl); margin-top: var(--space-2xl); margin-bottom: var(--space-3xl); }
+    .benefit-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg); padding: var(--space-xl); transition: all 0.3s ease;
+    }
+    .benefit-card:hover { transform: translateY(-5px); border-color: var(--accent-blue); background: rgba(0,180,255,0.05); }
+    
+    .benefit-icon { font-size: 3rem; margin-bottom: 15px; }
+    .benefit-title { font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .benefit-desc { color: var(--text-secondary); line-height: 1.5; font-size: 0.95rem; }
+    
+    /* Stats Section */
+    .b2b-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-bottom: var(--space-3xl); }
+    .stat-box { text-align: center; }
+    .stat-number { font-size: 3rem; font-weight: 900; color: var(--accent-green); text-shadow: 0 0 15px rgba(0,255,136,0.3); }
+    .stat-text { color: var(--text-tertiary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; }
+
+    /* Contact Form */
+    .contact-section {
+      background: var(--gradient-card); border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl); padding: var(--space-2xl);
+      max-width: 800px; margin: 0 auto var(--space-3xl); display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+    }
+    
+    @media (max-width: 768px) {
+      .contact-section { grid-template-columns: 1fr; }
+      .b2b-hero h1 { font-size: 2.5rem; }
+    }
+    
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; color: var(--text-secondary); font-size: 0.85rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(0,0,0,0.3); color: #fff; font-family: inherit; font-size: 1rem;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none; border-color: var(--accent-blue);
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        Hunter<span>Edu</span>
+      </a>
+                  <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
+        <a href="forum.html">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="business-page container">
+    <div class="b2b-hero ">
+      <div class="section-tag" style="display:inline-flex; margin-bottom: var(--space-md);"><span>💼</span> B2B Platforma</div>
+      <h1>Kompaniyangiz uchun <span class="text-gradient" style="background: linear-gradient(90deg, #00b4ff, #00ff88); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">IT Iste'dodlar</span> tayyorlaymiz</h1>
+      <p style="color:var(--text-secondary); margin-top: var(--space-md); font-size: 1.1rem; max-width: 700px; margin-left: auto; margin-right: auto;">Xodimlaringizni IT va Kiberxavfsizlik bo'yicha malakasini oshiring yoki reytingda eng yuqori natija ko'rsatgan o'quvchilarni to'g'ridan-to'g'ri ishga yollang.</p>
+      
+      <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn btn-primary" onclick="document.getElementById('b2b-form').scrollIntoView({behavior: 'smooth'})">Hamkorlik qilish</button>
+        <button class="btn btn-secondary">Kadrlar bazasini ko'rish</button>
+      </div>
+    </div>
+
+    <div class="b2b-stats " style="animation-delay: 0.1s;">
+      <div class="stat-box">
+        <div class="stat-number">50+</div>
+        <div class="stat-text">Korporativ Mijozlar</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">5,000+</div>
+        <div class="stat-text">Faol O'quvchilar</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">300+</div>
+        <div class="stat-text">Ishga Yollanganlar</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">98%</div>
+        <div class="stat-text">Mijozlar Qoniqishi</div>
+      </div>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card ">
+        <div class="benefit-icon">🏢</div>
+        <div class="benefit-title">Korporativ Ta'lim</div>
+        <div class="benefit-desc">Kompaniyangiz xodimlari uchun yopiq IT va xavfsizlik darslari. Ularning taraqqiyotini monitoring qilish uchun maxsus admin-panel.</div>
+      </div>
+      
+      <div class="benefit-card " style="animation-delay: 0.1s;">
+        <div class="benefit-icon">🎯</div>
+        <div class="benefit-title">Kadrlar Bazasiga Kirish</div>
+        <div class="benefit-desc">Platformamizda yuqori XP va sertifikat to'plagan eng iqtidorli Dasturchilar va Pentesterlarning rezyumelari (CV) bazasiga ruxsat.</div>
+      </div>
+      
+      <div class="benefit-card " style="animation-delay: 0.2s;">
+        <div class="benefit-icon">🏆</div>
+        <div class="benefit-title">Brendingiz ostida Turnirlar</div>
+        <div class="benefit-desc">Sizning kompaniyangiz homiyligida IT olimpiadalar (CTF) o'tkazib, brendingizni yoshlar orasida mashhur qiling.</div>
+      </div>
+    </div>
+
+    <div class="contact-section " id="b2b-form">
+      <div>
+        <h2 style="margin-bottom: 15px;">Biz bilan bog'laning</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 30px;">Kompaniyangiz ehtiyojlarini bizga yozing. Menejerlarimiz 15 daqiqa ichida siz bilan bog'lanib, eng zo'r taklifni berishadi.</p>
+        
+        <div style="margin-bottom: 20px;">
+          <div style="font-weight: bold; color: var(--accent-blue); margin-bottom: 5px;">📧 Elektron pochta</div>
+          <div style="color: #fff;">b2b@hunteredu.uz</div>
+        </div>
+        <div>
+          <div style="font-weight: bold; color: var(--accent-green); margin-bottom: 5px;">📱 Telefon</div>
+          <div style="color: #fff;">+998 (90) 123-45-67</div>
+        </div>
+      </div>
+      
+      <div>
+        <div class="form-group">
+          <label>Kompaniya nomi</label>
+          <input type="text" id="c-name" placeholder="Masalan: Ucell, Click, Payme...">
+        </div>
+        <div class="form-group">
+          <label>Vakilning ismi</label>
+          <input type="text" id="c-person" placeholder="Ismingiz va familiyangiz">
+        </div>
+        <div class="form-group">
+          <label>Telefon raqam</label>
+          <input type="tel" id="c-phone" placeholder="+998 (__) ___-__-__">
+        </div>
+        <div class="form-group">
+          <label>Hamkorlik turi</label>
+          <select id="c-type">
+            <option value="kadr">Kadr yollash (Rekruting)</option>
+            <option value="talim">Xodimlarni o'qitish (Korporativ)</option>
+            <option value="homiylik">Musobaqaga homiylik</option>
+            <option value="boshqa">Boshqa taklif</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="submitB2B()">So'rov yuborish</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/cyber-effects.js"></script>
+  <script>
+    function submitB2B() {
+      const btn = document.querySelector('.contact-section .btn-primary');
+      const originalText = btn.textContent;
+      btn.textContent = 'Yuborilmoqda...';
+      btn.disabled = true;
+      
+      setTimeout(() => {
+        alert("So'rovingiz muvaffaqiyatli qabul qilindi! B2B bo'limi menejeri tez orada siz bilan aloqaga chiqadi.");
+        btn.textContent = originalText;
+        btn.disabled = false;
+        
+        document.getElementById('c-name').value = '';
+        document.getElementById('c-person').value = '';
+        document.getElementById('c-phone').value = '';
+      }, 1500);
+    }
+  </script>
+  <script src="js/shared-loader.js"></script>
+</body>
+</html>

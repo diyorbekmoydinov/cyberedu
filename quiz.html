@@ -3,340 +3,207 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HunterEdu.uz Viktorina — IT va Kiberxavfsizlik bilimingizni sinab ko'ring! Interaktiv testlar va XP mukofotlari.">
-  <title>Viktorina — HunterEdu.uz</title>
+  <title>IT Viktorina | HunterEdu.uz</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
   <style>
-    .quiz-hero { padding: calc(var(--nav-height) + var(--space-3xl)) 0 var(--space-2xl); text-align:center; position:relative; }
-    .quiz-hero::after { content:''; position:absolute; bottom:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--border-color),transparent); }
+    .quiz-page { padding-top: calc(var(--nav-height) + 40px); min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+    
+    .quiz-container {
+      width: 100%; max-width: 800px;
+      background: var(--gradient-card); border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl); padding: var(--space-2xl);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      position: relative; overflow: hidden;
+    }
 
-    .quiz-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-lg); }
-    .quiz-cat-card { background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-xl); padding: var(--space-2xl); text-align: center; cursor: pointer; transition: all 0.4s ease; backdrop-filter: blur(12px); position: relative; overflow: hidden; }
-    .quiz-cat-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,0.02),transparent); opacity:0; transition:opacity 0.3s; }
-    .quiz-cat-card:hover { border-color: var(--border-hover); transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 50px rgba(0,0,0,0.3), var(--shadow-glow-green); }
-    .quiz-cat-card:hover::before { opacity:1; }
-    .quiz-cat-icon { font-size: 3.5rem; margin-bottom: var(--space-md); display:block; animation: floatEmoji 4s ease-in-out infinite; }
-    @keyframes floatEmoji { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
-    .quiz-cat-card h3 { font-size: 1.1rem; margin-bottom: var(--space-xs); }
-    .quiz-cat-card p { font-size: 0.82rem; color: var(--text-tertiary); margin-bottom: var(--space-md); }
-    .quiz-cat-stats { display: flex; justify-content: center; gap: var(--space-lg); font-size: 0.78rem; color: var(--text-tertiary); }
-    .quiz-best { margin-top: var(--space-sm); font-family: var(--font-mono); font-size: 0.8rem; }
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xl); border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 16px; }
+    .quiz-score { font-size: 1.2rem; font-weight: 800; color: var(--accent-green); }
+    .quiz-progress { font-size: 0.9rem; color: var(--text-tertiary); font-family: var(--font-mono); }
 
-    /* Quiz Game Area */
-    .quiz-game { display: none; max-width: 700px; margin: 0 auto; }
-    .quiz-game.active { display: block; }
-    .quiz-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xl); flex-wrap: wrap; gap: var(--space-md); }
-    .quiz-progress { flex:1; max-width:300px; }
-    .quiz-progress-bar { width:100%; height:8px; background:var(--bg-tertiary); border-radius:var(--radius-full); overflow:hidden; }
-    .quiz-progress-fill { height:100%; background:var(--gradient-primary); border-radius:var(--radius-full); transition:width 0.5s ease; }
-    .quiz-timer { font-family:var(--font-mono); font-size:1.5rem; font-weight:700; color:var(--accent-green); min-width:70px; text-align:center; }
-    .quiz-timer.warning { color: var(--accent-orange); animation: pulse 1s infinite; }
-    .quiz-timer.danger { color: var(--accent-red); animation: pulse 0.5s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+    .question-container { min-height: 150px; display: flex; align-items: center; justify-content: center; text-align: center; margin-bottom: var(--space-xl); }
+    .question-text { font-size: 1.5rem; font-weight: 700; line-height: 1.4; color: var(--text-primary); }
 
-    .quiz-question-card { background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-xl); padding: var(--space-2xl); backdrop-filter: blur(12px); margin-bottom: var(--space-xl); animation: slideIn 0.4s ease; }
-    @keyframes slideIn { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
-    .quiz-q-number { font-size: 0.82rem; color: var(--accent-green); font-weight: 600; margin-bottom: var(--space-md); }
-    .quiz-q-text { font-size: 1.15rem; font-weight: 600; margin-bottom: var(--space-xl); line-height: 1.5; }
-    .quiz-options { display: flex; flex-direction: column; gap: var(--space-sm); }
-    .quiz-option { padding: 16px 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); cursor: pointer; transition: all 0.25s ease; font-size: 0.95rem; display: flex; align-items: center; gap: var(--space-md); }
-    .quiz-option:hover { border-color: rgba(0,255,136,0.3); background: rgba(0,255,136,0.03); transform: translateX(4px); }
-    .quiz-option.selected { border-color: rgba(0,180,255,0.5); background: rgba(0,180,255,0.08); }
-    .quiz-option.correct { border-color: rgba(0,255,136,0.5); background: rgba(0,255,136,0.08); color:var(--accent-green); }
-    .quiz-option.wrong { border-color: rgba(255,71,87,0.5); background: rgba(255,71,87,0.08); color:var(--accent-red); }
-    .quiz-option .letter { width:32px; height:32px; border-radius:var(--radius-full); background:rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem; flex-shrink:0; }
-    .quiz-option.correct .letter { background:rgba(0,255,136,0.2); }
-    .quiz-option.wrong .letter { background:rgba(255,71,87,0.2); }
-    .quiz-option.disabled { pointer-events: none; }
+    .options-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .option-btn {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg); padding: 16px 20px; font-size: 1rem; color: var(--text-secondary);
+      text-align: left; cursor: pointer; transition: all 0.3s;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .option-btn:hover:not(:disabled) { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); transform: translateX(5px); }
+    
+    .option-btn.correct { background: rgba(0,255,136,0.15); border-color: var(--accent-green); color: #fff; }
+    .option-btn.wrong { background: rgba(255,75,75,0.15); border-color: #ff4b4b; color: #fff; }
+    .option-btn:disabled { cursor: not-allowed; opacity: 0.8; }
 
-    .quiz-nav { display: flex; justify-content: space-between; align-items: center; }
-    .quiz-score-display { font-family:var(--font-mono); font-size:0.95rem; color:var(--text-secondary); }
+    .option-letter { 
+      width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem;
+    }
+    
+    .quiz-footer { margin-top: var(--space-xl); text-align: right; }
+    
+    /* Results Screen */
+    .results-screen { display: none; text-align: center; animation: fadeIn 0.5s ease; }
+    .results-screen.active { display: block; }
+    .results-icon { font-size: 4rem; margin-bottom: 20px; }
+    .results-score-text { font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; color: var(--accent-blue); }
+    .results-xp { display: inline-block; padding: 8px 16px; background: rgba(0,255,136,0.15); color: var(--accent-green); border-radius: 20px; font-weight: 800; margin-bottom: 30px; }
 
-    /* Results */
-    .quiz-results { display:none; text-align:center; max-width:600px; margin:0 auto; }
-    .quiz-results.active { display:block; animation: slideIn 0.5s ease; }
-    .results-card { background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-xl); padding: var(--space-3xl); backdrop-filter: blur(12px); }
-    .results-emoji { font-size: 5rem; margin-bottom: var(--space-lg); display:block; }
-    .results-percent { font-size: 4rem; font-weight: 900; margin-bottom: var(--space-sm); }
-    .results-percent.excellent { background: var(--gradient-primary); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .results-percent.good { color: var(--accent-blue); }
-    .results-percent.bad { color: var(--accent-red); }
-    .results-text { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: var(--space-xl); }
-    .results-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-md); margin-bottom: var(--space-xl); }
-    .results-stat { padding: var(--space-lg); background: rgba(255,255,255,0.03); border-radius: var(--radius-lg); }
-    .results-stat .num { font-size: 1.5rem; font-weight: 800; font-family: var(--font-mono); }
-    .results-stat .lbl { font-size: 0.78rem; color: var(--text-tertiary); margin-top: 4px; }
-    .results-xp { display: inline-flex; align-items: center; gap: var(--space-sm); padding: 12px 28px; background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.2); border-radius: var(--radius-full); font-weight: 700; color: var(--accent-green); font-size: 1.1rem; margin-bottom: var(--space-xl); animation: glowPulse 2s infinite; }
-    @keyframes glowPulse { 0%,100%{box-shadow:0 0 0 0 rgba(0,255,136,0.2)} 50%{box-shadow:0 0 20px 4px rgba(0,255,136,0.1)} }
-    .results-actions { display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap; }
-
-    @media(max-width:640px) { .quiz-categories { grid-template-columns: 1fr; } .results-stats { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="grid-bg"></div>
-
   <nav class="navbar" id="navbar">
     <div class="container">
-      <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
-      <div class="nav-links" id="nav-links">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        Hunter<span>Edu</span>
+      </a>
+                  <div class="nav-links" id="nav-links">
         <a href="index.html">Bosh sahifa</a>
         <a href="courses.html">Kurslar</a>
         <a href="blog.html">Blog</a>
         <a href="tools.html">Asboblar</a>
         <a href="games.html">O'yinlar</a>
-        <a href="quiz.html" class="active">Viktorina</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
+        <a href="forum.html">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
       </div>
       <div class="nav-actions">
-        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
-          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
-        </button>
         <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Menyu"><span></span><span></span><span></span></button>
+        <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
       </div>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section class="quiz-hero">
-    <div class="container">
-      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>📝</span> Bilimingizni sinang</div>
+  <main class="quiz-page container">
+    
+    <div style="text-align:center; margin-bottom: var(--space-2xl);" class="">
+      <div class="section-tag" style="display:inline-flex; margin-bottom: var(--space-md);"><span>🧠</span> Bilimni sinash</div>
       <h1>IT <span class="text-gradient">Viktorina</span></h1>
-      <p style="max-width:600px;margin:var(--space-md) auto 0;">Bilimingizni sinab ko'ring, to'g'ri javoblar uchun XP yig'ing va leaderboard'da o'z o'rningizni egallang!</p>
+      <p style="color:var(--text-secondary); max-width:550px; margin: var(--space-md) auto 0;">Savollarga to'g'ri javob bering va XP ballarini yig'ing!</p>
     </div>
-  </section>
 
-  <section class="section" style="padding-top:0;">
-    <div class="container">
-
-      <!-- Category Selection -->
-      <div id="quiz-select">
-        <div style="text-align:center;margin-bottom:var(--space-2xl);">
-          <h2>Mavzu <span class="text-gradient">tanlang</span></h2>
-          <p>Qaysi sohada bilimingizni sinab ko'rmoqchisiz?</p>
+    <div class="quiz-container " id="quiz-container">
+      <div id="quiz-content">
+        <div class="quiz-header">
+          <div class="quiz-score">Ball: <span id="score-display">0</span></div>
+          <div class="quiz-progress">Savol: <span id="q-current">1</span> / <span id="q-total">10</span></div>
         </div>
-        <div class="quiz-categories" id="quiz-categories">
-          <!-- Rendered by JS -->
+
+        <div class="question-container">
+          <div class="question-text" id="question-text">Savol yuklanmoqda...</div>
+        </div>
+
+        <div class="options-grid" id="options-grid">
+          <!-- Options will be rendered here -->
+        </div>
+
+        <div class="quiz-footer">
+          <button class="btn btn-primary" id="next-btn" style="display:none;" onclick="nextQuestion()">Keyingi savol ➔</button>
         </div>
       </div>
 
-      <!-- Quiz Game -->
-      <div class="quiz-game" id="quiz-game">
-        <div style="margin-bottom:var(--space-xl);">
-          <a href="#" onclick="backToCategories();return false;" style="color:var(--text-tertiary);font-size:0.85rem;">← Mavzular ro'yxatiga qaytish</a>
-        </div>
-        <div class="quiz-header-bar">
-          <div>
-            <h2 id="quiz-title" style="font-size:1.3rem;margin-bottom:4px;"></h2>
-            <div class="quiz-score-display">Savollar: <span id="quiz-current">1</span>/10 · Ball: <span id="quiz-score">0</span></div>
-          </div>
-          <div class="quiz-timer" id="quiz-timer">30</div>
-        </div>
-        <div class="quiz-progress"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress-fill" style="width:10%;"></div></div></div>
-        <div class="quiz-question-card" id="quiz-question-card">
-          <div class="quiz-q-number" id="quiz-q-number"></div>
-          <div class="quiz-q-text" id="quiz-q-text"></div>
-          <div class="quiz-options" id="quiz-options"></div>
-        </div>
-        <div class="quiz-nav">
-          <div></div>
-          <button class="btn btn-primary" id="quiz-next-btn" style="display:none;" onclick="nextQuestion()">Keyingi savol →</button>
+      <div class="results-screen" id="results-screen">
+        <div class="results-icon">🏆</div>
+        <h2>Viktorina yakunlandi!</h2>
+        <div class="results-score-text"><span id="final-score">0</span> / 10</div>
+        <div class="results-xp">+<span id="earned-xp">0</span> XP yig'dingiz</div>
+        <p style="color:var(--text-tertiary); margin-bottom: 30px;">Natijangiz Reyting sahifasida yangilandi.</p>
+        <div style="display:flex; gap:16px; justify-content:center;">
+          <button class="btn btn-primary" onclick="location.reload()">Qaytadan urinish</button>
+          <a href="leaderboard.html" class="btn btn-secondary">Reytingni ko'rish</a>
         </div>
       </div>
-
-      <!-- Results -->
-      <div class="quiz-results" id="quiz-results">
-        <div class="results-card">
-          <span class="results-emoji" id="results-emoji">🎉</span>
-          <div class="results-percent" id="results-percent">85%</div>
-          <div class="results-text" id="results-text">Ajoyib natija!</div>
-          <div class="results-xp" id="results-xp">+150 XP</div>
-          <div class="results-stats">
-            <div class="results-stat"><div class="num" style="color:var(--accent-green);" id="results-correct">0</div><div class="lbl">To'g'ri</div></div>
-            <div class="results-stat"><div class="num" style="color:var(--accent-red);" id="results-wrong">0</div><div class="lbl">Noto'g'ri</div></div>
-            <div class="results-stat"><div class="num" style="color:var(--accent-blue);" id="results-time">0s</div><div class="lbl">Vaqt</div></div>
-          </div>
-          <div class="results-actions">
-            <button class="btn btn-primary" onclick="retryQuiz()">🔄 Qayta urinish</button>
-            <button class="btn btn-secondary" onclick="backToCategories()">📋 Boshqa mavzu</button>
-            <a href="leaderboard.html" class="btn btn-ghost">🏆 Reyting</a>
-          </div>
-        </div>
-      </div>
-
     </div>
-  </section>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
-          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
-        </div>
-        <div class="footer-col"><h4>Sahifalar</h4><ul><li><a href="index.html">Bosh sahifa</a></li><li><a href="courses.html">Kurslar</a></li><li><a href="blog.html">Blog</a></li></ul></div>
-        <div class="footer-col"><h4>Amaliyot</h4><ul><li><a href="ctf.html">CTF</a></li><li><a href="games.html">O'yinlar</a></li><li><a href="quiz.html">Viktorina</a></li></ul></div>
-        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="#">Telegram: @HunterEdu_uz</a></li><li><a href="#">Email: info@HunterEdu.uz</a></li></ul></div>
-      </div>
-      <div class="footer-bottom"><span>© 2026 HunterEdu.uz</span><span>O'zbekiston 🇺🇿</span></div>
-    </div>
-  </footer>
+  </main>
 
   <script src="js/app.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/quiz-data.js"></script>
+  <script src="js/cyber-effects.js"></script>
   <script>
-    let currentCategory = null, currentQ = 0, score = 0, timer = null, timeLeft = 30, totalTime = 0, answered = false;
+    const allQuestions = [
+      { q: "HTML nimaning qisqartmasi?", options: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyperlink and Text Markup", "Home Tool Markup Language"], a: 0 },
+      { q: "Python tilining yaratuvchisi kim?", options: ["Elon Musk", "Guido van Rossum", "Dennis Ritchie", "James Gosling"], a: 1 },
+      { q: "Kiberxavfsizlikda 'DDoS' nima ma'noni anglatadi?", options: ["Data Distribution OS", "Distributed Denial of Service", "Direct Disk Operating System", "Dynamic Data Object System"], a: 1 },
+      { q: "CSS qanday vazifani bajaradi?", options: ["Ma'lumotlar bazasini boshqaradi", "Web sahifa mantiqini yozadi", "Web sahifa ko'rinishi va dizaynini belgilaydi", "Server bilan ulanishni ta'minlaydi"], a: 2 },
+      { q: "Linux operatsion tizimining asosi (kernel) qachon yaratilgan?", options: ["1991", "1985", "2000", "1995"], a: 0 },
+      { q: "SQL nima uchun ishlatiladi?", options: ["Rasm chizish uchun", "Ma'lumotlar bazasi bilan ishlash uchun", "Mobil ilova yaratish uchun", "Video tahrirlash uchun"], a: 1 },
+      { q: "'Phishing' nima?", options: ["Baliq ovlash o'yini", "Parollarni aldov yo'li bilan o'g'irlash usuli", "Yangi dasturlash tili", "Antivirus dasturi"], a: 1 },
+      { q: "JavaScript da o'zgaruvchi e'lon qilish uchun qaysi kalit so'zdan foydalaniladi?", options: ["var, let, const", "int, string, bool", "def, function", "dim, set"], a: 0 },
+      { q: "API qanday kengaytiriladi?", options: ["Advanced Program Integration", "Application Programming Interface", "Automated Process Indicator", "Apple Programming Interface"], a: 1 },
+      { q: "Oq qalpoqli hakerlar (White Hat) kimlar?", options: ["Kiber jinoyatchilar", "Tizimlarni himoya qilish uchun ularni buzib tekshiruvchi mutaxassislar", "Faqat Windows ishlatadiganlar", "O'yin yaratuvchilar"], a: 1 }
+    ];
 
-    // Render categories
-    function renderCategories() {
-      const grid = document.getElementById('quiz-categories');
-      grid.innerHTML = '';
-      for(const [key, cat] of Object.entries(QUIZ_DATA)) {
-        const best = localStorage.getItem('quiz_best_' + key) || '—';
-        grid.innerHTML += `
-          <div class="quiz-cat-card" onclick="startQuiz('${key}')">
-            <span class="quiz-cat-icon">${cat.icon}</span>
-            <h3>${cat.title}</h3>
-            <p>${cat.questions.length} ta savol · 30 soniya/savol</p>
-            <div class="quiz-cat-stats">
-              <span>🏆 Eng yaxshi: <strong class="quiz-best" style="color:${cat.color}">${best}</strong></span>
-            </div>
-          </div>`;
+    let currentQIndex = 0;
+    let score = 0;
+    let xp = 0;
+
+    function renderQuestion() {
+      const q = allQuestions[currentQIndex];
+      document.getElementById('q-current').textContent = currentQIndex + 1;
+      document.getElementById('q-total').textContent = allQuestions.length;
+      document.getElementById('question-text').textContent = q.q;
+      
+      const optionsGrid = document.getElementById('options-grid');
+      const letters = ['A', 'B', 'C', 'D'];
+      
+      optionsGrid.innerHTML = q.options.map((opt, i) => `
+        <button class="option-btn" onclick="checkAnswer(${i})">
+          <div class="option-letter">${letters[i]}</div>
+          <div>${opt}</div>
+        </button>
+      `).join('');
+      
+      document.getElementById('next-btn').style.display = 'none';
+    }
+
+    function checkAnswer(selectedIndex) {
+      const q = allQuestions[currentQIndex];
+      const buttons = document.querySelectorAll('.option-btn');
+      
+      // Disable all buttons
+      buttons.forEach(btn => btn.disabled = true);
+      
+      if (selectedIndex === q.a) {
+        buttons[selectedIndex].classList.add('correct');
+        score++;
+        xp += 25; // 25 XP per correct answer
+        document.getElementById('score-display').textContent = score;
+      } else {
+        buttons[selectedIndex].classList.add('wrong');
+        buttons[q.a].classList.add('correct');
       }
-    }
-
-    function startQuiz(catKey) {
-      currentCategory = catKey; currentQ = 0; score = 0; totalTime = 0; answered = false;
-      const cat = QUIZ_DATA[catKey];
-      // Shuffle questions
-      cat._shuffled = [...cat.questions].sort(() => Math.random() - 0.5).slice(0,10);
-      document.getElementById('quiz-select').style.display = 'none';
-      document.getElementById('quiz-results').classList.remove('active');
-      document.getElementById('quiz-game').classList.add('active');
-      document.getElementById('quiz-title').textContent = cat.icon + ' ' + cat.title;
-      showQuestion();
-    }
-
-    function showQuestion() {
-      answered = false;
-      const cat = QUIZ_DATA[currentCategory];
-      const q = cat._shuffled[currentQ];
-      document.getElementById('quiz-q-number').textContent = `Savol ${currentQ+1}/10`;
-      document.getElementById('quiz-q-text').textContent = q.q;
-      document.getElementById('quiz-current').textContent = currentQ+1;
-      document.getElementById('quiz-score').textContent = score;
-      document.getElementById('quiz-progress-fill').style.width = ((currentQ+1)*10)+'%';
-      document.getElementById('quiz-next-btn').style.display = 'none';
-
-      const opts = document.getElementById('quiz-options');
-      const letters = ['A','B','C','D'];
-      opts.innerHTML = q.opts.map((o,i) =>
-        `<div class="quiz-option" onclick="selectAnswer(${i})"><span class="letter">${letters[i]}</span><span>${o}</span></div>`
-      ).join('');
-
-      // Animate card
-      const card = document.getElementById('quiz-question-card');
-      card.style.animation = 'none'; card.offsetHeight; card.style.animation = 'slideIn 0.4s ease';
-
-      // Timer
-      timeLeft = 30;
-      document.getElementById('quiz-timer').textContent = timeLeft;
-      document.getElementById('quiz-timer').className = 'quiz-timer';
-      clearInterval(timer);
-      timer = setInterval(() => {
-        timeLeft--;
-        totalTime++;
-        document.getElementById('quiz-timer').textContent = timeLeft;
-        if(timeLeft <= 5) document.getElementById('quiz-timer').className = 'quiz-timer danger';
-        else if(timeLeft <= 10) document.getElementById('quiz-timer').className = 'quiz-timer warning';
-        if(timeLeft <= 0) { clearInterval(timer); autoAnswer(); }
-      }, 1000);
-    }
-
-    function selectAnswer(idx) {
-      if(answered) return;
-      answered = true;
-      clearInterval(timer);
-      const q = QUIZ_DATA[currentCategory]._shuffled[currentQ];
-      const opts = document.querySelectorAll('.quiz-option');
-      opts.forEach(o => o.classList.add('disabled'));
-      if(idx === q.ans) { opts[idx].classList.add('correct'); score += 10; }
-      else { opts[idx].classList.add('wrong'); opts[q.ans].classList.add('correct'); }
-      document.getElementById('quiz-score').textContent = score;
-      document.getElementById('quiz-next-btn').style.display = '';
-      document.getElementById('quiz-next-btn').textContent = currentQ < 9 ? 'Keyingi savol →' : 'Natijani ko\'rish 🎯';
-    }
-
-    function autoAnswer() {
-      if(answered) return;
-      answered = true;
-      const q = QUIZ_DATA[currentCategory]._shuffled[currentQ];
-      const opts = document.querySelectorAll('.quiz-option');
-      opts.forEach(o => o.classList.add('disabled'));
-      opts[q.ans].classList.add('correct');
-      document.getElementById('quiz-next-btn').style.display = '';
-      document.getElementById('quiz-next-btn').textContent = currentQ < 9 ? 'Keyingi savol →' : 'Natijani ko\'rish 🎯';
+      
+      document.getElementById('next-btn').style.display = 'inline-block';
     }
 
     function nextQuestion() {
-      currentQ++;
-      if(currentQ >= 10) { showResults(); return; }
-      showQuestion();
+      currentQIndex++;
+      if (currentQIndex < allQuestions.length) {
+        renderQuestion();
+      } else {
+        showResults();
+      }
     }
 
     function showResults() {
-      clearInterval(timer);
-      document.getElementById('quiz-game').classList.remove('active');
-      const res = document.getElementById('quiz-results');
-      res.classList.add('active');
-      const percent = score * 10;
-      const correct = score / 10;
-      const wrong = 10 - correct;
-      const xp = score * 5;
-
-      // Save best
-      const prevBest = parseInt(localStorage.getItem('quiz_best_' + currentCategory) || '0');
-      if(percent > prevBest) localStorage.setItem('quiz_best_' + currentCategory, percent + '%');
-
-      // Save XP
-      const totalXP = parseInt(localStorage.getItem('hunteredu_xp') || '0') + xp;
-      localStorage.setItem('hunteredu_xp', totalXP);
-
-      let emoji, text, cls;
-      if(percent >= 80) { emoji='🎉'; text='Ajoyib natija! Siz haqiqiy mutaxassisiz!'; cls='excellent'; }
-      else if(percent >= 50) { emoji='👍'; text='Yaxshi natija! Lekin hali o\'rganish kerak.'; cls='good'; }
-      else { emoji='📚'; text='Ko\'proq o\'rganing va qayta urinib ko\'ring!'; cls='bad'; }
-
-      document.getElementById('results-emoji').textContent = emoji;
-      document.getElementById('results-percent').textContent = percent + '%';
-      document.getElementById('results-percent').className = 'results-percent ' + cls;
-      document.getElementById('results-text').textContent = text;
-      document.getElementById('results-xp').textContent = '+' + xp + ' XP';
-      document.getElementById('results-correct').textContent = correct;
-      document.getElementById('results-wrong').textContent = wrong;
-      document.getElementById('results-time').textContent = totalTime + 's';
+      document.getElementById('quiz-content').style.display = 'none';
+      document.getElementById('results-screen').classList.add('active');
+      document.getElementById('final-score').textContent = score;
+      document.getElementById('earned-xp').textContent = xp;
     }
 
-    function retryQuiz() { startQuiz(currentCategory); }
-
-    function backToCategories() {
-      clearInterval(timer);
-      document.getElementById('quiz-game').classList.remove('active');
-      document.getElementById('quiz-results').classList.remove('active');
-      document.getElementById('quiz-select').style.display = '';
-      renderCategories();
-    }
-
-    renderCategories();
+    // Start
+    renderQuestion();
   </script>
-  <script src="js/cyber-effects.js"></script>
-  <script src="js/page-transition.js"></script>
+  <script src="js/shared-loader.js"></script>
 </body>
 </html>

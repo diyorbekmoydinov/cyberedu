@@ -100,63 +100,7 @@ body::after {
   100% { opacity: 0.98; }
 }
 
-/* ========== CUSTOM CYBER CURSOR ========== */
-#cyber-cursor-outer,
-#cyber-cursor-inner {
-  position: fixed;
-  pointer-events: none;
-  z-index: 99999;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
-  will-change: left, top;
-}
-
-#cyber-cursor-outer {
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid var(--accent-green, #00ff88);
-  opacity: 0.5;
-  mix-blend-mode: screen;
-}
-
-#cyber-cursor-inner {
-  width: 6px;
-  height: 6px;
-  background: var(--accent-green, #00ff88);
-  box-shadow: 0 0 10px var(--accent-green, #00ff88), 0 0 20px rgba(0,255,136,0.3);
-}
-
-#cyber-cursor-outer.hovering {
-  width: 52px;
-  height: 52px;
-  border-color: var(--accent-green, #00ff88);
-  opacity: 0.8;
-  border-width: 2px;
-}
-
-#cyber-cursor-inner.hovering {
-  width: 4px;
-  height: 4px;
-  box-shadow: 0 0 18px var(--accent-green, #00ff88), 0 0 36px rgba(0,255,136,0.4);
-}
-
-#cyber-cursor-outer.clicking {
-  width: 28px;
-  height: 28px;
-  opacity: 1;
-  border-width: 2.5px;
-}
-
-#cyber-cursor-inner.clicking {
-  width: 10px;
-  height: 10px;
-}
-
-@media (pointer: fine) {
-  body { cursor: none !important; }
-  a, button, input, textarea, select, .btn, .card, .filter-btn, .tab, [onclick] { cursor: none !important; }
-}
+/* ========== CUSTOM CYBER CURSOR REMOVED ========== */
 
 /* ========== BUTTON RIPPLE ========== */
 .cyber-ripple {
@@ -547,7 +491,7 @@ body::after {
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
-
+/* ========== CUSTOM CURSOR REMOVED ========== */
 /* ========== MOBILE ========== */
 @media (max-width: 768px) {
   #cyber-cursor-outer, #cyber-cursor-inner, .cursor-particle { display: none !important; }

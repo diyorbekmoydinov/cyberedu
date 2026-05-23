@@ -3,1146 +3,578 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HunterEdu.uz — O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali. Python, Kali Linux, tarmoq xavfsizligi va boshqa ko'plab mavzularda darsliklar.">
-  <meta name="keywords" content="kiberxavfsizlik, dasturlash, python, kali linux, hacking, uzbek, o'zbek tili, IT ta'lim">
-  <title>HunterEdu.uz — IT va Kiberxavfsizlik Ta'lim Portali</title>
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/responsive.css">
-  <link rel="stylesheet" href="css/cyber-effects.css">
-</head>
-<body>
-  <!-- Grid Background -->
-  <div class="grid-bg"></div>
-
-  <!-- Navigation -->
-  <nav class="navbar" id="navbar">
-    <div class="container">
-      <a href="index.html" class="nav-logo">
-        <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
-        Hunter<span>Edu</span>
-      </a>
-
-      <div class="nav-links" id="nav-links">
-        <a href="index.html" class="active">Bosh sahifa</a>
-        <a href="courses.html">Kurslar</a>
-        <a href="devacademy.html">DevAcademy</a>
-        <a href="blog.html">Blog</a>
-        <a href="tools.html">Asboblar</a>
-        <a href="games.html">O'yinlar</a>
-        <a href="career.html">Kasb xaritasi</a>
-        <a href="forum.html">Forum</a>
-        <a href="leaderboard.html">Reyting</a>
-      </div>
-
-      <div class="nav-actions">
-        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
-          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
-        </button>
-        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🇬🇧 EN</button>
-        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Menyuni ochish">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <section class="hero" id="hero">
-    <div class="hero-bg">
-      <canvas id="matrix-canvas"></canvas>
-      <div class="hero-gradient"></div>
-    </div>
-
-    <div class="hero-content">
-      <div class="hero-tag">
-        <span>🔒</span> O'zbekiston #1 Kiberxavfsizlik Platformasi
-      </div>
-
-      <h1>
-        <span class="text-gradient">Kiberxavfsizlik</span> va
-        <br>Dasturlashni O'rganing
-      </h1>
-
-      <p>O'zbek tilida yozilgan tushunarli darsliklar, amaliy mashg'ulotlar va do'stona hamjamiyat bilan IT sohasida o'z o'rningizni toping.</p>
-
-      <div class="hero-actions">
-        <a href="courses.html" class="btn btn-primary btn-lg">
-          🚀 Kurslarni ko'rish
-        </a>
-        <a href="login.html" class="btn btn-secondary btn-lg">
-          Ro'yxatdan o'tish
-        </a>
-      </div>
-
-      <!-- Terminal Animation -->
-      <div class="hero-terminal">
-        <div class="terminal-header">
-          <span class="terminal-dot red"></span>
-          <span class="terminal-dot yellow"></span>
-          <span class="terminal-dot green"></span>
-          <span style="margin-left: 12px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-tertiary);">HunterEdu@terminal:~</span>
-        </div>
-        <div class="terminal-body">
-          <div class="terminal-line" data-delay="300">
-            <span class="terminal-prompt">$</span>
-            <span class="terminal-command">whoami</span>
-          </div>
-          <div class="terminal-output" data-delay="600">kelajak_hakeri</div>
-          <div class="terminal-line" data-delay="1200">
-            <span class="terminal-prompt">$</span>
-            <span class="terminal-command">python3 start_learning.py</span>
-          </div>
-          <div class="terminal-output" data-delay="1800" style="color: var(--accent-green);">✓ Xush kelibsiz! Kiberxavfsizlik sayohatingiz boshlandi...</div>
-          <div class="terminal-line" data-delay="2400">
-            <span class="terminal-prompt">$</span>
-            <span class="terminal-cursor"></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stats Section -->
-  <section class="section" id="stats">
-    <div class="container">
-      <div class="grid grid-4 stats-grid">
-        <div class="card stat-card reveal">
-          <div class="stat-number" data-count="25" data-suffix="+">0</div>
-          <div class="stat-label">Bepul kurslar</div>
-        </div>
-        <div class="card stat-card reveal">
-          <div class="stat-number" data-count="1200" data-suffix="+">0</div>
-          <div class="stat-label">O'quvchilar</div>
-        </div>
-        <div class="card stat-card reveal">
-          <div class="stat-number" data-count="80" data-suffix="+">0</div>
-          <div class="stat-label">Darsliklar</div>
-        </div>
-        <div class="card stat-card reveal">
-          <div class="stat-number" data-count="500" data-suffix="+">0</div>
-          <div class="stat-label">Forum mavzulari</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Popular Courses Section -->
-  <section class="section" id="courses-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-tag">
-          <span>📚</span> Eng mashhur kurslar
-        </div>
-        <h2>O'zingizga mos <span class="text-gradient">kursni</span> tanlang</h2>
-        <p>Boshlang'ichdan professional darajagacha — har bir daraja uchun kurslar mavjud</p>
-      </div>
-
-      <div class="grid grid-3">
-        <!-- Course 1 -->
-        <div class="card course-card reveal" onclick="window.location.href='lesson.html?course=python'">
-          <div class="card-image">
-            <div style="width:100%;height:100%;background:linear-gradient(135deg, #1f4068, #16213e);display:flex;align-items:center;justify-content:center;">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 10px rgba(0,255,136,0.4));"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><polyline points="16 13 8 13 8 17 16 17 16 13"></polyline></svg>
-            </div>
-            <span class="card-badge">Bepul</span>
-          </div>
-          <span class="card-level beginner">🟢 Boshlang'ich</span>
-          <h3 class="card-title">Python Dasturlash Asoslari</h3>
-          <p class="card-desc">Noldan Python dasturlash tilini o'rganing. O'zgaruvchilar, sikllar, funksiyalar va amaliy loyihalar.</p>
-          <div class="card-meta">
-            <span>📖 15 dars</span>
-            <span>⏱️ 8 soat</span>
-            <span>👥 450</span>
-          </div>
-        </div>
-
-        <!-- Course 2 -->
-        <div class="card course-card reveal">
-          <div class="card-image">
-            <div style="width:100%;height:100%;background:linear-gradient(135deg, #0f3460, #16213e);display:flex;align-items:center;justify-content:center;">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 10px rgba(0,180,255,0.4));"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            </div>
-            <span class="card-badge">Bepul</span>
-          </div>
-          <span class="card-level beginner">🟢 Boshlang'ich</span>
-          <h3 class="card-title">Kiberxavfsizlik Asoslari</h3>
-          <p class="card-desc">Kiberxavfsizlik nima? Xakerlar qanday ishlaydi? O'zingizni himoya qilishni o'rganing.</p>
-          <div class="card-meta">
-            <span>📖 12 dars</span>
-            <span>⏱️ 6 soat</span>
-            <span>👥 380</span>
-          </div>
-        </div>
-
-        <!-- Course 3 -->
-        <div class="card course-card reveal">
-          <div class="card-image">
-            <div style="width:100%;height:100%;background:linear-gradient(135deg, #1b1b2f, #162447);display:flex;align-items:center;justify-content:center;">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 10px rgba(139,92,246,0.4));"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
-            </div>
-            <span class="card-badge">Bepul</span>
-          </div>
-          <span class="card-level intermediate">🔵 O'rta</span>
-          <h3 class="card-title">Kali Linux Qo'llanmasi</h3>
-          <p class="card-desc">Kali Linux o'rnatish, asosiy vositalar, penetration testing va tarmoq skanerlash.</p>
-          <div class="card-meta">
-            <span>📖 18 dars</span>
-            <span>⏱️ 12 soat</span>
-            <span>👥 290</span>
-          </div>
-        </div>
-      </div>
-
-      <div style="text-align:center;margin-top:var(--space-2xl);" class="reveal">
-        <a href="courses.html" class="btn btn-secondary">Barcha kurslarni ko'rish →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Why HunterEdu Section -->
-  <section class="section" id="why-us" style="background: var(--bg-secondary);">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-tag">
-          <span>⚡</span> Nega aynan HunterEdu?
-        </div>
-        <h2>Biz bilan <span class="text-gradient">o'rganish</span> oson</h2>
-      </div>
-
-      <div class="grid grid-3">
-        <div class="card reveal" style="text-align:center;">
-          <div style="display:flex;justify-content:center;margin-bottom:var(--space-md);">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 10px rgba(0,180,255,0.4));"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          </div>
-          <h4>O'zbek tilida</h4>
-          <p class="card-desc">Barcha darsliklar ona tilimizda — tushunarli va sodda tilda yozilgan.</p>
-        </div>
-        <div class="card reveal" style="text-align:center;">
-          <div style="display:flex;justify-content:center;margin-bottom:var(--space-md);">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 10px rgba(0,255,136,0.4));"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-          </div>
-          <h4>To'liq bepul</h4>
-          <p class="card-desc">Barcha kurslar va darsliklar mutlaqo bepul. Hech qanday yashirin to'lov yo'q.</p>
-        </div>
-        <div class="card reveal" style="text-align:center;">
-          <div style="display:flex;justify-content:center;margin-bottom:var(--space-md);">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 10px rgba(139,92,246,0.4));"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-          </div>
-          <h4>Do'stona hamjamiyat</h4>
-          <p class="card-desc">Forumda savol bering, tajribangizni ulashing va boshqalarga yordam bering.</p>
-        </div>
-        <div class="card reveal" style="text-align:center;">
-          <div style="display:flex;justify-content:center;margin-bottom:var(--space-md);">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 10px rgba(0,229,255,0.4));"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-          </div>
-          <h4>Amaliy loyihalar</h4>
-          <p class="card-desc">Nazariya bilan birga real loyihalar ustida ishlaysiz.</p>
-        </div>
-        <div class="card reveal" style="text-align:center;">
-          <div style="display:flex;justify-content:center;margin-bottom:var(--space-md);">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 10px rgba(255,159,67,0.4));"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-          </div>
-          <h4>Doimiy yangilanish</h4>
-          <p class="card-desc">Har hafta yangi darsliklar va kurslar qo'shiladi.</p>
-        </div>
-        <div class="card reveal" style="text-align:center;">
-          <div style="display:flex;justify-content:center;margin-bottom:var(--space-md);">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-pink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 10px rgba(255,107,157,0.4));"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-          </div>
-          <h4>Mobil qulay</h4>
-          <p class="card-desc">Telefoningizdan ham qulay o'qing — sayt to'liq moslashgan.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Latest Articles Section -->
-  <section class="section" id="articles-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-tag">
-          <span>📝</span> So'nggi maqolalar
-        </div>
-        <h2>Yangi <span class="text-gradient">maqolalar</span></h2>
-        <p>Eng so'nggi darsliklar va qo'llanmalar</p>
-      </div>
-
-      <div class="grid grid-2">
-        <a href="article.html" class="card reveal" style="text-decoration:none;">
-          <div style="display:flex;gap:var(--space-md);align-items:flex-start;">
-            <div style="width:80px;height:80px;background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;">🔑</div>
-            <div>
-              <div class="tag" style="margin-bottom:var(--space-sm);">Kiberxavfsizlik</div>
-              <h4 style="margin-bottom:var(--space-xs);">Parollarni xavfsiz saqlash usullari</h4>
-              <p class="card-desc" style="margin-bottom:var(--space-sm);">Hashing, salting va zamonaviy parol menejerlari haqida.</p>
-              <div class="card-meta">
-                <span>📅 12 Aprel 2026</span>
-                <span>⏱️ 5 min</span>
-              </div>
-            </div>
-          </div>
-        </a>
-
-        <a href="article.html" class="card reveal" style="text-decoration:none;">
-          <div style="display:flex;gap:var(--space-md);align-items:flex-start;">
-            <div style="width:80px;height:80px;background:linear-gradient(135deg,#0f3460,#1a1a2e);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;">🌐</div>
-            <div>
-              <div class="tag tag-blue" style="margin-bottom:var(--space-sm);">Tarmoq</div>
-              <h4 style="margin-bottom:var(--space-xs);">TCP/IP protokoli — oddiy tilda tushuntirish</h4>
-              <p class="card-desc" style="margin-bottom:var(--space-sm);">Internet qanday ishlaydi? TCP va IP nima?</p>
-              <div class="card-meta">
-                <span>📅 10 Aprel 2026</span>
-                <span>⏱️ 8 min</span>
-              </div>
-            </div>
-          </div>
-        </a>
-
-        <a href="article.html" class="card reveal" style="text-decoration:none;">
-          <div style="display:flex;gap:var(--space-md);align-items:flex-start;">
-            <div style="width:80px;height:80px;background:linear-gradient(135deg,#162447,#1b1b2f);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;">🐍</div>
-            <div>
-              <div class="tag tag-purple" style="margin-bottom:var(--space-sm);">Python</div>
-              <h4 style="margin-bottom:var(--space-xs);">Python'da oddiy port skaner yozish</h4>
-              <p class="card-desc" style="margin-bottom:var(--space-sm);">Socket kutubxonasi yordamida tarmoq portlarini tekshirish.</p>
-              <div class="card-meta">
-                <span>📅 8 Aprel 2026</span>
-                <span>⏱️ 10 min</span>
-              </div>
-            </div>
-          </div>
-        </a>
-
-        <a href="article.html" class="card reveal" style="text-decoration:none;">
-          <div style="display:flex;gap:var(--space-md);align-items:flex-start;">
-            <div style="width:80px;height:80px;background:linear-gradient(135deg,#1a1a2e,#0f3460);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;">🐧</div>
-            <div>
-              <div class="tag" style="margin-bottom:var(--space-sm);">Linux</div>
-              <h4 style="margin-bottom:var(--space-xs);">Kali Linux'ni VirtualBox'ga o'rnatish</h4>
-              <p class="card-desc" style="margin-bottom:var(--space-sm);">Qadam-baqadam qo'llanma — rasmlar bilan.</p>
-              <div class="card-meta">
-                <span>📅 5 Aprel 2026</span>
-                <span>⏱️ 12 min</span>
-              </div>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTF Preview Section -->
-  <section class="section" id="ctf-preview">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-tag"><span>🚩</span> Interaktiv mashqlar</div>
-        <h2>CTF <span class="text-gradient">Musobaqalari</span></h2>
-        <p>Real kiberxavfsizlik muammolarini yeching va tajriba ballarini yig'ing</p>
-      </div>
-      <div class="grid grid-3">
-        <div class="card reveal" style="text-align:center;">
-          <div style="font-size:2.5rem;margin-bottom:var(--space-md);">🔐</div>
-          <h4>Kriptografiya</h4>
-          <p class="card-desc">Caesar, XOR, Base64 shifrlash mashqlari</p>
-          <span class="tag">3 mashq</span>
-        </div>
-        <div class="card reveal" style="text-align:center;">
-          <div style="font-size:2.5rem;margin-bottom:var(--space-md);">🌐</div>
-          <h4>Web xavfsizlik</h4>
-          <p class="card-desc">SQL Injection, HTML inspeksiya mashqlari</p>
-          <span class="tag tag-blue">3 mashq</span>
-        </div>
-        <div class="card reveal" style="text-align:center;">
-          <div style="font-size:2.5rem;margin-bottom:var(--space-md);">🔍</div>
-          <h4>Forensics</h4>
-          <p class="card-desc">Steganografiya, binary tahlil mashqlari</p>
-          <span class="tag tag-purple">3 mashq</span>
-        </div>
-      </div>
-      <div style="text-align:center;margin-top:var(--space-2xl);" class="reveal">
-        <a href="ctf.html" class="btn btn-secondary">🚩 Barcha mashqlarni ko'rish →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Online Compiler Preview -->
-  <section class="section" style="background:var(--bg-secondary);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);align-items:center;">
-        <div class="reveal">
-          <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>💻</span> Online muhit</div>
-          <h2 style="margin-bottom:var(--space-md);">Brauzerda <span class="text-gradient">kod yozing</span></h2>
-          <p style="font-size:1.05rem;">Hech narsa o'rnatmasdan, to'g'ridan-to'g'ri saytda Python kodi yozing va natijani ko'ring. Yangi boshlovchilar uchun ideal!</p>
-          <div style="margin-top:var(--space-xl);display:flex;gap:var(--space-md);flex-wrap:wrap;">
-            <a href="compiler.html" class="btn btn-primary">💻 Kod yozishni boshlash</a>
-            <a href="courses.html" class="btn btn-ghost">📚 Python kursi</a>
-          </div>
-        </div>
-        <div class="reveal" style="background:var(--bg-primary);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:var(--space-lg);">
-          <div style="display:flex;gap:6px;margin-bottom:var(--space-md);"><span style="width:10px;height:10px;border-radius:50%;background:#ff5f57;"></span><span style="width:10px;height:10px;border-radius:50%;background:#ffbd2e;"></span><span style="width:10px;height:10px;border-radius:50%;background:#28c840;"></span></div>
-          <pre style="font-family:var(--font-mono);font-size:0.85rem;color:var(--accent-green);line-height:1.8;margin:0;"><code><span style="color:var(--accent-blue);">def</span> <span style="color:var(--accent-green);">salom</span>(ism):
-    <span style="color:var(--accent-blue);">return</span> <span style="color:#ffd700;">f"Salom, {ism}! 👋"</span>
-
-natija = salom(<span style="color:#ffd700;">"Hacker"</span>)
-<span style="color:var(--accent-blue);">print</span>(natija)
-
-<span style="color:var(--text-tertiary);"># Natija: Salom, Hacker! 👋</span></code></pre>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Telegram Bot + Leaderboard Section -->
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-2" style="gap:var(--space-2xl);">
-        <!-- Telegram Bot -->
-        <div class="card reveal" style="padding:var(--space-2xl);background:linear-gradient(135deg,rgba(0,136,204,0.08),rgba(0,255,136,0.03));border-color:rgba(0,136,204,0.2);">
-          <div style="font-size:3rem;margin-bottom:var(--space-md);">🤖</div>
-          <h3 style="margin-bottom:var(--space-sm);">Telegram Bot</h3>
-          <p class="card-desc">@HunterEdu_Bot orqali yangiliklar oling, tezkor testlar ishlang va bildirishnomalarni kuzating.</p>
-          <ul style="margin-bottom:var(--space-lg);">
-            <li style="color:var(--text-secondary);padding:4px 0;">📢 Yangi darslar haqida xabar</li>
-            <li style="color:var(--text-secondary);padding:4px 0;">📝 Telegram'da tezkor testlar</li>
-            <li style="color:var(--text-secondary);padding:4px 0;">💬 Forum bildirnomalari</li>
-            <li style="color:var(--text-secondary);padding:4px 0;">🏆 Reyting yangilanishlari</li>
-          </ul>
-          <a href="https://t.me/HunterProjects_uz" class="btn btn-primary btn-sm" target="_blank">📱 Botni ochish</a>
-        </div>
-        <!-- Leaderboard Preview -->
-        <div class="card reveal" style="padding:var(--space-2xl);">
-          <div style="font-size:3rem;margin-bottom:var(--space-md);">🏆</div>
-          <h3 style="margin-bottom:var(--space-sm);">Peshqadamlar doskasi</h3>
-          <p class="card-desc">XP yig'ing, darajangizni oshiring, yutuqlar oling va sertifikat qo'lga kiriting!</p>
-          <div style="margin-top:var(--space-md);">
-            <div style="display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) 0;border-bottom:1px solid var(--border-color);">
-              <span style="font-size:1.2rem;">👑</span>
-              <div class="avatar" style="width:32px;height:32px;font-size:0.7rem;">S</div>
-              <span style="font-weight:600;flex:1;">Sardor_X</span>
-              <span style="font-family:var(--font-mono);color:var(--accent-green);font-size:0.85rem;">4,250 XP</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) 0;border-bottom:1px solid var(--border-color);">
-              <span style="font-size:1.2rem;">🥈</span>
-              <div class="avatar" style="width:32px;height:32px;font-size:0.7rem;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));">N</div>
-              <span style="font-weight:600;flex:1;">CyberNodira</span>
-              <span style="font-family:var(--font-mono);color:var(--accent-blue);font-size:0.85rem;">3,800 XP</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) 0;">
-              <span style="font-size:1.2rem;">🥉</span>
-              <div class="avatar" style="width:32px;height:32px;font-size:0.7rem;background:linear-gradient(135deg,var(--accent-purple),var(--accent-green));">A</div>
-              <span style="font-weight:600;flex:1;">Akbar_Dev</span>
-              <span style="font-family:var(--font-mono);color:var(--accent-purple);font-size:0.85rem;">3,200 XP</span>
-            </div>
-          </div>
-          <a href="leaderboard.html" class="btn btn-secondary btn-sm" style="width:100%;margin-top:var(--space-lg);">To'liq reytingni ko'rish →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NEW: Tools Showcase -->
-  <section class="section">
-    <div class="container">
-      <div class="reveal" style="text-align:center;margin-bottom:var(--space-2xl);">
-        <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>🔧</span> Onlayn Asboblar</div>
-        <h2>Foydali <span class="text-gradient">Asboblar</span></h2>
-        <p>Hech narsa o'rnatmasdan — to'g'ridan-to'g'ri brauzerda ishlating</p>
-      </div>
-      <div class="grid grid-4 reveal" style="gap:var(--space-md);">
-        <a href="tools.html" class="card" style="padding:var(--space-xl);text-align:center;text-decoration:none;transition:all .3s;">
-          <div style="font-size:2rem;margin-bottom:var(--space-sm);">#️⃣</div>
-          <h4 style="font-size:0.9rem;">Hash Generator</h4>
-          <p style="font-size:0.75rem;color:var(--text-tertiary);margin-top:4px;">SHA-256, SHA-1</p>
-        </a>
-        <a href="tools.html" class="card" style="padding:var(--space-xl);text-align:center;text-decoration:none;transition:all .3s;">
-          <div style="font-size:2rem;margin-bottom:var(--space-sm);">🔐</div>
-          <h4 style="font-size:0.9rem;">Parol tekshiruv</h4>
-          <p style="font-size:0.75rem;color:var(--text-tertiary);margin-top:4px;">Kuchlilikni baholash</p>
-        </a>
-        <a href="tools.html" class="card" style="padding:var(--space-xl);text-align:center;text-decoration:none;transition:all .3s;">
-          <div style="font-size:2rem;margin-bottom:var(--space-sm);">🔄</div>
-          <h4 style="font-size:0.9rem;">Base64</h4>
-          <p style="font-size:0.75rem;color:var(--text-tertiary);margin-top:4px;">Encode / Decode</p>
-        </a>
-        <a href="tools.html" class="card" style="padding:var(--space-xl);text-align:center;text-decoration:none;transition:all .3s;">
-          <div style="font-size:2rem;margin-bottom:var(--space-sm);">🔢</div>
-          <h4 style="font-size:0.9rem;">Sanoq konvertor</h4>
-          <p style="font-size:0.75rem;color:var(--text-tertiary);margin-top:4px;">Bin/Hex/Oct/Dec</p>
-        </a>
-      </div>
-      <div style="text-align:center;margin-top:var(--space-xl);">
-        <a href="tools.html" class="btn btn-secondary">Barcha 8 ta asbobni ko'rish →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- NEW: Games Showcase -->
-  <section class="section" style="background:linear-gradient(135deg,rgba(139,92,246,0.03),rgba(255,107,157,0.03));">
-    <div class="container">
-      <div class="reveal" style="text-align:center;margin-bottom:var(--space-2xl);">
-        <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>🎮</span> Interaktiv O'yinlar</div>
-        <h2>O'yin orqali <span class="text-gradient">o'rganing</span></h2>
-        <p>Kiberxavfsizlik ko'nikmalarini qiziqarli mini-o'yinlar bilan oshiring</p>
-      </div>
-      <div class="grid grid-4 reveal" style="gap:var(--space-md);">
-        <a href="games.html" class="card" style="padding:var(--space-xl);text-align:center;text-decoration:none;transition:all .3s;">
-          <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">⌨️</div>
-          <h4 style="font-size:0.9rem;">Hacker Typing</h4>
-          <p style="font-size:0.75rem;color:var(--text-tertiary);margin-top:4px;">Tez yozish mashqi</p>
-        </a>
-        <a href="games.html" class="card" style="padding:var(--space-xl);text-align:center;text-decoration:none;transition:all .3s;">
-          <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">🎣</div>
-          <h4 style="font-size:0.9rem;">Phishing Detector</h4>
-          <p style="font-size:0.75rem;color:var(--text-tertiary);margin-top:4px;">Soxta saytlarni top</p>
-        </a>
-        <a href="games.html" class="card" style="padding:var(--space-xl);text-align:center;text-decoration:none;transition:all .3s;">
-          <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">🗺️</div>
-          <h4 style="font-size:0.9rem;">Cyber Attack Map</h4>
-          <p style="font-size:0.75rem;color:var(--text-tertiary);margin-top:4px;">Global hujumlar</p>
-        </a>
-        <a href="games.html" class="card" style="padding:var(--space-xl);text-align:center;text-decoration:none;transition:all .3s;">
-          <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">🔢</div>
-          <h4 style="font-size:0.9rem;">Binary Challenge</h4>
-          <p style="font-size:0.75rem;color:var(--text-tertiary);margin-top:4px;">Ikkilik tizim o'yini</p>
-        </a>
-      </div>
-      <div style="text-align:center;margin-top:var(--space-xl);">
-        <a href="games.html" class="btn btn-primary">🎮 Barcha 8 ta o'yinni ko'rish</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================
-       DEVACADEMY — TO'LIQ BO'LIMLAR (bitta sahifada)
-       ================================================================ -->
-
+  <meta name="description" content="HunterEdu.uz — O'zbekistondagi eng yirik kiberxavfsizlik va zamonaviy IT ta'lim portali.">
+  <title>HunterEdu.uz — Platformaga Kirish</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    // Saqlangan temani darhol qo'llash (flash yo'q)
+    if (localStorage.getItem('hunteredu_theme') === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  </script>
   <style>
-    /* DevAcademy inline styles */
-    .da-gradient-text{background:linear-gradient(135deg,#818cf8,#c084fc,#f472b6,#fb7185);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-    .da-tag{display:inline-flex;padding:6px 18px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);border-radius:var(--radius-full);font-size:.78rem;font-weight:700;color:#a5b4fc;letter-spacing:.8px;margin-bottom:var(--space-md);}
-    .da-section-header{text-align:center;margin-bottom:var(--space-2xl);}
-    .da-section-title{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:900;letter-spacing:-.04em;margin-bottom:var(--space-sm);}
-    .da-section-subtitle{font-size:.95rem;color:#7c8db5;}
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #020617;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
 
-    /* Tech Scroll */
-    .da-tech-scroll{padding:var(--space-xl) 0;background:rgba(6,10,18,.8);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);overflow:hidden;}
-    .da-tech-title{text-align:center;font-size:.72rem;font-weight:600;color:#3d4f72;letter-spacing:2px;text-transform:uppercase;margin-bottom:var(--space-md);}
-    .da-tech-track{display:flex;animation:daScroll 40s linear infinite;width:max-content;}
-    .da-tech-track:hover{animation-play-state:paused;}
-    @keyframes daScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-    .da-tech-chip{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius-full);margin-right:10px;color:#7c8db5;font-size:.88rem;font-weight:600;white-space:nowrap;transition:all .3s;}
-    .da-tech-chip:hover{background:rgba(99,102,241,.1);border-color:rgba(99,102,241,.2);color:#a5b4fc;}
+    /* Animated background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(0,255,65,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,65,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-    /* Filters */
-    .da-filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:var(--space-2xl);}
-    .da-filter-btn{padding:10px 20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-full);color:#7c8db5;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .25s;font-family:var(--font-main);}
-    .da-filter-btn.active,.da-filter-btn:hover{background:#6366f1;border-color:#6366f1;color:#fff;}
+    /* Glowing orb effects */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,255,65,0.06) 0%, transparent 70%);
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+    }
 
-    /* Course Cards Grid */
-    .da-courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:var(--space-lg);}
-    .da-course-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:18px;overflow:hidden;transition:all .3s ease;}
-    .da-course-card:hover{border-color:rgba(99,102,241,.3);transform:translateY(-4px);box-shadow:0 16px 40px rgba(99,102,241,.1);}
-    .da-course-gradient{height:90px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;position:relative;}
-    .da-course-badge{position:absolute;top:10px;left:10px;padding:4px 12px;background:rgba(0,0,0,.5);border-radius:var(--radius-full);font-size:.75rem;font-weight:700;color:#fff;backdrop-filter:blur(4px);}
-    .da-course-body{padding:var(--space-lg);}
-    .da-course-meta{display:flex;align-items:center;gap:10px;margin-bottom:var(--space-sm);}
-    .da-level-badge{padding:4px 12px;border-radius:var(--radius-full);font-size:.75rem;font-weight:600;}
-    .da-level-beginner{background:rgba(16,185,129,.15);color:#10b981;}
-    .da-level-intermediate{background:rgba(245,158,11,.15);color:#f59e0b;}
-    .da-level-advanced{background:rgba(239,68,68,.15);color:#ef4444;}
-    .da-course-lessons{font-size:.82rem;color:#7c8db5;}
-    .da-course-title{font-size:1.15rem;font-weight:800;color:var(--text-primary);margin-bottom:6px;}
-    .da-course-desc{font-size:.88rem;color:#7c8db5;line-height:1.6;margin-bottom:var(--space-sm);}
-    .da-course-uses{background:rgba(255,255,255,.02);border-radius:10px;padding:10px;margin-bottom:var(--space-sm);}
-    .da-course-uses-title{font-size:.82rem;font-weight:700;color:var(--text-primary);margin-bottom:4px;}
-    .da-course-uses-text{font-size:.82rem;color:#7c8db5;line-height:1.5;}
-    .da-progress-bar{height:4px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;margin-bottom:6px;}
-    .da-progress-fill{height:100%;background:#6366f1;border-radius:4px;transition:width 1s ease;}
-    .da-progress-label{font-size:.75rem;color:#3d4f72;margin-bottom:var(--space-sm);}
-    .da-course-footer{display:flex;align-items:center;justify-content:space-between;}
-    .da-course-rating{display:flex;align-items:center;gap:4px;font-size:.88rem;}
-    .da-course-rating-num{font-weight:800;color:var(--text-primary);}
-    .da-course-rating-count{font-size:.82rem;color:#7c8db5;}
-    .da-course-start-btn{padding:7px 16px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:var(--radius-full);color:#fff;font-size:.82rem;font-weight:700;text-decoration:none;transition:all .3s;}
-    .da-course-start-btn:hover{box-shadow:0 4px 16px rgba(99,102,241,.4);color:#fff;}
+    .gateway-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1200px;
+      padding: 40px 20px;
+    }
 
-    /* Steps */
-    .da-steps{max-width:700px;margin:0 auto;}
-    .da-step{display:flex;gap:var(--space-md);align-items:flex-start;}
-    .da-step-timeline{display:flex;flex-direction:column;align-items:center;}
-    .da-step-number{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;box-shadow:0 0 20px rgba(99,102,241,.3);flex-shrink:0;}
-    .da-step-line{width:2px;height:60px;background:rgba(99,102,241,.2);}
-    .da-step-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:var(--space-xl);flex:1;margin-bottom:8px;}
-    .da-step-icon{font-size:1.8rem;margin-bottom:10px;}
-    .da-step-title{font-size:1.1rem;font-weight:800;color:var(--text-primary);margin-bottom:8px;}
-    .da-step-desc{font-size:.88rem;color:#7c8db5;line-height:1.6;}
+    /* Header */
+    .gateway-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .gateway-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .gateway-logo .logo-shield {
+      width: 44px;
+      height: 44px;
+      background: #00ff41;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gateway-logo .logo-shield svg {
+      color: #020617;
+    }
+
+    .gateway-logo span {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .gateway-logo span em {
+      font-style: normal;
+      color: #00ff41;
+    }
+
+    .gateway-header h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gateway-header p {
+      font-size: 1.05rem;
+      color: #64748b;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+      .gateway-header h1 { font-size: 1.7rem; }
+    }
+
+    /* Cards */
+    .plan-card {
+      background: linear-gradient(160deg, #0f172a 0%, #0b1222 100%);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 24px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .plan-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(0,255,65,0.3), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,255,65,0.2);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(0,255,65,0.05);
+    }
+
+    .plan-card:hover::before { opacity: 1; }
+
+    /* Popular card */
+    .plan-card.popular {
+      border: 2px solid #00b4ff;
+      box-shadow: 0 0 40px rgba(0,180,255,0.08);
+      background: linear-gradient(160deg, #0c1a2e 0%, #0a1628 100%);
+    }
+
+    .plan-card.popular:hover {
+      border-color: #00b4ff;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 50px rgba(0,180,255,0.12);
+    }
+
+    .plan-card.popular::before {
+      background: linear-gradient(90deg, transparent, rgba(0,180,255,0.5), transparent);
+      opacity: 1;
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: 22px;
+      right: -32px;
+      background: linear-gradient(135deg, #00b4ff, #0077cc);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 5px 40px;
+      transform: rotate(45deg);
+      letter-spacing: 1.5px;
+      box-shadow: 0 2px 10px rgba(0,180,255,0.3);
+    }
+
+    .plan-icon {
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+    }
+
+    .plan-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .plan-desc {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-bottom: 24px;
+      line-height: 1.5;
+      min-height: 42px;
+    }
+
+    .plan-price {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: #00ff41;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      text-shadow: 0 0 30px rgba(0,255,65,0.2);
+    }
+
+    .plan-price .currency {
+      font-size: 0.9rem;
+      color: #475569;
+      font-weight: 500;
+    }
 
     /* Features */
-    .da-features-grid{display:grid;gap:var(--space-sm);}
-    .da-feature-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:var(--space-xl);transition:all .3s ease;}
-    .da-feature-card:hover{border-color:rgba(99,102,241,.25);transform:translateY(-2px);}
-    .da-feature-card.large{padding:var(--space-2xl);}
-    .da-feature-icon{font-size:2.2rem;margin-bottom:var(--space-md);}
-    .da-feature-card.large .da-feature-icon{font-size:2.8rem;}
-    .da-feature-title{font-size:1.05rem;font-weight:800;color:var(--text-primary);margin-bottom:6px;}
-    .da-feature-card.large .da-feature-title{font-size:1.3rem;}
-    .da-feature-desc{font-size:.85rem;color:#7c8db5;line-height:1.6;}
-    .da-feature-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--space-sm);}
-    .da-feature-tag{padding:5px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-full);font-size:.75rem;color:#7c8db5;font-weight:600;}
-    .da-features-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm);}
-
-    /* Roadmap */
-    .da-roadmap{max-width:700px;margin:0 auto;}
-    .da-phase{display:flex;gap:14px;align-items:flex-start;}
-    .da-phase-timeline{display:flex;flex-direction:column;align-items:center;}
-    .da-phase-num{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;color:#fff;box-shadow:0 0 18px rgba(99,102,241,.35);flex-shrink:0;}
-    .da-phase-line{width:2px;height:30px;background:rgba(99,102,241,.2);}
-    .da-phase-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px;flex:1;margin-bottom:4px;}
-    .da-phase-label{font-size:.75rem;font-weight:600;color:rgba(99,102,241,.8);margin-bottom:8px;}
-    .da-phase-title{font-size:1.1rem;font-weight:800;color:var(--text-primary);margin-bottom:6px;}
-    .da-phase-desc{font-size:.88rem;color:#7c8db5;line-height:1.5;margin-bottom:var(--space-sm);}
-    .da-phase-tags{display:flex;flex-wrap:wrap;gap:6px;}
-    .da-phase-tag{padding:5px 12px;border-radius:var(--radius-full);font-size:.75rem;font-weight:600;}
-
-    /* Testimonials */
-    .da-testimonials-grid{display:grid;gap:var(--space-md);max-width:700px;margin:0 auto;}
-    .da-testimonial-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:var(--space-xl);transition:all .3s;}
-    .da-testimonial-card.featured{background:rgba(99,102,241,.06);border-color:rgba(99,102,241,.2);}
-    .da-testimonial-card:hover{border-color:rgba(99,102,241,.3);transform:translateY(-2px);}
-    .da-testimonial-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--space-sm);}
-    .da-testimonial-quote{font-size:2.5rem;font-weight:900;line-height:.8;background:linear-gradient(135deg,#a5b4fc,#c084fc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-    .da-testimonial-text{font-size:.95rem;color:var(--text-primary);line-height:1.7;margin-bottom:var(--space-lg);}
-    .da-testimonial-author{display:flex;align-items:center;gap:var(--space-sm);}
-    .da-testimonial-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:#fff;flex-shrink:0;}
-    .da-testimonial-name{font-weight:700;font-size:.95rem;color:var(--text-primary);}
-    .da-testimonial-role{font-size:.82rem;color:#7c8db5;}
-    .da-testimonial-result{padding:6px 14px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);border-radius:var(--radius-full);font-size:.82rem;font-weight:700;color:#10b981;margin-left:auto;}
-
-    /* CTA Banner */
-    .da-cta-banner{background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(236,72,153,.1));border:1px solid rgba(99,102,241,.2);border-radius:var(--radius-xl);padding:var(--space-3xl);text-align:center;box-shadow:0 0 60px rgba(99,102,241,.08);max-width:700px;margin:var(--space-2xl) auto 0;}
-    .da-cta-title{font-size:clamp(1.4rem,3vw,1.6rem);font-weight:900;color:var(--text-primary);margin-bottom:var(--space-sm);}
-    .da-cta-subtitle{font-size:.95rem;color:#7c8db5;margin-bottom:var(--space-xl);}
-    .da-btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:linear-gradient(135deg,#6366f1,#8b5cf6,#ec4899);border-radius:var(--radius-full);color:#fff;font-weight:700;font-size:.95rem;box-shadow:0 8px 32px rgba(99,102,241,.4);transition:all .3s ease;text-decoration:none;border:none;cursor:pointer;}
-    .da-btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(99,102,241,.5);color:#fff;}
-
-    /* Contact */
-    .da-contact-cards{display:grid;gap:10px;max-width:600px;margin:0 auto var(--space-2xl);}
-    .da-contact-item{display:flex;align-items:center;gap:14px;padding:var(--space-md);border-radius:14px;text-decoration:none;transition:all .3s;}
-    .da-contact-item:hover{transform:translateX(4px);}
-    .da-contact-label{font-weight:700;font-size:.95rem;color:var(--text-primary);}
-    .da-contact-value{font-size:.82rem;color:#7c8db5;}
-    .da-form-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:var(--space-2xl);max-width:600px;margin:0 auto;box-shadow:0 0 40px rgba(99,102,241,.04);}
-    .da-form-title{font-size:1.3rem;font-weight:800;color:var(--text-primary);margin-bottom:4px;}
-    .da-form-subtitle{font-size:.88rem;color:#7c8db5;margin-bottom:var(--space-xl);}
-    .da-form-label{display:block;font-size:.88rem;font-weight:600;color:#7c8db5;margin-bottom:8px;}
-    .da-input-wrapper{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:0 14px;margin-bottom:var(--space-md);transition:border-color .3s;}
-    .da-input-wrapper:focus-within{border-color:rgba(99,102,241,.4);}
-    .da-input-wrapper input,.da-input-wrapper select{flex:1;background:transparent;border:none;color:var(--text-primary);font-family:var(--font-main);font-size:.95rem;padding:14px 0;outline:none;}
-    .da-input-wrapper select{cursor:pointer;}
-    .da-input-wrapper select option{background:#0a1020;color:var(--text-primary);}
-    .da-input-wrapper input::placeholder{color:#3d4f72;}
-    .da-submit-btn{width:100%;padding:16px;background:linear-gradient(135deg,#6366f1,#8b5cf6,#ec4899);border:none;border-radius:14px;color:#fff;font-family:var(--font-main);font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(99,102,241,.35);transition:all .3s;margin-bottom:var(--space-sm);}
-    .da-submit-btn:hover{box-shadow:0 12px 32px rgba(99,102,241,.5);transform:translateY(-1px);}
-    .da-submit-btn:disabled{opacity:.6;cursor:not-allowed;}
-    .da-form-trust{font-size:.75rem;color:#3d4f72;text-align:center;}
-
-    @media(max-width:768px){
-      .da-courses-grid{grid-template-columns:1fr;}
-      .da-features-row{grid-template-columns:1fr;}
+    .plan-features {
+      flex: 1;
+      margin-bottom: 28px;
     }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+
+    .feature .check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .feature .check.yes {
+      background: rgba(0,255,65,0.1);
+      color: #00ff41;
+      border: 1px solid rgba(0,255,65,0.2);
+    }
+
+    .feature .check.no {
+      background: rgba(239,68,68,0.08);
+      color: #ef4444;
+      border: 1px solid rgba(239,68,68,0.15);
+    }
+
+    /* Buttons */
+    .plan-btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      border-radius: 14px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .plan-btn-free {
+      background: transparent;
+      border: 1.5px solid rgba(0,255,65,0.4);
+      color: #00ff41;
+    }
+
+    .plan-btn-free:hover {
+      background: rgba(0,255,65,0.08);
+      border-color: #00ff41;
+      box-shadow: 0 0 20px rgba(0,255,65,0.15);
+      transform: translateY(-2px);
+    }
+
+    .plan-btn-pro {
+      background: linear-gradient(135deg, #00ff41, #00cc33);
+      color: #020617;
+      box-shadow: 0 4px 15px rgba(0,255,65,0.25);
+    }
+
+    .plan-btn-pro:hover {
+      box-shadow: 0 6px 25px rgba(0,255,65,0.4);
+      transform: translateY(-2px);
+    }
+
+    .plan-btn-vip {
+      background: transparent;
+      border: 1.5px solid rgba(255,215,0,0.4);
+      color: #ffd700;
+    }
+
+    .plan-btn-vip:hover {
+      background: rgba(255,215,0,0.08);
+      border-color: #ffd700;
+      box-shadow: 0 0 20px rgba(255,215,0,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Guarantee */
+    .guarantee {
+      text-align: center;
+      margin-top: 40px;
+      padding: 16px;
+      border: 1px solid rgba(0,255,65,0.08);
+      border-radius: 16px;
+      background: rgba(0,255,65,0.02);
+    }
+
+    .guarantee p {
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    .guarantee p span {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 100;
+      animation: fadeUp 0.6s ease 0.5s forwards;
+      opacity: 0;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.3);
+      transform: scale(1.1);
+    }
+
+    /* ═══ LIGHT THEME ═══ */
+    [data-theme="light"] body {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    [data-theme="light"] body::before {
+      background-image: 
+        linear-gradient(rgba(5,150,105,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(5,150,105,0.04) 1px, transparent 1px);
+    }
+
+    [data-theme="light"] body::after {
+      background: radial-gradient(circle, rgba(5,150,105,0.06) 0%, transparent 70%);
+    }
+
+    [data-theme="light"] .gateway-header h1 {
+      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    [data-theme="light"] .gateway-header p { color: #64748b; }
+
+    [data-theme="light"] .gateway-logo span { color: #0f172a; }
+    [data-theme="light"] .gateway-logo span em { color: #059669; }
+    [data-theme="light"] .gateway-logo .logo-shield { background: #059669; }
+
+    [data-theme="light"] .plan-card {
+      background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+      border-color: #e2e8f0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    [data-theme="light"] .plan-card:hover {
+      border-color: #059669;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+
+    [data-theme="light"] .plan-card.popular {
+      border-color: #0284c7;
+      box-shadow: 0 4px 20px rgba(2,132,199,0.1);
+    }
+
+    [data-theme="light"] .popular-badge { background: linear-gradient(135deg, #0284c7, #0369a1); }
+
+    [data-theme="light"] .plan-name { color: #0f172a; }
+    [data-theme="light"] .plan-desc { color: #64748b; }
+    [data-theme="light"] .plan-price { color: #059669; text-shadow: none; }
+    [data-theme="light"] .plan-price .currency { color: #94a3b8; }
+    [data-theme="light"] .feature { color: #475569; }
+    [data-theme="light"] .check.yes { background: rgba(5,150,105,0.1); color: #059669; border-color: rgba(5,150,105,0.2); }
+    [data-theme="light"] .check.no { background: rgba(239,68,68,0.06); color: #ef4444; border-color: rgba(239,68,68,0.1); }
+
+    [data-theme="light"] .plan-btn-free { border-color: #059669; color: #059669; }
+    [data-theme="light"] .plan-btn-free:hover { background: rgba(5,150,105,0.06); box-shadow: 0 0 15px rgba(5,150,105,0.1); }
+    [data-theme="light"] .plan-btn-pro { background: linear-gradient(135deg, #059669, #0284c7); color: #fff; box-shadow: 0 4px 15px rgba(5,150,105,0.2); }
+    [data-theme="light"] .plan-btn-pro:hover { box-shadow: 0 6px 25px rgba(5,150,105,0.3); }
+    [data-theme="light"] .plan-btn-vip { border-color: #b45309; color: #b45309; }
+    [data-theme="light"] .plan-btn-vip:hover { background: rgba(180,83,9,0.06); box-shadow: 0 0 15px rgba(180,83,9,0.1); }
+
+    [data-theme="light"] .guarantee { border-color: rgba(5,150,105,0.1); background: rgba(5,150,105,0.03); }
+    [data-theme="light"] .guarantee p { color: #64748b; }
+    [data-theme="light"] .guarantee p span { color: #0f172a; }
+
+    [data-theme="light"] .theme-toggle { border-color: rgba(0,0,0,0.1); background: rgba(0,0,0,0.04); }
+    [data-theme="light"] .theme-toggle:hover { background: rgba(0,0,0,0.08); border-color: rgba(0,0,0,0.2); }
+
+    /* Fade-in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gateway-header { animation: fadeUp 0.6s ease forwards; }
+    .plan-card:nth-child(1) { animation: fadeUp 0.6s ease 0.1s forwards; opacity: 0; }
+    .plan-card:nth-child(2) { animation: fadeUp 0.6s ease 0.2s forwards; opacity: 0; }
+    .plan-card:nth-child(3) { animation: fadeUp 0.6s ease 0.3s forwards; opacity: 0; }
+    .guarantee { animation: fadeUp 0.6s ease 0.4s forwards; opacity: 0; }
   </style>
+</head>
+<body>
 
-  <!-- === DEVACADEMY HEADER === -->
-  <section class="section" id="devacademy-section" style="background:linear-gradient(135deg,rgba(99,102,241,.06),rgba(236,72,153,.03));padding:var(--space-3xl) 0;">
-    <div class="container" style="text-align:center;">
-      <div class="reveal">
-        <div class="da-tag">🎓 Dasturlash Akademiyasi</div>
-        <h2 style="font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:-.04em;">Dev<span class="da-gradient-text">Academy</span>.uz</h2>
-        <p style="max-width:550px;margin:var(--space-md) auto 0;font-size:1.05rem;">O'zbek tilida professional IT ta'lim platformasi — noldan professional darajaga</p>
+  <!-- Oq / Qora rejim tugmasi -->
+  <button class="theme-toggle" id="theme-toggle" aria-label="Oq/Qora rejim"></button>
+
+  <div class="gateway-container">
+    <!-- Header -->
+    <div class="gateway-header">
+      <div class="gateway-logo">
+        <div class="logo-shield">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <span>Hunter<em>Edu</em></span>
       </div>
+      <h1>Kiberxavfsizlik karyerangizni boshlang</h1>
+      <p>Platformaga kirish uchun o'zingizga mos rejani tanlang</p>
     </div>
-  </section>
 
-  <!-- === TECH SCROLL === -->
-  <div class="da-tech-scroll">
-    <div class="da-tech-title">O'RGATILADIGAN TEXNOLOGIYALAR</div>
-    <div style="overflow:hidden;">
-      <div class="da-tech-track" id="da-tech-track"></div>
+    <!-- 3 ta Pricing Card -->
+    <div class="pricing-grid">
+
+      <!-- ═══ BOSHLANG'ICH (Bepul) ═══ -->
+      <div class="plan-card">
+        <div class="plan-icon">🌱</div>
+        <div class="plan-name">Boshlang'ich</div>
+        <div class="plan-desc">IT olamiga ilk qadamlarni qo'yish uchun asosiy baza.</div>
+        <div class="plan-price">0 <span class="currency">UZS / oy</span></div>
+        <div class="plan-features">
+          <div class="feature"><div class="check yes">✓</div> Barcha bepul video darsliklar</div>
+          <div class="feature"><div class="check yes">✓</div> O'quv Yo'l Xaritasi (Roadmap)</div>
+          <div class="feature"><div class="check yes">✓</div> IT Viktorinalarda qatnashish</div>
+          <div class="feature"><div class="check yes">✓</div> Cheksiz CTF va mashqlar</div>
+          <div class="feature"><div class="check yes">✓</div> Forum va hamjamiyat</div>
+          <div class="feature"><div class="check no">✗</div> Premium kurslar (15 ta)</div>
+          <div class="feature"><div class="check no">✗</div> Virtual Hacking Lab</div>
+          <div class="feature"><div class="check no">✗</div> Mentor bilan 1:1 aloqa</div>
+        </div>
+        <button class="plan-btn plan-btn-free" onclick="grantFreeAccess()">Hoziroq boshlash</button>
+      </div>
+
+      <!-- ═══ INTENSIV PRO ═══ -->
+      <div class="plan-card popular">
+        <div class="popular-badge">Eng xaridorgir</div>
+        <div class="plan-icon">🚀</div>
+        <div class="plan-name">Intensiv PRO</div>
+        <div class="plan-desc">Chuqurlashtirilgan bilimlar va amaliy loyihalar bilan Junior darajaga yetish.</div>
+        <div class="plan-price">499,000 <span class="currency">UZS / oy</span></div>
+        <div class="plan-features">
+          <div class="feature"><div class="check yes">✓</div> Bepul paketdagi barcha imkoniyatlar</div>
+          <div class="feature"><div class="check yes">✓</div> 15 ta premium kurs (550+ soat)</div>
+          <div class="feature"><div class="check yes">✓</div> Virtual Hacking Lab (20+ mashina)</div>
+          <div class="feature"><div class="check yes">✓</div> Professional sertifikatlar</div>
+          <div class="feature"><div class="check yes">✓</div> Code Review (AI tekshirish)</div>
+          <div class="feature"><div class="check yes">✓</div> Portfolio Builder va CV generator</div>
+          <div class="feature"><div class="check no">✗</div> 1:1 Mentor (Zoom suhbat)</div>
+          <div class="feature"><div class="check no">✗</div> Ishga joylashish yordami</div>
+        </div>
+        <button onclick="goToCheckout('pro')" class="plan-btn plan-btn-pro">🔐 Xarid qilish</button>
+      </div>
+
+      <!-- ═══ MENTORLIK + ISH ═══ -->
+      <div class="plan-card">
+        <div class="plan-icon">👑</div>
+        <div class="plan-name">Mentorlik + Ish</div>
+        <div class="plan-desc">Sizni ishga joylashishgacha bo'lgan to'liq kafolatlangan yo'l.</div>
+        <div class="plan-price">990,000 <span class="currency">UZS / oy</span></div>
+        <div class="plan-features">
+          <div class="feature"><div class="check yes">✓</div> PRO paketdagi barcha imkoniyatlar</div>
+          <div class="feature"><div class="check yes">✓</div> Haftada 2 marta 1:1 Zoom suhbat</div>
+          <div class="feature"><div class="check yes">✓</div> HR dan Resume/CV yasash yordami</div>
+          <div class="feature"><div class="check yes">✓</div> Mock Interview tayyorlash</div>
+          <div class="feature"><div class="check yes">✓</div> IT kompaniyalarga tavsiyanoma xati</div>
+          <div class="feature"><div class="check yes">✓</div> Ishga joylashish kafolati*</div>
+        </div>
+        <button onclick="goToCheckout('vip')" class="plan-btn plan-btn-vip">👑 Joy band qilish</button>
+      </div>
+
+    </div>
+
+    <!-- Kafolat -->
+    <div class="guarantee">
+      <p>🛡️ <span>30 kunlik pul qaytarish kafolati.</span> Agar xizmatdan qoniqmasangiz, pulingiz 100% qaytariladi.</p>
     </div>
   </div>
 
-  <!-- === DEVACADEMY STATS === -->
-  <section class="section" style="padding:var(--space-2xl) 0;">
-    <div class="container">
-      <div class="grid grid-4 stats-grid reveal">
-        <div class="card stat-card">
-          <div class="stat-number" data-count="5000" data-suffix="+">0</div>
-          <div class="stat-label">O'quvchilar</div>
-        </div>
-        <div class="card stat-card">
-          <div class="stat-number" data-count="50" data-suffix="+">0</div>
-          <div class="stat-label">Kurslar</div>
-        </div>
-        <div class="card stat-card">
-          <div class="stat-number" data-count="200" data-suffix="+">0</div>
-          <div class="stat-label">Darslar</div>
-        </div>
-        <div class="card stat-card">
-          <div class="stat-number" data-count="98" data-suffix="%">0</div>
-          <div class="stat-label">Mamnunlik</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- === DEVACADEMY COURSES (to'liq, filtrlari bilan) === -->
-  <section class="section" id="da-courses">
-    <div class="container">
-      <div class="da-section-header reveal">
-        <div class="da-tag">📚 Kurslar</div>
-        <div class="da-section-title">Ommabop <span class="da-gradient-text">Yo'nalishlar</span></div>
-        <p class="da-section-subtitle">Har bir daraja va maqsad uchun maxsus kurslar</p>
-      </div>
-      <div class="da-filters reveal" id="da-filters">
-        <button class="da-filter-btn active" data-filter="all">Barchasi</button>
-        <button class="da-filter-btn" data-filter="frontend">🌐 Frontend</button>
-        <button class="da-filter-btn" data-filter="backend">⚙️ Backend</button>
-        <button class="da-filter-btn" data-filter="mobile">📱 Mobile</button>
-        <button class="da-filter-btn" data-filter="ai">🤖 AI & Data</button>
-        <button class="da-filter-btn" data-filter="gamedev">🎮 Game Dev</button>
-        <button class="da-filter-btn" data-filter="devops">🐳 DevOps</button>
-      </div>
-      <div class="da-courses-grid reveal" id="da-courses-grid"></div>
-    </div>
-  </section>
-
-  <!-- === 3 QADAMDA PROFESSIONAL === -->
-  <section class="section" id="da-howto">
-    <div class="container">
-      <div class="da-section-header reveal">
-        <div class="da-tag">🚀 Jarayon</div>
-        <div class="da-section-title">3 Qadamda <span class="da-gradient-text">Professional</span></div>
-        <p class="da-section-subtitle">Oddiy va aniq yo'l — noldan ish topishgacha</p>
-      </div>
-      <div class="da-steps reveal">
-        <div class="da-step">
-          <div class="da-step-timeline"><div class="da-step-number">01</div><div class="da-step-line"></div></div>
-          <div class="da-step-card">
-            <div class="da-step-icon">📝</div>
-            <div class="da-step-title">Ro'yxatdan O'ting</div>
-            <div class="da-step-desc">Bepul ro'yxatdan o'ting va o'zingizga mos kursni tanlang. Hech qanday tajriba talab qilinmaydi.</div>
-          </div>
-        </div>
-        <div class="da-step">
-          <div class="da-step-timeline"><div class="da-step-number">02</div><div class="da-step-line"></div></div>
-          <div class="da-step-card">
-            <div class="da-step-icon">💻</div>
-            <div class="da-step-title">O'rganing va Qurang</div>
-            <div class="da-step-desc">Video darslar, amaliy mashqlar va haqiqiy loyihalar orqali o'rganing. Mentor yordamida.</div>
-          </div>
-        </div>
-        <div class="da-step">
-          <div class="da-step-timeline"><div class="da-step-number">03</div></div>
-          <div class="da-step-card">
-            <div class="da-step-icon">🏆</div>
-            <div class="da-step-title">Sertifikat va Ish</div>
-            <div class="da-step-desc">Kursni tugatib sertifikat oling. Portfolio tayyorlang va freelance yoki ish topishni boshlang.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- === AFZALLIKLAR === -->
-  <section class="section" id="da-features" style="background:radial-gradient(ellipse 60% 40% at 50% 30%,rgba(139,92,246,.04),transparent);">
-    <div class="container">
-      <div class="da-section-header reveal">
-        <div class="da-tag">✨ Afzalliklar</div>
-        <div class="da-section-title">Nima uchun <span class="da-gradient-text">DevAcademy.uz?</span></div>
-        <p class="da-section-subtitle">Boshqa platformalardan nimasi bilan farq qiladi</p>
-      </div>
-      <div class="da-features-grid reveal" style="max-width:700px;margin:0 auto;">
-        <div class="da-feature-card large">
-          <div class="da-feature-icon">🎯</div>
-          <div class="da-feature-title">100% Amaliy Loyihalar</div>
-          <div class="da-feature-desc">Har bir kurs haqiqiy loyiha bilan tugaydi. Nazariya emas — amaliyot. Siz portfolio uchun tayyor ishlar ishlaysiz.</div>
-          <div class="da-feature-tags"><span class="da-feature-tag">Portfolio</span><span class="da-feature-tag">Real Projects</span><span class="da-feature-tag">GitHub</span></div>
-        </div>
-        <div class="da-features-row">
-          <div class="da-feature-card"><div class="da-feature-icon">🇺🇿</div><div class="da-feature-title">O'zbek tilida</div><div class="da-feature-desc">Barcha darslar tushunarli o'zbek tilida.</div></div>
-          <div class="da-feature-card"><div class="da-feature-icon">♾️</div><div class="da-feature-title">Umrbod Kirish</div><div class="da-feature-desc">Bir marta to'lang — umrbod foydalaning.</div></div>
-        </div>
-        <div class="da-features-row">
-          <div class="da-feature-card"><div class="da-feature-icon">🏆</div><div class="da-feature-title">Rasmiy Sertifikat</div><div class="da-feature-desc">CV-ga qo'yiladigan sertifikat.</div></div>
-          <div class="da-feature-card"><div class="da-feature-icon">💬</div><div class="da-feature-title">Mentor Yordami</div><div class="da-feature-desc">Telegram guruh + mentor.</div></div>
-        </div>
-        <div class="da-feature-card"><div class="da-feature-icon">📱</div><div class="da-feature-title">Istalgan Qurilma</div><div class="da-feature-desc">Telefon, planshet, kompyuter — istalgan vaqt, istalgan joyda.</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- === YO'L XARITASI === -->
-  <section class="section" id="da-roadmap">
-    <div class="container">
-      <div class="da-section-header reveal">
-        <div class="da-tag">🗺️ Yo'l Xaritasi</div>
-        <div class="da-section-title">Dasturchi Yo'li <span class="da-gradient-text">Bosqichlari</span></div>
-        <p class="da-section-subtitle">Qaerdan boshlashni bilmaysizmi? Mana aniq yo'lingiz</p>
-      </div>
-      <div class="da-roadmap reveal">
-        <div class="da-phase">
-          <div class="da-phase-timeline"><div class="da-phase-num">01</div><div class="da-phase-line"></div></div>
-          <div class="da-phase-card">
-            <div class="da-phase-label">Phase 1 • 1-2 oy</div>
-            <div class="da-phase-title">Asoslar — Web Foundations</div>
-            <div class="da-phase-desc">Veb-dunyo tilini o'rganing. Bu bosqichsiz hech narsa qurib bo'lmaydi.</div>
-            <div class="da-phase-tags">
-              <span class="da-phase-tag" style="background:rgba(227,79,38,.12);border:1px solid rgba(227,79,38,.25);color:#e34f26;">HTML5</span>
-              <span class="da-phase-tag" style="background:rgba(38,77,228,.12);border:1px solid rgba(38,77,228,.25);color:#264de4;">CSS3</span>
-              <span class="da-phase-tag" style="background:rgba(247,223,30,.12);border:1px solid rgba(247,223,30,.25);color:#f7df1e;">JavaScript</span>
-            </div>
-          </div>
-        </div>
-        <div class="da-phase">
-          <div class="da-phase-timeline"><div class="da-phase-num">02</div><div class="da-phase-line"></div></div>
-          <div class="da-phase-card">
-            <div class="da-phase-label">Phase 2 • 2-3 oy</div>
-            <div class="da-phase-title">Framework — React & Backend</div>
-            <div class="da-phase-desc">Haqiqiy ilovalar yarating. Professionallar ishlatadigan vositalarni o'rganing.</div>
-            <div class="da-phase-tags">
-              <span class="da-phase-tag" style="background:rgba(97,218,251,.12);border:1px solid rgba(97,218,251,.25);color:#61dafb;">React.js</span>
-              <span class="da-phase-tag" style="background:rgba(51,153,51,.12);border:1px solid rgba(51,153,51,.25);color:#339933;">Node.js</span>
-              <span class="da-phase-tag" style="background:rgba(255,111,0,.12);border:1px solid rgba(255,111,0,.25);color:#ff6f00;">SQL/DB</span>
-            </div>
-          </div>
-        </div>
-        <div class="da-phase">
-          <div class="da-phase-timeline"><div class="da-phase-num">03</div></div>
-          <div class="da-phase-card">
-            <div class="da-phase-label">Phase 3 • 1-2 oy</div>
-            <div class="da-phase-title">Portfolio va Ish Topish</div>
-            <div class="da-phase-desc">Tayyor loyihalar, CV, GitHub profil. Intervyuga tayyorlanish va birinchi ish.</div>
-            <div class="da-phase-tags">
-              <span class="da-phase-tag" style="background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.25);color:#6366f1;">Portfolio</span>
-              <span class="da-phase-tag" style="background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);color:#8b5cf6;">GitHub</span>
-              <span class="da-phase-tag" style="background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.25);color:#ec4899;">Freelance</span>
-              <span class="da-phase-tag" style="background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.25);color:#06b6d4;">Intervyu</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- === O'QUVCHILAR FIKRLARI === -->
-  <section class="section" id="da-testimonials" style="background:radial-gradient(ellipse 50% 40% at 50% 60%,rgba(236,72,153,.03),transparent);">
-    <div class="container">
-      <div class="da-section-header reveal">
-        <div class="da-tag">💬 Muvaffaqiyatlar</div>
-        <div class="da-section-title">O'quvchilarimiz <span class="da-gradient-text">Nima Deydi?</span></div>
-        <p class="da-section-subtitle">Haqiqiy natijalar, haqiqiy odamlar</p>
-      </div>
-      <div class="da-testimonials-grid reveal">
-        <div class="da-testimonial-card featured">
-          <div class="da-testimonial-header"><span class="da-testimonial-quote">"</span><span>⭐⭐⭐⭐⭐</span></div>
-          <div class="da-testimonial-text">DevAcademy.uz orqali 4 oy ichida JavaScript o'rgandim. Hozir freelance orqali oyiga $500-800 ishlayapman. Hayotim o'zgardi desam mubolag'a emas!</div>
-          <div class="da-testimonial-author">
-            <div class="da-testimonial-avatar" style="background:linear-gradient(135deg,#f97316,#ef4444);">A</div>
-            <div><div class="da-testimonial-name">Alisher T.</div><div class="da-testimonial-role">Frontend Developer — Toshkent</div></div>
-            <span class="da-testimonial-result">💰 $500+/oy</span>
-          </div>
-        </div>
-        <div class="da-testimonial-card">
-          <div class="da-testimonial-header"><span class="da-testimonial-quote">"</span><span>⭐⭐⭐⭐⭐</span></div>
-          <div class="da-testimonial-text">O'zbek tilida shunday sifatli kurs topishni kutmagan edim. Python kursini tugatdim, endi AI loyihalar ustida ishlamoqdaman. Juda minnatdorman!</div>
-          <div class="da-testimonial-author">
-            <div class="da-testimonial-avatar" style="background:linear-gradient(135deg,#8b5cf6,#6366f1);">M</div>
-            <div><div class="da-testimonial-name">Malika R.</div><div class="da-testimonial-role">Python Developer — Samarqand</div></div>
-          </div>
-        </div>
-        <div class="da-testimonial-card">
-          <div class="da-testimonial-header"><span class="da-testimonial-quote">"</span><span>⭐⭐⭐⭐⭐</span></div>
-          <div class="da-testimonial-text">React kursidan keyin birinchi ish joyimni topdim. Sertifikat intervyuda juda yaxshi ta'sir qoldirdi. Yangi komandama DevAcademy.uz ni tavsiya qildim!</div>
-          <div class="da-testimonial-author">
-            <div class="da-testimonial-avatar" style="background:linear-gradient(135deg,#10b981,#06b6d4);">J</div>
-            <div><div class="da-testimonial-name">Jasur K.</div><div class="da-testimonial-role">React Developer — Buxoro</div></div>
-          </div>
-        </div>
-      </div>
-      <div class="da-cta-banner reveal">
-        <div class="da-cta-title">Siz ham Muvaffaqiyat Sari Qadamlang! 🚀</div>
-        <div class="da-cta-subtitle">Bugun ro'yxatdan o'ting — kelajakni o'zgartirishni boshlang</div>
-        <a href="#da-contact" class="da-btn-primary">Bepul Ro'yxatdan O'tish →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- === ALOQA VA RO'YXATDAN O'TISH === -->
-  <section class="section" id="da-contact">
-    <div class="container">
-      <div class="da-section-header reveal">
-        <div class="da-tag">📬 Aloqa</div>
-        <div class="da-section-title">Bugun <span class="da-gradient-text">Boshlang!</span></div>
-        <p class="da-section-subtitle">Savolingiz bormi yoki ro'yxatdan o'tmoqchimisiz?<br>Biz bilan bog'laning!</p>
-      </div>
-      <div class="da-contact-cards reveal">
-        <a href="https://t.me/HunterProjects_uz" target="_blank" class="da-contact-item" style="background:rgba(42,171,238,.06);border:1px solid rgba(42,171,238,.15);">
-          <span style="font-size:1.5rem">✈️</span>
-          <div><div class="da-contact-label">Telegram</div><div class="da-contact-value">@HunterProjects_uz</div></div>
-          <span style="margin-left:auto;font-size:1.1rem;font-weight:700;color:#2aabee;">→</span>
-        </a>
-        <a href="mailto:diyorbekmoydinov80@gmail.com" class="da-contact-item" style="background:rgba(234,67,53,.06);border:1px solid rgba(234,67,53,.15);">
-          <span style="font-size:1.5rem">📧</span>
-          <div><div class="da-contact-label">Gmail</div><div class="da-contact-value">diyorbekmoydinov80@gmail.com</div></div>
-          <span style="margin-left:auto;font-size:1.1rem;font-weight:700;color:#ea4335;">→</span>
-        </a>
-        <a href="https://instagram.com/diyorbek__02__04" target="_blank" class="da-contact-item" style="background:rgba(228,64,95,.06);border:1px solid rgba(228,64,95,.15);">
-          <span style="font-size:1.5rem">📸</span>
-          <div><div class="da-contact-label">Instagram</div><div class="da-contact-value">@diyorbek__02__04</div></div>
-          <span style="margin-left:auto;font-size:1.1rem;font-weight:700;color:#e4405f;">→</span>
-        </a>
-      </div>
-      <div class="da-form-card reveal" id="da-form-card">
-        <div id="da-form-container">
-          <div class="da-form-title">🎓 Bepul Ro'yxatdan O'tish</div>
-          <div class="da-form-subtitle">1 daqiqa ichida ro'yxatdan o'ting</div>
-          <form id="da-register-form" onsubmit="return daSubmitForm(event)">
-            <label class="da-form-label">Ismingiz</label>
-            <div class="da-input-wrapper"><span>👤</span><input type="text" id="da-name" placeholder="To'liq ismingiz" required></div>
-            <label class="da-form-label">Telefon raqam</label>
-            <div class="da-input-wrapper"><span>📞</span><input type="tel" id="da-phone" placeholder="+998 90 123 45 67" required></div>
-            <label class="da-form-label">Qaysi kursni tanlaysiz?</label>
-            <div class="da-input-wrapper"><span>📚</span>
-              <select id="da-course-select">
-                <option value="">Kursni tanlang...</option>
-                <option>HTML & CSS Asoslari</option><option>JavaScript To'liq Kurs</option><option>TypeScript Dasturlash</option>
-                <option>React.js Frameworki</option><option>Next.js Framework</option><option>Vue.js Frameworki</option>
-                <option>Python Dasturlash</option><option>Node.js & Express</option><option>Java Dasturlash Tili</option>
-                <option>Go (Golang) Dasturlash</option><option>C++ Dasturlash Tili</option><option>Sun'iy Intellekt (AI)</option>
-                <option>React Native</option><option>Flutter — Cross Platform</option><option>Kotlin — Android Dev</option>
-                <option>SQL va Ma'lumotlar Bazasi</option><option>Data Science</option><option>Docker & DevOps</option>
-              </select>
-            </div>
-            <button type="submit" class="da-submit-btn" id="da-submit-btn">Ro'yxatdan O'tish ✨</button>
-            <div class="da-form-trust">✅ Bepul · 📵 Spam yubormaymiz · 🔒 Ma'lumotlar xavfsiz</div>
-          </form>
-        </div>
-        <div id="da-success-box" style="display:none;text-align:center;padding:var(--space-xl);">
-          <div style="font-size:3.5rem;margin-bottom:var(--space-md);">🎉</div>
-          <div style="font-size:1.5rem;font-weight:900;color:var(--text-primary);margin-bottom:10px;">Tabriklaymiz!</div>
-          <div style="font-size:.95rem;color:#7c8db5;margin-bottom:var(--space-xl);">Arizangiz qabul qilindi! Tez orada siz bilan bog'lanamiz.</div>
-          <button class="da-btn-primary" onclick="daResetForm()">Qayta yuborish ↺</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================================
-       END DEVACADEMY SECTIONS
-       ================================================================ -->
-
-  <!-- NEW: Career + Blog + Quiz -->
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-3 reveal" style="gap:var(--space-xl);">
-        <a href="career.html" class="card" style="padding:var(--space-2xl);text-decoration:none;transition:all .3s;border-color:rgba(0,255,136,.15);">
-          <div style="font-size:2.5rem;margin-bottom:var(--space-md);">💼</div>
-          <h3 style="font-size:1.1rem;margin-bottom:var(--space-sm);">Kasb Yo'l Xaritasi</h3>
-          <p style="font-size:0.85rem;color:var(--text-tertiary);">6 ta IT kasb — maosh, ko'nikmalar va step-by-step yo'l xaritasi</p>
-          <span style="display:inline-block;margin-top:var(--space-md);color:var(--accent-green);font-size:0.85rem;">Batafsil →</span>
-        </a>
-        <a href="blog.html" class="card" style="padding:var(--space-2xl);text-decoration:none;transition:all .3s;border-color:rgba(0,180,255,.15);">
-          <div style="font-size:2.5rem;margin-bottom:var(--space-md);">📰</div>
-          <h3 style="font-size:1.1rem;margin-bottom:var(--space-sm);">IT Blog va Maqolalar</h3>
-          <p style="font-size:0.85rem;color:var(--text-tertiary);">12+ maqola — Python, Linux, kiberxavfsizlik va web haqida</p>
-          <span style="display:inline-block;margin-top:var(--space-md);color:var(--accent-blue);font-size:0.85rem;">O'qish →</span>
-        </a>
-        <a href="quiz.html" class="card" style="padding:var(--space-2xl);text-decoration:none;transition:all .3s;border-color:rgba(139,92,246,.15);">
-          <div style="font-size:2.5rem;margin-bottom:var(--space-md);">📝</div>
-          <h3 style="font-size:1.1rem;margin-bottom:var(--space-sm);">IT Viktorina</h3>
-          <p style="font-size:0.85rem;color:var(--text-tertiary);">50 ta savol — 5 kategoriya — bilimingizni sinang!</p>
-          <span style="display:inline-block;margin-top:var(--space-md);color:var(--accent-purple);font-size:0.85rem;">Boshlash →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Section -->
-  <section class="section" style="background: linear-gradient(135deg, rgba(0,255,136,0.03), rgba(0,212,255,0.03));">
-    <div class="container" style="text-align:center;">
-      <div class="reveal">
-        <h2 style="margin-bottom:var(--space-md);">Kiberxavfsizlik sayohatingizni <span class="text-gradient">bugun</span> boshlang</h2>
-        <p style="max-width:600px;margin:0 auto var(--space-xl);font-size:1.1rem;">
-          Minglab yoshlar allaqachon HunterEdu bilan o'rganmoqda. Siz ham qo'shiling!
-        </p>
-        <div class="hero-actions" style="justify-content:center;">
-          <a href="login.html" class="btn btn-primary btn-lg">🎯 Bepul ro'yxatdan o'tish</a>
-          <a href="ctf.html" class="btn btn-ghost btn-lg">🚩 CTF Mashqlar →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="nav-logo">
-            <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
-            Hunter<span>Edu</span>
-          </a>
-          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali. Bilim — bu kuch!</p>
-          <div class="footer-social">
-            <a href="#" aria-label="Telegram">📱</a>
-            <a href="#" aria-label="YouTube">🎬</a>
-            <a href="#" aria-label="GitHub">💻</a>
-            <a href="#" aria-label="Instagram">📸</a>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h4>Sahifalar</h4>
-          <ul>
-            <li><a href="courses.html">Kurslar</a></li>
-            <li><a href="devacademy.html">DevAcademy</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="tools.html">Asboblar</a></li>
-            <li><a href="games.html">O'yinlar</a></li>
-            <li><a href="career.html">Kasb xaritasi</a></li>
-            <li><a href="quiz.html">Viktorina</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Amaliyot</h4>
-          <ul>
-            <li><a href="ctf.html">CTF Mashqlar</a></li>
-            <li><a href="compiler.html">Kod yozish</a></li>
-            <li><a href="terminal.html">Terminal</a></li>
-            <li><a href="forum.html">Forum</a></li>
-            <li><a href="leaderboard.html">Reyting</a></li>
-            <li><a href="community.html">Hamjamiyat</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Aloqa</h4>
-          <ul>
-            <li><a href="#">Telegram: @HunterEdu_uz</a></li>
-            <li><a href="#">Email: info@HunterEdu.uz</a></li>
-            <li><a href="#">Biz haqimizda</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
-        <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/i18n.js"></script>
-  <script src="js/matrix.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/achievements.js"></script>
-  <script src="js/realtime.js"></script>
-  <script src="js/ai-mentor.js"></script>
-  <script src="js/cyber-effects.js"></script>
-  <script src="js/page-transition.js"></script>
-
-  <!-- DevAcademy JS -->
   <script>
-  // Tech Scroll
-  (function(){
-    const techs=[{e:'🌐',n:'HTML5'},{e:'🎨',n:'CSS3'},{e:'⚡',n:'JavaScript'},{e:'🔷',n:'TypeScript'},{e:'⚛️',n:'React'},{e:'▲',n:'Next.js'},{e:'💚',n:'Vue.js'},{e:'🟢',n:'Node.js'},{e:'🐍',n:'Python'},{e:'☕',n:'Java'},{e:'⚙️',n:'C++'},{e:'🐹',n:'Go'},{e:'🎯',n:'Kotlin'},{e:'🦋',n:'Flutter'},{e:'📱',n:'React Native'},{e:'🤖',n:'AI/ML'},{e:'🗄️',n:'SQL'},{e:'🐳',n:'Docker'},{e:'📊',n:'Data Science'},{e:'🔒',n:'Cybersecurity'}];
-    const t=document.getElementById('da-tech-track');
-    if(t) t.innerHTML=Array(3).fill(techs.map(x=>`<div class="da-tech-chip"><span>${x.e}</span>${x.n}</div>`).join('')).join('');
-  })();
+    // Bepul rejim tanlanganda to'g'ridan-to'g'ri ruxsat beriladi
+    function grantFreeAccess() {
+      localStorage.setItem('hasAccessGranted', 'true');
+      window.location.href = 'home.html';
+    }
 
-  // Courses
-  const daCourses=[
-    {emoji:'🌐',title:'HTML & CSS Asoslari',description:"Veb-sahifa yaratishning poydevori.",category:'frontend',level:"Boshlang'ich",lessons:24,rating:4.9,reviews:312,progress:88,gradient:'linear-gradient(135deg,#f97316,#ef4444)',badge:'🔥 Ommabop'},
-    {emoji:'⚡',title:"JavaScript To'liq Kurs",description:'Interaktiv ilovalar. ES6+, DOM, Async, API.',category:'frontend',level:"O'rta",lessons:36,rating:4.8,reviews:248,progress:72,gradient:'linear-gradient(135deg,#eab308,#f97316)',badge:'⚡ Tez-tez'},
-    {emoji:'⚛️',title:'React.js Frameworki',description:'Zamonaviy SPA ilovalar. Hooks, Context, Redux.',category:'frontend',level:"O'rta",lessons:42,rating:4.9,reviews:189,progress:65,gradient:'linear-gradient(135deg,#06b6d4,#3b82f6)'},
-    {emoji:'🐍',title:'Python Dasturlash',description:"Eng ko'p ishlatiladigan til. Backend, AI.",category:'backend',level:"Boshlang'ich",lessons:40,rating:4.9,reviews:421,progress:91,gradient:'linear-gradient(135deg,#3b82f6,#6366f1)',badge:'🔥 Ommabop'},
-    {emoji:'🟢',title:'Node.js & Express',description:"Server tomonini o'rganing. REST API, DB.",category:'backend',level:"O'rta",lessons:32,rating:4.7,reviews:156,progress:58,gradient:'linear-gradient(135deg,#10b981,#06b6d4)'},
-    {emoji:'🤖',title:"Sun'iy Intellekt (AI)",description:'Machine Learning, TensorFlow, neural networks.',category:'ai',level:"Ilg'or",lessons:28,rating:4.8,reviews:98,progress:44,gradient:'linear-gradient(135deg,#ec4899,#8b5cf6)',badge:'✨ Yangi'},
-    {emoji:'📱',title:'React Native',description:"iOS va Android uchun bitta kod.",category:'mobile',level:"O'rta",lessons:38,rating:4.7,reviews:134,progress:52,gradient:'linear-gradient(135deg,#8b5cf6,#ec4899)'},
-    {emoji:'🗄️',title:"SQL va DB",description:"PostgreSQL, MySQL. So'rovlar, optimizatsiya.",category:'backend',level:"Boshlang'ich",lessons:20,rating:4.8,reviews:203,progress:79,gradient:'linear-gradient(135deg,#f59e0b,#ef4444)'},
-    {emoji:'📊',title:'Data Science',description:"Pandas, NumPy, Matplotlib.",category:'ai',level:"O'rta",lessons:26,rating:4.6,reviews:112,progress:61,gradient:'linear-gradient(135deg,#6366f1,#06b6d4)'},
-    {emoji:'🔷',title:'TypeScript',description:"JavaScript'ning kuchliroq versiyasi.",category:'frontend',level:"O'rta",lessons:30,rating:4.8,reviews:167,progress:55,gradient:'linear-gradient(135deg,#3b82f6,#1d4ed8)',badge:'✨ Yangi',uses:"Enterprise web ilovalar, API'lar"},
-    {emoji:'▲',title:'Next.js Framework',description:"React ustiga qurilgan framework. SEO, SSR.",category:'frontend',level:"O'rta",lessons:35,rating:4.9,reviews:142,progress:48,gradient:'linear-gradient(135deg,#1a1a2e,#333)',badge:'⚡ Trend',uses:'E-commerce, blog, SaaS'},
-    {emoji:'💚',title:'Vue.js Frameworki',description:"O'rganish oson, kuchli framework.",category:'frontend',level:"O'rta",lessons:34,rating:4.7,reviews:118,progress:47,gradient:'linear-gradient(135deg,#42b883,#35495e)',uses:"Admin panellar, dashboard'lar"},
-    {emoji:'⚙️',title:'C++ Dasturlash',description:"Eng tez til. O'yin yaratish, OS.",category:'gamedev',level:"Boshlang'ich",lessons:45,rating:4.7,reviews:287,progress:62,gradient:'linear-gradient(135deg,#6366f1,#1e1b4b)',badge:'🔥 Mashhur',uses:"🎮 O'yinlar (Unreal Engine), IoT"},
-    {emoji:'☕',title:'Java Dasturlash',description:"Android, backend, korporativ tizimlar.",category:'backend',level:"Boshlang'ich",lessons:48,rating:4.8,reviews:341,progress:73,gradient:'linear-gradient(135deg,#f97316,#b91c1c)',uses:'📱 Android, bank tizimlari, Spring Boot'},
-    {emoji:'🐹',title:'Go (Golang)',description:"Google yaratgan. Microservices, cloud.",category:'backend',level:"O'rta",lessons:28,rating:4.8,reviews:89,progress:38,gradient:'linear-gradient(135deg,#00add8,#005f73)',badge:'✨ Yangi',uses:"Cloud serverlar, blockchain, CLI"},
-    {emoji:'🦋',title:'Flutter',description:"Bitta kod — iOS, Android, Web.",category:'mobile',level:"O'rta",lessons:36,rating:4.9,reviews:178,progress:43,gradient:'linear-gradient(135deg,#0553b1,#54c5f8)',badge:'⚡ Trend',uses:"📱 Mobil ilovalar, e-commerce"},
-    {emoji:'🎯',title:'Kotlin — Android',description:"Android'ning rasmiy tili.",category:'mobile',level:"O'rta",lessons:32,rating:4.7,reviews:145,progress:41,gradient:'linear-gradient(135deg,#7f52ff,#c084fc)',uses:"Android, Ktor, Jetpack Compose"},
-    {emoji:'🐳',title:'Docker & DevOps',description:"Konteynerlar, CI/CD, cloud.",category:'devops',level:"O'rta",lessons:24,rating:4.6,reviews:76,progress:35,gradient:'linear-gradient(135deg,#0db7ed,#384d54)',badge:'✨ Yangi',uses:"AWS/GCP, CI/CD pipeline'lar"}
-  ];
+    // Pullik rejim tanlanganda to'lov sahifasiga (checkout) o'tkaziladi
+    function goToCheckout(plan) {
+      window.location.href = `checkout.html?plan=${plan}`;
+    }
 
-  function getLevelClass(l){return l==="Boshlang'ich"?'da-level-beginner':l==="O'rta"?'da-level-intermediate':'da-level-advanced';}
+    // Oq/Qora rejim toggle
+    const themeBtn = document.getElementById('theme-toggle');
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    themeBtn.textContent = currentTheme === 'light' ? '🌙' : '☀️';
 
-  function renderCourses(f){
-    const g=document.getElementById('da-courses-grid');
-    if(!g)return;
-    const list=f==='all'?daCourses:daCourses.filter(c=>c.category===f);
-    g.innerHTML=list.map(c=>`
-      <div class="da-course-card">
-        <div class="da-course-gradient" style="background:${c.gradient}"><span>${c.emoji}</span>${c.badge?`<span class="da-course-badge">${c.badge}</span>`:''}</div>
-        <div class="da-course-body">
-          <div class="da-course-meta"><span class="da-level-badge ${getLevelClass(c.level)}">${c.level}</span><span class="da-course-lessons">📖 ${c.lessons} dars</span></div>
-          <div class="da-course-title">${c.title}</div>
-          <div class="da-course-desc">${c.description}</div>
-          ${c.uses?`<div class="da-course-uses"><div class="da-course-uses-title">🛠 Nima yaratish mumkin:</div><div class="da-course-uses-text">${c.uses}</div></div>`:''}
-          <div class="da-progress-bar"><div class="da-progress-fill" style="width:${c.progress}%"></div></div>
-          <div class="da-progress-label">${c.progress}% o'quvchi tugatgan</div>
-          <div class="da-course-footer">
-            <div class="da-course-rating"><span>⭐</span><span class="da-course-rating-num">${c.rating}</span><span class="da-course-rating-count">(${c.reviews})</span></div>
-            <a href="#da-contact" class="da-course-start-btn">Boshlash →</a>
-          </div>
-        </div>
-      </div>`).join('');
-  }
-
-  document.getElementById('da-filters')?.addEventListener('click',function(e){
-    const b=e.target.closest('.da-filter-btn');
-    if(!b)return;
-    document.querySelectorAll('.da-filter-btn').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    renderCourses(b.dataset.filter);
-  });
-  renderCourses('all');
-
-  // Form
-  const DA_BOT='8683772143:AAEHBLNPN-uMywzjkbijhtoCm6hG_QnVXHY',DA_CHAT='7344137213';
-  async function daSubmitForm(e){
-    e.preventDefault();
-    const btn=document.getElementById('da-submit-btn'),name=document.getElementById('da-name').value.trim(),phone=document.getElementById('da-phone').value.trim(),course=document.getElementById('da-course-select').value||'Tanlanmagan';
-    if(!name||phone.length<9)return false;
-    btn.disabled=true;btn.textContent='⏳ Yuborilmoqda...';
-    const msg=`🎓 <b>Yangi O'quvchi!</b>\n\n👤 <b>Ism:</b> ${name}\n📞 <b>Tel:</b> ${phone}\n📚 <b>Kurs:</b> ${course}\n🕐 <b>Vaqt:</b> ${new Date().toISOString().slice(0,19).replace('T',' ')}\n🌐 <b>Web sahifadan</b>`;
-    try{
-      const r=await fetch(`https://api.telegram.org/bot${DA_BOT}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:DA_CHAT,text:msg,parse_mode:'HTML'})});
-      const d=await r.json();
-      if(d.ok){document.getElementById('da-form-container').style.display='none';document.getElementById('da-success-box').style.display='block';}
-      else throw new Error(d.description);
-    }catch(err){alert('❌ Xatolik: '+err.message);btn.disabled=false;btn.textContent="Ro'yxatdan O'tish ✨";}
-    return false;
-  }
-  function daResetForm(){document.getElementById('da-form-container').style.display='block';document.getElementById('da-success-box').style.display='none';document.getElementById('da-register-form').reset();const b=document.getElementById('da-submit-btn');b.disabled=false;b.textContent="Ro'yxatdan O'tish ✨";}
+    themeBtn.addEventListener('click', function() {
+      const now = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = now === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('hunteredu_theme', next);
+      themeBtn.textContent = next === 'light' ? '🌙' : '☀️';
+      themeBtn.style.transform = 'rotate(360deg) scale(0.8)';
+      setTimeout(() => { themeBtn.style.transform = ''; }, 300);
+    });
   </script>
+
 </body>
 </html>

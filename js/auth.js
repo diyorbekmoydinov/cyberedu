@@ -1,5 +1,5 @@
 // ========================================
-// HunterEdu.uz — Authentication System
+// HunterEdu.uz — Authentication System (Backend Integration)
 // ========================================
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -25,15 +25,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---- Registration ----
   const registerForm = document.getElementById('register-form');
-  registerForm?.addEventListener('submit', (e) => {
+  registerForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const name = document.getElementById('reg-name')?.value.trim();
     const email = document.getElementById('reg-email')?.value.trim();
     const password = document.getElementById('reg-password')?.value;
     const confirmPassword = document.getElementById('reg-confirm-password')?.value;
+    const btn = registerForm.querySelector('button[type="submit"]');
 
-    // Validation
     if (!name || !email || !password || !confirmPassword) {
       showToast('Barcha maydonlarni to\'ldiring!');
       return;
@@ -49,78 +49,112 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // Save user
-    const users = JSON.parse(localStorage.getItem('HunterEdu_users') || '[]');
-    const exists = users.find(u => u.email === email);
+    btn.disabled = true;
+    btn.innerHTML = 'Kuting... ⏳';
 
-    if (exists) {
-      showToast('Bu email allaqachon ro\'yxatdan o\'tgan!');
-      return;
+    try {
+      // Backend request
+      const res = await fetch('http://127.0.0.1:8000/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: name, email: email, password: password })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        showToast(data.detail || 'Xatolik yuz berdi!');
+        btn.disabled = false;
+        btn.innerHTML = 'Ro\'yxatdan o\'tish';
+        return;
+      }
+
+      showToast('Muvaffaqiyatli ro\'yxatdan o\'tdingiz! 🎉 Hozir kirish sahifasiga o\'tamiz.');
+      if (typeof playSuccessSound === 'function') playSuccessSound();
+
+      // Automatically switch to login tab
+      setTimeout(() => {
+        document.querySelector('[data-tab="login-form"]').click();
+        document.getElementById('login-email').value = email;
+        btn.disabled = false;
+        btn.innerHTML = 'Ro\'yxatdan o\'tish';
+      }, 2000);
+
+    } catch (err) {
+      showToast('Server bilan bog\'lanishda xatolik!');
+      btn.disabled = false;
+      btn.innerHTML = 'Ro\'yxatdan o\'tish';
     }
-
-    const user = {
-      id: Date.now(),
-      name,
-      email,
-      password: btoa(password), // Simple encoding (not for production!)
-      avatar: name.charAt(0).toUpperCase(),
-      joinDate: new Date().toISOString(),
-      coursesCompleted: 0,
-      forumPosts: 0,
-      rating: 0
-    };
-
-    users.push(user);
-    localStorage.setItem('HunterEdu_users', JSON.stringify(users));
-
-    // Auto-login
-    const session = { ...user };
-    delete session.password;
-    localStorage.setItem('HunterEdu_session', JSON.stringify(session));
-
-    showToast('Muvaffaqiyatli ro\'yxatdan o\'tdingiz! 🎉');
-    if (typeof playSuccessSound === 'function') playSuccessSound();
-
-    setTimeout(() => {
-      // Try fullscreen on first entry
-      try { document.documentElement.requestFullscreen().catch(() => {}); } catch(e) {}
-      window.location.href = 'profile.html';
-    }, 1500);
   });
 
   // ---- Login ----
   const loginForm = document.getElementById('login-form');
-  loginForm?.addEventListener('submit', (e) => {
+  loginForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const email = document.getElementById('login-email')?.value.trim();
     const password = document.getElementById('login-password')?.value;
+    const btn = loginForm.querySelector('button[type="submit"]');
 
     if (!email || !password) {
       showToast('Email va parolni kiriting!');
       return;
     }
 
-    const users = JSON.parse(localStorage.getItem('HunterEdu_users') || '[]');
-    const user = users.find(u => u.email === email && atob(u.password) === password);
+    btn.disabled = true;
+    btn.innerHTML = 'Kuting... ⏳';
 
-    if (!user) {
-      showToast('Email yoki parol noto\'g\'ri!');
-      return;
+    try {
+      // Form URL encoded data for OAuth2
+      const formData = new URLSearchParams();
+      formData.append('username', email); // Username is typically used in OAuth, here we pass email or username. Wait, our backend expects username! Let's pass email as username in form data for now since we login with email... Wait! The backend checks models.User.username == form_data.username. We need to allow login by username or email. Let's fix backend to check email or username. Actually, the user typed email in the form? The form might just say "Login/Email".
+      
+      const res = await fetch('http://127.0.0.1:8000/api/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ username: email, password: password })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        showToast(data.detail || 'Email yoki parol noto\'g\'ri!');
+        btn.disabled = false;
+        btn.innerHTML = 'Tizimga kirish';
+        return;
+      }
+
+      localStorage.setItem('HunterEdu_token', data.access_token);
+      
+      // Fetch user profile
+      const userRes = await fetch('http://127.0.0.1:8000/api/users/me', {
+        headers: { 'Authorization': `Bearer ${data.access_token}` }
+      });
+      const userData = await userRes.json();
+      
+      const session = {
+        name: userData.username,
+        email: userData.email,
+        xp: userData.xp,
+        level: userData.level,
+        is_premium: userData.is_premium,
+        avatar: userData.username.charAt(0).toUpperCase()
+      };
+      
+      localStorage.setItem('HunterEdu_session', JSON.stringify(session));
+
+      showToast('Xush kelibsiz, ' + session.name + '! 👋');
+      if (typeof playSuccessSound === 'function') playSuccessSound();
+
+      setTimeout(() => {
+        window.location.href = 'profile.html';
+      }, 1500);
+
+    } catch (err) {
+      showToast('Server bilan bog\'lanishda xatolik!');
+      btn.disabled = false;
+      btn.innerHTML = 'Tizimga kirish';
     }
-
-    const session = { ...user };
-    delete session.password;
-    localStorage.setItem('HunterEdu_session', JSON.stringify(session));
-
-    showToast('Xush kelibsiz, ' + user.name + '! 👋');
-    if (typeof playSuccessSound === 'function') playSuccessSound();
-
-    setTimeout(() => {
-      // Try fullscreen on login entry
-      try { document.documentElement.requestFullscreen().catch(() => {}); } catch(e) {}
-      window.location.href = 'profile.html';
-    }, 1500);
   });
 
   // ---- Update Nav Auth State ----
@@ -143,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ---- Auth Helper Functions ----
 function isLoggedIn() {
-  return !!localStorage.getItem('HunterEdu_session');
+  return !!localStorage.getItem('HunterEdu_token');
 }
 
 function getCurrentUser() {
@@ -153,6 +187,7 @@ function getCurrentUser() {
 
 function logout() {
   localStorage.removeItem('HunterEdu_session');
+  localStorage.removeItem('HunterEdu_token');
   showToast('Tizimdan chiqdingiz');
   setTimeout(() => {
     window.location.href = 'index.html';
@@ -175,10 +210,5 @@ function updateAuthUI() {
     document.querySelector('.profile-name').textContent = user.name;
     document.querySelector('.profile-email').textContent = user.email;
     document.querySelector('.profile-avatar-letter').textContent = user.avatar;
-    document.querySelector('.profile-join-date').textContent = new Date(user.joinDate).toLocaleDateString('uz-UZ', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
   }
 }

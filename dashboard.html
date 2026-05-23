@@ -3,217 +3,391 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HunterEdu.uz Shaxsiy Kabinet — O'quvchi progressi, XP, badge'lar va statistika.">
-  <title>Shaxsiy Kabinet — HunterEdu.uz</title>
+  <title>Dashboard — HunterEdu.uz</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
   <style>
-    .dash-hero{padding:calc(var(--nav-height)+var(--space-2xl)) 0 var(--space-xl);position:relative}
-    .dash-hero::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--border-color),transparent)}
-    .dash-profile{display:flex;align-items:center;gap:var(--space-xl);flex-wrap:wrap}
-    .dash-avatar{width:80px;height:80px;border-radius:var(--radius-full);background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:var(--text-inverse);box-shadow:0 8px 24px rgba(0,255,136,.2)}
-    .dash-name h2{font-size:1.4rem;margin-bottom:2px}
-    .dash-name p{font-size:.85rem;color:var(--text-tertiary)}
-    .dash-level{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.15);border-radius:var(--radius-full);font-size:.82rem;font-weight:600;color:var(--accent-green);margin-top:8px}
+    .dash-page { padding-top: var(--nav-height); min-height: 100vh; }
+    .dash-grid { display: grid; grid-template-columns: 280px 1fr; gap: var(--space-xl); padding: var(--space-xl); }
 
-    .dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-lg);margin-bottom:var(--space-2xl)}
-    .dash-stat{background:var(--gradient-card);border:1px solid var(--border-glass);border-radius:var(--radius-xl);padding:var(--space-xl);text-align:center;backdrop-filter:blur(12px)}
-    .dash-stat .icon{font-size:1.8rem;margin-bottom:var(--space-sm)}
-    .dash-stat .val{font-size:1.8rem;font-weight:800;font-family:var(--font-mono)}
-    .dash-stat .lbl{font-size:.78rem;color:var(--text-tertiary);margin-top:4px}
+    /* Sidebar */
+    .dash-sidebar {
+      position: sticky; top: calc(var(--nav-height) + var(--space-xl)); height: fit-content;
+    }
+    .dash-profile-card {
+      background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-xl);
+      padding: var(--space-2xl); text-align: center; backdrop-filter: blur(12px); margin-bottom: var(--space-lg);
+    }
+    .dash-avatar {
+      width: 80px; height: 80px; border-radius: 50%; margin: 0 auto var(--space-md);
+      background: var(--gradient-primary); display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 800; color: var(--text-inverse);
+      box-shadow: 0 0 30px rgba(0,255,136,0.2);
+    }
+    .dash-name { font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
+    .dash-email { font-size: 0.78rem; color: var(--text-tertiary); margin-bottom: var(--space-lg); }
+    .dash-xp-bar { margin-bottom: var(--space-md); }
+    .dash-xp-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-tertiary); margin-bottom: 6px; }
+    .dash-xp-track { height: 8px; background: rgba(255,255,255,0.06); border-radius: 8px; overflow: hidden; }
+    .dash-xp-fill { height: 100%; background: var(--gradient-primary); border-radius: 8px; transition: width 1s ease; }
+    .dash-level { display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; background: var(--accent-green-dim); border: 1px solid rgba(0,255,136,0.15); border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 700; color: var(--accent-green); }
+    .dash-nav { display: flex; flex-direction: column; gap: 4px; }
+    .dash-nav a {
+      display: flex; align-items: center; gap: var(--space-sm); padding: 12px 16px;
+      border-radius: var(--radius-md); color: var(--text-secondary); font-size: 0.88rem;
+      font-weight: 500; text-decoration: none; transition: all 0.2s;
+    }
+    .dash-nav a:hover { background: rgba(255,255,255,0.03); color: var(--text-primary); }
+    .dash-nav a.active { background: var(--accent-green-dim); color: var(--accent-green); border: 1px solid rgba(0,255,136,0.12); }
 
-    .dash-content{display:grid;grid-template-columns:1.5fr 1fr;gap:var(--space-xl)}
-    .dash-card{background:var(--gradient-card);border:1px solid var(--border-glass);border-radius:var(--radius-xl);padding:var(--space-xl);backdrop-filter:blur(12px)}
-    .dash-card h3{font-size:1.05rem;margin-bottom:var(--space-lg);display:flex;align-items:center;gap:var(--space-sm)}
+    /* Main Content */
+    .dash-main { min-width: 0; }
+    .dash-welcome { margin-bottom: var(--space-2xl); }
+    .dash-welcome h1 { font-size: 1.6rem; margin-bottom: var(--space-xs); }
 
-    .progress-course{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md) 0;border-bottom:1px solid var(--border-color)}
-    .progress-course:last-child{border-bottom:none}
-    .progress-course .emoji{font-size:1.3rem;flex-shrink:0}
-    .progress-course .info{flex:1}
-    .progress-course .info h4{font-size:.88rem;margin-bottom:4px}
-    .progress-course .info .bar{width:100%;height:6px;background:var(--bg-tertiary);border-radius:3px;overflow:hidden}
-    .progress-course .info .bar-fill{height:100%;border-radius:3px;transition:width 1s ease}
-    .progress-course .pct{font-family:var(--font-mono);font-size:.85rem;font-weight:700;min-width:45px;text-align:right}
+    .dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); margin-bottom: var(--space-2xl); }
+    .dash-stat {
+      background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-lg);
+      padding: var(--space-xl); backdrop-filter: blur(8px); transition: all 0.3s ease;
+    }
+    .dash-stat:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+    .dash-stat-icon { font-size: 1.5rem; margin-bottom: var(--space-sm); }
+    .dash-stat-num { font-size: 1.6rem; font-weight: 800; font-family: var(--font-mono); margin-bottom: 2px; }
+    .dash-stat-label { font-size: 0.78rem; color: var(--text-tertiary); }
 
-    .badge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-sm)}
-    .badge{text-align:center;padding:var(--space-md);background:rgba(255,255,255,.02);border-radius:var(--radius-lg);transition:transform .2s}
-    .badge:hover{transform:scale(1.05)}
-    .badge .emoji{font-size:2rem;display:block;margin-bottom:4px}
-    .badge .name{font-size:.7rem;color:var(--text-tertiary)}
-    .badge.locked{opacity:.3;filter:grayscale(1)}
+    .dash-section-title { font-size: 1.1rem; font-weight: 800; margin-bottom: var(--space-lg); display: flex; align-items: center; gap: var(--space-sm); }
+    .dash-courses { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); margin-bottom: var(--space-2xl); }
+    .dash-course-card {
+      display: flex; gap: var(--space-md); padding: var(--space-lg); background: var(--gradient-card);
+      border: 1px solid var(--border-glass); border-radius: var(--radius-lg); transition: all 0.3s;
+      text-decoration: none;
+    }
+    .dash-course-card:hover { border-color: var(--border-hover); transform: translateY(-2px); box-shadow: var(--shadow-glow-green); }
+    .dash-course-icon { width: 48px; height: 48px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    .dash-course-info { flex: 1; min-width: 0; }
+    .dash-course-name { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; color: var(--text-primary); }
+    .dash-course-progress { font-size: 0.75rem; color: var(--text-tertiary); margin-bottom: 8px; }
+    .dash-course-bar { height: 4px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+    .dash-course-fill { height: 100%; background: var(--gradient-primary); border-radius: 4px; }
 
-    .activity-item{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm) 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:.85rem}
-    .activity-item:last-child{border-bottom:none}
-    .activity-item .emoji{font-size:1.1rem;flex-shrink:0}
-    .activity-item .time{font-size:.75rem;color:var(--text-tertiary);margin-left:auto;white-space:nowrap}
+    .dash-badges { display: flex; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-2xl); }
+    .dash-badge {
+      display: flex; align-items: center; gap: var(--space-sm); padding: 12px 18px;
+      background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-lg);
+      font-size: 0.85rem; color: var(--text-secondary);
+    }
+    .dash-badge.earned { border-color: rgba(0,255,136,0.2); color: var(--text-primary); }
+    .dash-badge.locked { opacity: 0.4; }
+    .dash-badge-icon { font-size: 1.5rem; }
 
-    .suggest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-sm);margin-top:var(--space-md)}
-    .suggest-card{padding:var(--space-md);background:rgba(255,255,255,.02);border:1px solid var(--border-glass);border-radius:var(--radius-md);cursor:pointer;transition:all .2s;font-size:.85rem;display:flex;align-items:center;gap:var(--space-sm)}
-    .suggest-card:hover{border-color:var(--border-hover);transform:translateX(4px)}
+    .dash-activity { display: flex; flex-direction: column; gap: var(--space-sm); }
+    .dash-activity-item {
+      display: flex; align-items: center; gap: var(--space-md); padding: 14px var(--space-lg);
+      background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-md);
+      font-size: 0.85rem;
+    }
+    .dash-activity-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .dash-activity-text { flex: 1; color: var(--text-secondary); }
+    .dash-activity-time { font-size: 0.72rem; color: var(--text-tertiary); white-space: nowrap; }
 
-    @media(max-width:868px){.dash-grid{grid-template-columns:repeat(2,1fr)}.dash-content{grid-template-columns:1fr}.badge-grid{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:500px){.dash-grid{grid-template-columns:1fr}}
+    .dash-streak-section { margin-bottom: var(--space-2xl); }
+    .dash-streak-card {
+      background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-lg);
+      padding: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-lg);
+    }
+    .dash-streak-header { display: flex; justify-content: space-between; align-items: flex-end; }
+    .dash-streak-info h3 { font-size: 1.1rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .dash-streak-info p { font-size: 0.85rem; color: var(--text-tertiary); margin: 0; }
+    .dash-streak-count { font-size: 2rem; font-weight: 800; color: #f59e0b; display: flex; align-items: center; gap: 8px; }
+    
+    .dash-heatmap { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 8px; }
+    .dash-heatmap-col { display: flex; flex-direction: column; gap: 4px; }
+    .dash-heatmap-cell { width: 14px; height: 14px; border-radius: 3px; background: rgba(255,255,255,0.05); transition: 0.2s; }
+    .dash-heatmap-cell:hover { transform: scale(1.2); }
+    .dash-heatmap-cell[data-level="1"] { background: rgba(0,255,136,0.2); }
+    .dash-heatmap-cell[data-level="2"] { background: rgba(0,255,136,0.5); }
+    .dash-heatmap-cell[data-level="3"] { background: rgba(0,255,136,0.8); }
+    .dash-heatmap-cell[data-level="4"] { background: rgba(0,255,136,1); box-shadow: 0 0 8px rgba(0,255,136,0.6); }
+
+    @media(max-width:1024px) { .dash-grid { grid-template-columns: 1fr; } .dash-sidebar { position: static; } .dash-stats { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:640px) { .dash-stats { grid-template-columns: 1fr; } .dash-courses { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="grid-bg"></div>
-  <nav class="navbar" id="navbar">
+  <a href="#main-content" class="skip-nav" style="position:absolute;top:-100px;left:0;background:var(--accent-green);color:#000;padding:8px 16px;z-index:10000;font-weight:700;transition:top 0.3s;" onfocus="this.style.top='0'" onblur="this.style.top='-100px'">Asosiy kontentga o'tish</a>
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Asosiy navigatsiya">
     <div class="container">
-      <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
-      <div class="nav-links" id="nav-links">
+      <a href="index.html" class="nav-logo" aria-label="Bosh sahifa"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+                  <div class="nav-links" id="nav-links">
         <a href="index.html">Bosh sahifa</a>
         <a href="courses.html">Kurslar</a>
         <a href="blog.html">Blog</a>
         <a href="tools.html">Asboblar</a>
         <a href="games.html">O'yinlar</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
         <a href="forum.html">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
       </div>
       <div class="nav-actions">
-        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
-        <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
-          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
-        </button>
-        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn" id="auth-btn">Kirish</a>
         <button class="nav-toggle" id="nav-toggle" aria-label="Menyu"><span></span><span></span><span></span></button>
       </div>
     </div>
   </nav>
 
-  <section class="dash-hero">
-    <div class="container">
-      <div class="dash-profile">
-        <div class="dash-avatar" id="dash-avatar">H</div>
-        <div class="dash-name">
-          <h2 id="dash-username">Hacker_Student</h2>
-          <p>O'quvchi · HunterEdu.uz a'zosi</p>
-          <div class="dash-level">⭐ Daraja: <span id="dash-lvl">Boshlang'ich</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:var(--space-xl);">
-    <div class="container">
-
-      <!-- Stats -->
-      <div class="dash-grid">
-        <div class="dash-stat"><div class="icon">⚡</div><div class="val" style="color:var(--accent-green)" id="dash-xp">0</div><div class="lbl">Umumiy XP</div></div>
-        <div class="dash-stat"><div class="icon">📚</div><div class="val" style="color:var(--accent-blue)" id="dash-lessons">0</div><div class="lbl">Darslar o'qilgan</div></div>
-        <div class="dash-stat"><div class="icon">🚩</div><div class="val" style="color:var(--accent-purple)" id="dash-ctf">0</div><div class="lbl">CTF yechilgan</div></div>
-        <div class="dash-stat"><div class="icon">🏆</div><div class="val" style="color:var(--accent-orange)" id="dash-badges">0</div><div class="lbl">Badge'lar</div></div>
-      </div>
-
-      <div class="dash-content">
-        <!-- Left Column -->
-        <div>
-          <!-- Course Progress -->
-          <div class="dash-card" style="margin-bottom:var(--space-xl)">
-            <h3>📊 Kurs progressi</h3>
-            <div id="course-progress">
-              <div class="progress-course"><span class="emoji">🐍</span><div class="info"><h4>Python Dasturlash</h4><div class="bar"><div class="bar-fill" style="width:65%;background:var(--gradient-primary)"></div></div></div><span class="pct" style="color:var(--accent-green)">65%</span></div>
-              <div class="progress-course"><span class="emoji">🔐</span><div class="info"><h4>Kiberxavfsizlik</h4><div class="bar"><div class="bar-fill" style="width:40%;background:linear-gradient(90deg,var(--accent-blue),var(--accent-purple))"></div></div></div><span class="pct" style="color:var(--accent-blue)">40%</span></div>
-              <div class="progress-course"><span class="emoji">🐧</span><div class="info"><h4>Kali Linux</h4><div class="bar"><div class="bar-fill" style="width:20%;background:linear-gradient(90deg,var(--accent-purple),var(--accent-pink))"></div></div></div><span class="pct" style="color:var(--accent-purple)">20%</span></div>
-              <div class="progress-course"><span class="emoji">💻</span><div class="info"><h4>Web Dasturlash</h4><div class="bar"><div class="bar-fill" style="width:85%;background:linear-gradient(90deg,var(--accent-orange),var(--accent-green))"></div></div></div><span class="pct" style="color:var(--accent-orange)">85%</span></div>
-            </div>
+  <div class="dash-page">
+    <div class="dash-grid container">
+      <!-- Sidebar -->
+      <aside class="dash-sidebar">
+        <div class="dash-profile-card ">
+          <div class="dash-avatar" id="dash-avatar">H</div>
+          <div class="dash-name" id="dash-name">Hunter User</div>
+          <div class="dash-email" id="dash-email">user@hunteredu.uz</div>
+          <div class="dash-xp-bar">
+            <div class="dash-xp-label"><span id="dash-xp">0 XP</span><span id="dash-next-level">Keyingi: 500 XP</span></div>
+            <div class="dash-xp-track"><div class="dash-xp-fill" id="dash-xp-fill" style="width:0%"></div></div>
           </div>
+          <div class="dash-level" id="dash-level">⭐ 1-daraja</div>
+        </div>
+        <nav class="dash-nav ">
+          <a href="dashboard.html" class="active">📊 Dashboard</a>
+          <a href="courses.html">📚 Kurslarim</a>
+          <a href="ctf.html">🚩 CTF Mashqlar</a>
+          <a href="compiler.html">💻 Kod yozish</a>
+          <a href="leaderboard.html">🏆 Reyting</a>
+          <a href="#" id="logout-btn">🚪 Chiqish</a>
+        </nav>
+      </aside>
 
-          <!-- Badges -->
-          <div class="dash-card">
-            <h3>🏅 Badge'lar va yutuqlar</h3>
-            <div class="badge-grid">
-              <div class="badge"><span class="emoji">🌟</span><span class="name">Birinchi dars</span></div>
-              <div class="badge"><span class="emoji">🔥</span><span class="name">5 kun ketma-ket</span></div>
-              <div class="badge"><span class="emoji">🐍</span><span class="name">Python boshladi</span></div>
-              <div class="badge"><span class="emoji">🚩</span><span class="name">Birinchi CTF</span></div>
-              <div class="badge"><span class="emoji">💻</span><span class="name">Kod yozuvchi</span></div>
-              <div class="badge"><span class="emoji">📝</span><span class="name">Quiz ustasi</span></div>
-              <div class="badge locked"><span class="emoji">👑</span><span class="name">100 XP</span></div>
-              <div class="badge locked"><span class="emoji">🏆</span><span class="name">Top 10</span></div>
-              <div class="badge locked"><span class="emoji">🎓</span><span class="name">Kurs tugadi</span></div>
-              <div class="badge locked"><span class="emoji">🔓</span><span class="name">5 CTF</span></div>
-              <div class="badge locked"><span class="emoji">⚡</span><span class="name">Tez o'quvchi</span></div>
-              <div class="badge locked"><span class="emoji">🌐</span><span class="name">Tarmoq ustasi</span></div>
-            </div>
+      <!-- Main -->
+      <main class="dash-main" id="main-content">
+        <div class="dash-welcome ">
+          <h1>Salom, <span class="text-gradient" id="welcome-name">Hunter</span>! 👋</h1>
+          <p style="color:var(--text-secondary);">O'rganishni davom eting — har bir qadam sizi maqsadga yaqinlashtiradi.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="dash-stats" data-stagger="0.08">
+          <div class="dash-stat ">
+            <div class="dash-stat-icon">📚</div>
+            <div class="dash-stat-num" id="stat-courses">0</div>
+            <div class="dash-stat-label">Kurslar boshlangan</div>
+          </div>
+          <div class="dash-stat ">
+            <div class="dash-stat-icon">✅</div>
+            <div class="dash-stat-num" id="stat-lessons">0</div>
+            <div class="dash-stat-label">Darslar o'tilgan</div>
+          </div>
+          <div class="dash-stat ">
+            <div class="dash-stat-icon">🚩</div>
+            <div class="dash-stat-num" id="stat-ctf">0</div>
+            <div class="dash-stat-label">CTF yechildi</div>
+          </div>
+          <div class="dash-stat ">
+            <div class="dash-stat-icon">🏆</div>
+            <div class="dash-stat-num" id="stat-xp">0</div>
+            <div class="dash-stat-label">Umumiy XP</div>
           </div>
         </div>
 
-        <!-- Right Column -->
-        <div>
-          <!-- Activity -->
-          <div class="dash-card" style="margin-bottom:var(--space-xl)">
-            <h3>📋 So'nggi faollik</h3>
-            <div class="activity-item"><span class="emoji">📖</span><span>Python 12-darsni o'qidingiz</span><span class="time">2 soat oldin</span></div>
-            <div class="activity-item"><span class="emoji">🚩</span><span>Caesar CTF yechildi (+20 XP)</span><span class="time">5 soat oldin</span></div>
-            <div class="activity-item"><span class="emoji">📝</span><span>Python viktorinasini topdingiz: 80%</span><span class="time">1 kun oldin</span></div>
-            <div class="activity-item"><span class="emoji">🏅</span><span>Badge oldingiz: "Kod yozuvchi"</span><span class="time">2 kun oldin</span></div>
-            <div class="activity-item"><span class="emoji">💬</span><span>Forumda javob yozdingiz</span><span class="time">3 kun oldin</span></div>
-            <div class="activity-item"><span class="emoji">📖</span><span>Kiberxavfsizlik 5-darsni o'qidingiz</span><span class="time">4 kun oldin</span></div>
-            <div class="activity-item"><span class="emoji">🎮</span><span>Binary Challenge: 8/10</span><span class="time">5 kun oldin</span></div>
-          </div>
-
-          <!-- Suggestions -->
-          <div class="dash-card">
-            <h3>💡 Tavsiya etiladi</h3>
-            <p style="font-size:.85rem;color:var(--text-tertiary);margin-bottom:var(--space-md);">Keyingi qadamingiz uchun tavsiyalar:</p>
-            <div class="suggest-grid">
-              <a href="lesson.html?course=python" class="suggest-card">🐍 Python 13-dars</a>
-              <a href="ctf.html" class="suggest-card">🚩 Yangi CTF mashq</a>
-              <a href="quiz.html" class="suggest-card">📝 Linux viktorinasi</a>
-              <a href="games.html" class="suggest-card">🎮 Phishing o'yini</a>
+        <!-- Streak & Heatmap -->
+        <div class="dash-streak-section ">
+          <div class="dash-streak-card">
+            <div class="dash-streak-header">
+              <div class="dash-streak-info">
+                <h3>🔥 O'rganish faolligi</h3>
+                <p>Har kuni o'rganing va ketma-ketlikni saqlang</p>
+              </div>
+              <div class="dash-streak-count">
+                <span id="streak-days">0</span>
+                <span style="font-size:0.9rem;color:var(--text-tertiary);font-weight:600;text-transform:uppercase;">kun</span>
+              </div>
+            </div>
+            <div class="dash-heatmap" id="dash-heatmap">
+              <!-- Rendered by JS -->
             </div>
           </div>
         </div>
 
-      </div>
-    </div>
-  </section>
+        <!-- Active Courses -->
+        <div class="dash-section-title ">📚 Faol kurslar</div>
+        <div class="dash-courses" id="dash-courses" data-stagger="0.08">
+          <!-- Rendered by JS -->
+        </div>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand"><a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a><p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p></div>
-        <div class="footer-col"><h4>Sahifalar</h4><ul><li><a href="courses.html">Kurslar</a></li><li><a href="blog.html">Blog</a></li></ul></div>
-        <div class="footer-col"><h4>Amaliyot</h4><ul><li><a href="ctf.html">CTF</a></li><li><a href="games.html">O'yinlar</a></li></ul></div>
-        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="#">Telegram: @HunterEdu_uz</a></li></ul></div>
-      </div>
-      <div class="footer-bottom"><span>© 2026 HunterEdu.uz</span><span>O'zbekiston 🇺🇿</span></div>
+        <!-- Badges -->
+        <div class="dash-section-title ">🏅 Yutuqlar</div>
+        <div class="dash-badges " id="dash-badges"></div>
+
+        <!-- Recent Activity -->
+        <div class="dash-section-title ">📋 So'nggi faoliyat</div>
+        <div class="dash-activity " id="dash-activity"></div>
+      </main>
     </div>
-  </footer>
+  </div>
 
   <script src="js/app.js"></script>
+  <script src="js/scroll-animations.js"></script>
   <script>
-    // Load stats from localStorage
+  (function() {
+    const user = JSON.parse(localStorage.getItem('hunteredu_current_user') || 'null');
     const xp = parseInt(localStorage.getItem('hunteredu_xp') || '0');
-    const username = localStorage.getItem('hunteredu_username') || 'Hacker_Student';
-    document.getElementById('dash-xp').textContent = xp;
-    document.getElementById('dash-username').textContent = username;
-    document.getElementById('dash-avatar').textContent = username.charAt(0).toUpperCase();
-
-    // Calculate level
-    let level = 'Boshlang\'ich';
-    if(xp >= 500) level = 'O\'rta';
-    if(xp >= 1000) level = 'Yuqori';
-    if(xp >= 2000) level = 'Ekspert';
-    if(xp >= 5000) level = 'Master';
-    document.getElementById('dash-lvl').textContent = level;
-
-    // Count lessons, CTF, badges from localStorage
-    let lessonCount = 0;
-    for(let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if(key && key.startsWith('hunteredu_lesson_complete_')) lessonCount++;
-    }
-    document.getElementById('dash-lessons').textContent = lessonCount || 8;
-
     const ctfSolved = JSON.parse(localStorage.getItem('hunteredu_ctf_solved') || '[]');
-    document.getElementById('dash-ctf').textContent = ctfSolved.length || 3;
-    document.getElementById('dash-badges').textContent = Math.min(6, Math.floor(xp / 50) + 1);
+    const badges = JSON.parse(localStorage.getItem('hunteredu_badges') || '[]');
+
+    // Populate user info
+    const name = user ? user.name : 'Hunter User';
+    const email = user ? user.email : 'user@hunteredu.uz';
+    document.getElementById('dash-name').textContent = name;
+    document.getElementById('dash-email').textContent = email;
+    document.getElementById('dash-avatar').textContent = name.charAt(0).toUpperCase();
+    document.getElementById('welcome-name').textContent = name.split(' ')[0];
+
+    // XP & Level
+    const level = Math.floor(xp / 500) + 1;
+    const nextLevel = level * 500;
+    const pct = Math.min(((xp % 500) / 500) * 100, 100);
+    document.getElementById('dash-xp').textContent = xp + ' XP';
+    document.getElementById('dash-next-level').textContent = 'Keyingi: ' + nextLevel + ' XP';
+    document.getElementById('dash-xp-fill').style.width = pct + '%';
+    document.getElementById('dash-level').textContent = '⭐ ' + level + '-daraja';
+
+    // Stats
+    let totalLessons = 0;
+    let courseCount = 0;
+    const courseNames = { python: '🐍 Python', kalilinux: '🐧 Kali Linux', javascript: '⚡ JavaScript', htmlcss: '🌐 HTML/CSS', network: '📡 Tarmoq', crypto: '🔐 Kriptografiya', web_security: '🛡️ Web Security', java: '☕ Java', cpp: '🧠 C++', django: '🎯 Django', flutter: '📱 Flutter', git: '📂 Git', ai_security: '🤖 AI Security' };
+    const courseIcons = { python: '#0a2a1f', kalilinux: '#0a1a30', javascript: '#2a1a0a', htmlcss: '#0a1a2a', network: '#1a0a2a', crypto: '#1a1a0a' };
+    const coursesEl = document.getElementById('dash-courses');
+    let courseHtml = '';
+
+    Object.keys(courseNames).forEach(cid => {
+      const key = `hunteredu_progress_${cid}`;
+      const progress = JSON.parse(localStorage.getItem(key) || '{}');
+      const done = Object.keys(progress).length;
+      if (done > 0) {
+        courseCount++;
+        totalLessons += done;
+        const total = 30; // each course ~30 lessons
+        const p = Math.round((done / total) * 100);
+        courseHtml += `
+          <a href="lesson.html?course=${cid}" class="dash-course-card ">
+            <div class="dash-course-icon" style="background:linear-gradient(135deg,${courseIcons[cid] || '#0a1a2a'},#111);">${courseNames[cid].split(' ')[0]}</div>
+            <div class="dash-course-info">
+              <div class="dash-course-name">${courseNames[cid]}</div>
+              <div class="dash-course-progress">${done}/${total} dars (${p}%)</div>
+              <div class="dash-course-bar"><div class="dash-course-fill" style="width:${p}%"></div></div>
+            </div>
+          </a>`;
+      }
+    });
+
+    if (!courseHtml) courseHtml = '<p style="color:var(--text-tertiary);grid-column:1/-1;">Hali kurs boshlamadingiz. <a href="courses.html" style="color:var(--accent-green);">Kurslarni ko\'ring →</a></p>';
+    coursesEl.innerHTML = courseHtml;
+
+    document.getElementById('stat-courses').textContent = courseCount;
+    document.getElementById('stat-lessons').textContent = totalLessons;
+    document.getElementById('stat-ctf').textContent = ctfSolved.length;
+    document.getElementById('stat-xp').textContent = xp;
+
+    // Badges
+    const allBadges = [
+      { id: 'first_flag', name: 'Birinchi Bayroq', icon: '🚩', desc: 'Birinchi CTF mashqni yechish' },
+      { id: 'ctf_warrior', name: 'CTF Jangchisi', icon: '⚔️', desc: '5 ta CTF mashqni yechish' },
+      { id: 'first_lesson', name: 'Birinchi Qadam', icon: '👶', desc: 'Birinchi darsni tugatish' },
+      { id: 'python_master', name: 'Python Master', icon: '🐍', desc: 'Python kursini yakunlash' },
+      { id: 'xp_500', name: '500 XP', icon: '⭐', desc: '500 XP to\'plash' },
+      { id: 'xp_1000', name: '1000 XP', icon: '💎', desc: '1000 XP to\'plash' },
+    ];
+    // Auto-check some badges
+    if (totalLessons >= 1 && !badges.includes('first_lesson')) badges.push('first_lesson');
+    if (xp >= 500 && !badges.includes('xp_500')) badges.push('xp_500');
+    if (xp >= 1000 && !badges.includes('xp_1000')) badges.push('xp_1000');
+    localStorage.setItem('hunteredu_badges', JSON.stringify(badges));
+
+    document.getElementById('dash-badges').innerHTML = allBadges.map(b => {
+      const earned = badges.includes(b.id);
+      return `<div class="dash-badge ${earned ? 'earned' : 'locked'}" title="${b.desc}">
+        <span class="dash-badge-icon">${b.icon}</span><span>${b.name}</span></div>`;
+    }).join('');
+
+    // Activity
+    const activities = [];
+    if (ctfSolved.length > 0) activities.push({ icon: '🚩', text: `${ctfSolved.length} ta CTF mashq yechildi`, time: 'Bugun' });
+    if (totalLessons > 0) activities.push({ icon: '📖', text: `${totalLessons} ta dars tugatildi`, time: 'Bugun' });
+    if (xp > 0) activities.push({ icon: '🏆', text: `${xp} XP to'plandi`, time: 'Bugun' });
+    if (user) activities.push({ icon: '👤', text: 'Ro\'yxatdan o\'tdingiz', time: user.joined ? new Date(user.joined).toLocaleDateString('uz') : 'Bugun' });
+    if (!activities.length) activities.push({ icon: '💡', text: 'Hali faoliyat yo\'q. Kurslarni boshlang!', time: '' });
+
+    document.getElementById('dash-activity').innerHTML = activities.map(a =>
+      `<div class="dash-activity-item"><span class="dash-activity-icon">${a.icon}</span><span class="dash-activity-text">${a.text}</span><span class="dash-activity-time">${a.time}</span></div>`
+    ).join('');
+
+    // Activity Heatmap & Streak
+    const streakCount = parseInt(localStorage.getItem('hunteredu_streak') || '0');
+    document.getElementById('streak-days').textContent = streakCount;
+
+    const activityMap = JSON.parse(localStorage.getItem('hunteredu_activity_map') || '{}');
+    const heatmapEl = document.getElementById('dash-heatmap');
+    
+    // Generate last 20 weeks of data (7 days each)
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    const startDate = new Date(today);
+    startDate.setDate(today.getDate() - (20 * 7) + 1); // approx 20 weeks back
+    
+    let currentDay = new Date(startDate);
+    let html = '';
+    
+    // Create columns
+    for (let w = 0; w < 20; w++) {
+      html += '<div class="dash-heatmap-col">';
+      // 7 days per column
+      for (let d = 0; d < 7; d++) {
+        if (currentDay > today) break;
+        const dateStr = currentDay.toISOString().split('T')[0];
+        const count = activityMap[dateStr] || 0;
+        let level = 0;
+        if (count > 0) level = 1;
+        if (count > 2) level = 2;
+        if (count > 5) level = 3;
+        if (count > 10) level = 4;
+        
+        const tooltip = `${dateStr}: ${count} ta faollik`;
+        html += `<div class="dash-heatmap-cell" data-level="${level}" title="${tooltip}"></div>`;
+        
+        currentDay.setDate(currentDay.getDate() + 1);
+      }
+      html += '</div>';
+    }
+    heatmapEl.innerHTML = html;
+    
+    // Scroll heatmap to end (most recent)
+    setTimeout(() => {
+      heatmapEl.scrollLeft = heatmapEl.scrollWidth;
+    }, 100);
+
+    // Auth button
+    if (user) {
+      document.getElementById('auth-btn').textContent = '📊 Dashboard';
+      document.getElementById('auth-btn').href = 'dashboard.html';
+    }
+
+    // Logout
+    document.getElementById('logout-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('hunteredu_current_user');
+      window.location.href = 'login.html';
+    });
+  })();
   </script>
   <script src="js/cyber-effects.js"></script>
-  <script src="js/page-transition.js"></script>
+  <script src="js/shared-loader.js"></script>
 </body>
 </html>

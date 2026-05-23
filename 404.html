@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Sahifa topilmadi | HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .error-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .error-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 60% 40% at 50% 50%, rgba(255,71,87,0.06), transparent),
+        radial-gradient(ellipse 40% 30% at 30% 70%, rgba(0,255,136,0.04), transparent);
+    }
+
+    .error-content {
+      max-width: 600px;
+    }
+
+    .error-code {
+      font-size: clamp(6rem, 15vw, 10rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, #ff4757, #ff6b9d, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--space-md);
+      position: relative;
+      animation: glitchCode 3s ease-in-out infinite;
+    }
+
+    @keyframes glitchCode {
+      0%, 90%, 100% { text-shadow: none; }
+      92% { text-shadow: -4px 0 #ff4757, 4px 0 #00ff88; }
+      94% { text-shadow: 4px 0 #ff4757, -4px 0 #00b4ff; }
+      96% { text-shadow: -2px 0 #8b5cf6, 2px 0 #ff6b9d; }
+    }
+
+    .error-terminal {
+      background: rgba(5, 10, 20, 0.8);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-lg);
+      text-align: left;
+      overflow: hidden;
+      margin: var(--space-2xl) auto;
+      max-width: 480px;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .error-terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 16px;
+      background: rgba(20, 25, 40, 0.6);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .error-terminal-body {
+      padding: 16px 20px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.8;
+    }
+
+    .error-terminal-body .prompt { color: var(--accent-green); }
+    .error-terminal-body .cmd { color: var(--text-primary); }
+    .error-terminal-body .err { color: #ff4757; }
+    .error-terminal-body .info { color: var(--text-secondary); }
+    .error-terminal-body .success { color: var(--accent-green); }
+
+    .error-actions {
+      display: flex;
+      gap: var(--space-md);
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: var(--space-xl);
+    }
+
+    .floating-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .floating-shapes span {
+      position: absolute;
+      font-family: var(--font-mono);
+      color: rgba(0,255,136,0.06);
+      font-size: 0.8rem;
+      animation: floatRandom 20s linear infinite;
+    }
+
+    @keyframes floatRandom {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <div class="error-page">
+    <div class="error-bg"></div>
+
+    <div class="floating-shapes" id="floatingShapes"></div>
+
+    <div class="error-content">
+      <div class="error-code">404</div>
+      <h2 style="margin-bottom: var(--space-sm);">Sahifa topilmadi</h2>
+      <p style="font-size: 1.05rem; max-width: 400px; margin: 0 auto;">
+        Siz qidirayotgan sahifa mavjud emas yoki boshqa manzilga ko'chirilgan.
+      </p>
+
+      <div class="error-terminal">
+        <div class="error-terminal-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span style="margin-left:12px;font-family:var(--font-mono);font-size:0.8rem;color:var(--text-tertiary);">HunterEdu@terminal:~</span>
+        </div>
+        <div class="error-terminal-body">
+          <div><span class="prompt">$ </span><span class="cmd">curl -I <span id="currentUrl">hunteredu.uz/404</span></span></div>
+          <div class="err">HTTP/1.1 404 Not Found</div>
+          <div class="info">Server: HunterEdu/2.0</div>
+          <div class="info">X-Error: Sahifa topilmadi 🔍</div>
+          <div><span class="prompt">$ </span><span class="cmd">cd /bosh-sahifa</span></div>
+          <div class="success">✓ Qayta yo'naltirilmoqda...</div>
+        </div>
+      </div>
+
+      <div class="error-actions">
+        <a href="index.html" class="btn btn-primary btn-lg">🏠 Bosh sahifaga qaytish</a>
+        <a href="courses.html" class="btn btn-secondary btn-lg">📚 Kurslarni ko'rish</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set current URL
+    document.getElementById('currentUrl').textContent = window.location.href;
+
+    // Floating binary shapes
+    const container = document.getElementById('floatingShapes');
+    const chars = ['01', '10', '00', '11', '0x404', '{err}', '</>', '#!/', '404', 'null'];
+    for (let i = 0; i < 20; i++) {
+      const span = document.createElement('span');
+      span.textContent = chars[Math.floor(Math.random() * chars.length)];
+      span.style.left = Math.random() * 100 + '%';
+      span.style.animationDuration = (15 + Math.random() * 20) + 's';
+      span.style.animationDelay = Math.random() * 15 + 's';
+      span.style.fontSize = (0.6 + Math.random() * 0.6) + 'rem';
+      container.appendChild(span);
+    }
+  </script>
+</body>
+</html>

@@ -3,60 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HunterEdu.uz Online Python Muhiti — Brauzerda to'g'ridan-to'g'ri Python kodi yozing va natijani ko'ring.">
-  <title>Online Kod Yozish — HunterEdu.uz</title>
+  <meta name="description" content="HunterEdu.uz Kod Muharriri — Python, JavaScript va HTML kodni to'g'ridan-to'g'ri brauzerda yozing va ishga tushiring.">
+  <title>Kod Muharriri — HunterEdu.uz</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
   <style>
-    .compiler-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-lg);
-      min-height: 500px;
-    }
-    .editor-panel, .output-panel {
+    .compiler-layout {
       display: flex;
       flex-direction: column;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
+      min-height: 100vh;
+      padding-top: var(--nav-height);
     }
-    .panel-header {
+
+    .compiler-toolbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--bg-tertiary);
-      border-bottom: 1px solid var(--border-color);
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      background: rgba(10, 15, 26, 0.9);
+      border-bottom: 1px solid var(--border-glass);
+      backdrop-filter: blur(16px);
+      flex-wrap: wrap;
     }
-    .panel-header .dots { display: flex; gap: 6px; }
-    .panel-header .dot { width: 10px; height: 10px; border-radius: 50%; }
-    .panel-header .dot.r { background: #ff5f57; }
-    .panel-header .dot.y { background: #ffbd2e; }
-    .panel-header .dot.g { background: #28c840; }
-    .panel-header .panel-title { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-tertiary); }
-    .editor-body {
+
+    .lang-selector {
+      display: flex;
+      gap: 4px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 3px;
+    }
+
+    .lang-btn {
+      padding: 8px 16px;
+      border: none;
+      background: none;
+      color: var(--text-tertiary);
+      font-family: var(--font-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-btn:hover { color: var(--text-secondary); background: rgba(255,255,255,0.03); }
+    .lang-btn.active { background: var(--accent-green-dim); color: var(--accent-green); }
+
+    .toolbar-spacer { flex: 1; }
+
+    .toolbar-info {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .compiler-body {
       flex: 1;
       display: flex;
+      overflow: hidden;
+    }
+
+    .editor-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border-glass);
+      min-width: 0;
+    }
+
+    .editor-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px var(--space-md);
+      background: rgba(15, 20, 35, 0.8);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+    }
+
+    .editor-header .dots { display: flex; gap: 6px; }
+    .editor-header .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .editor-header .dot.r { background: #ff5f57; }
+    .editor-header .dot.y { background: #ffbd2e; }
+    .editor-header .dot.g { background: #28c840; }
+
+    .code-area {
+      flex: 1;
+      display: flex;
+      min-height: 0;
       position: relative;
     }
-    #line-numbers {
+
+    .line-nums {
       width: 48px;
-      padding: var(--space-md) var(--space-sm);
-      background: rgba(0,0,0,0.2);
+      padding: var(--space-md) var(--space-xs);
+      background: rgba(0,0,0,0.3);
       font-family: var(--font-mono);
       font-size: 0.85rem;
       line-height: 1.7;
-      color: var(--text-tertiary);
+      color: rgba(100,116,139,0.6);
       text-align: right;
       overflow: hidden;
       user-select: none;
       white-space: pre;
+      padding-right: 10px;
     }
-    #code-editor {
+
+    .code-input {
       flex: 1;
       padding: var(--space-md);
       background: transparent;
@@ -67,59 +134,117 @@
       line-height: 1.7;
       resize: none;
       outline: none;
-      word-wrap: normal;
-      overflow-x: auto;
       white-space: pre;
       tab-size: 4;
+      overflow: auto;
     }
-    #code-editor::placeholder { color: var(--text-tertiary); }
-    #compiler-output {
+
+    .output-section {
+      width: 45%;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px var(--space-md);
+      background: rgba(15, 20, 35, 0.8);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .output-tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .output-tab {
+      padding: 6px 14px;
+      border: none;
+      background: none;
+      color: var(--text-tertiary);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s;
+    }
+    .output-tab:hover { color: var(--text-secondary); }
+    .output-tab.active { background: rgba(0,255,136,0.08); color: var(--accent-green); }
+
+    .output-body {
       flex: 1;
       padding: var(--space-md);
       font-family: var(--font-mono);
       font-size: 0.85rem;
       line-height: 1.7;
-      color: var(--text-primary);
       overflow: auto;
-      white-space: pre-wrap;
-    }
-    .toolbar {
-      display: flex;
-      gap: var(--space-sm);
-      padding: var(--space-sm) var(--space-md);
-      background: var(--bg-tertiary);
-      border-top: 1px solid var(--border-color);
-    }
-    .examples-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: var(--space-md);
-      margin-top: var(--space-xl);
-    }
-    .example-code-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: var(--space-md);
-      cursor: pointer;
-      text-align: left;
-      transition: all var(--transition-normal);
-      font-family: var(--font-main);
       color: var(--text-primary);
+      white-space: pre-wrap;
+      background: rgba(0,0,0,0.2);
     }
-    .example-code-btn:hover {
-      border-color: var(--accent-green);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-glow-green);
+
+    .output-body .error { color: #ff5f57; }
+    .output-body .success { color: #28c840; }
+    .output-body .info { color: var(--text-tertiary); }
+    .output-body .warning { color: #ffbd2e; }
+
+    .run-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
     }
-    .example-code-btn .example-icon { font-size: 1.5rem; margin-bottom: var(--space-sm); }
-    .example-code-btn .example-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
-    .example-code-btn .example-desc { font-size: 0.75rem; color: var(--text-tertiary); }
+
+    .run-status.idle { color: var(--text-tertiary); background: rgba(255,255,255,0.03); }
+    .run-status.running { color: #fbbf24; background: rgba(251,191,36,0.08); }
+    .run-status.done { color: #10b981; background: rgba(16,185,129,0.08); }
+    .run-status.error { color: #ef4444; background: rgba(239,68,68,0.08); }
+
+    /* Templates Drawer */
+    .templates-drawer {
+      padding: var(--space-md);
+      border-top: 1px solid var(--border-glass);
+      background: rgba(10,15,26,0.6);
+      display: none;
+    }
+    .templates-drawer.open { display: block; }
+
+    .template-chips {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .template-chip {
+      padding: 6px 14px;
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-full);
+      background: none;
+      color: var(--text-tertiary);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .template-chip:hover { border-color: var(--border-hover); color: var(--accent-green); background: var(--accent-green-dim); }
+
     @media (max-width: 768px) {
-      .compiler-container { grid-template-columns: 1fr; min-height: auto; }
-      .editor-panel, .output-panel { min-height: 300px; }
+      .compiler-body { flex-direction: column; }
+      .editor-section { border-right: none; border-bottom: 1px solid var(--border-glass); }
+      .output-section { width: 100%; min-height: 250px; }
+      .compiler-toolbar { padding: var(--space-xs) var(--space-md); }
     }
   </style>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0a0f">
 </head>
 <body>
   <div class="grid-bg"></div>
@@ -128,214 +253,276 @@
   <nav class="navbar" id="navbar">
     <div class="container">
       <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
-            <div class="nav-links" id="nav-links">
+                  <div class="nav-links" id="nav-links">
         <a href="index.html">Bosh sahifa</a>
         <a href="courses.html">Kurslar</a>
         <a href="blog.html">Blog</a>
         <a href="tools.html">Asboblar</a>
         <a href="games.html">O'yinlar</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
         <a href="forum.html">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
       </div>
       <div class="nav-actions">
-        <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </button>
         <button class="fullscreen-btn" onclick="toggleFullscreen()" title="To'liq ekran">
-          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
+          <span id="fullscreen-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></span>
         </button>
-        <button class="btn btn-ghost btn-sm lang-toggle" onclick="toggleLanguage()" style="font-size:0.8rem;padding:6px 12px;">🇬🇧 EN</button>
         <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
         <button class="nav-toggle" id="nav-toggle" aria-label="Menyu"><span></span><span></span><span></span></button>
       </div>
     </div>
   </nav>
 
-  <!-- Page Header -->
-  <div class="page-header">
-    <div class="container">
-      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>💻</span> Online Python Muhit</div>
-      <h1>Kod <span class="text-gradient">Yozish</span> Muhiti</h1>
-      <p style="max-width:650px;margin:var(--space-md) auto 0;">Hech narsa o'rnatmasdan, to'g'ridan-to'g'ri brauzerda Python kodi yozing va natijani ko'ring</p>
+  <!-- Compiler Layout -->
+  <div class="compiler-layout">
+    <!-- Toolbar -->
+    <div class="compiler-toolbar">
+      <div class="lang-selector">
+        <button class="lang-btn active" data-lang="python">🐍 Python</button>
+        <button class="lang-btn" data-lang="javascript">⚡ JavaScript</button>
+        <button class="lang-btn" data-lang="html">🌐 HTML</button>
+      </div>
+
+      <button class="btn btn-primary btn-sm" id="run-btn" style="gap:6px;">▶ Ishga tushirish</button>
+      <button class="btn btn-ghost btn-sm" id="clear-btn">🗑️ Tozalash</button>
+      <button class="btn btn-ghost btn-sm" id="template-btn">📁 Shablonlar</button>
+
+      <div class="toolbar-spacer"></div>
+
+      <div class="toolbar-info">
+        <span id="run-status" class="run-status idle">● Tayyor</span>
+        <span id="char-count">0 belgi</span>
+      </div>
+    </div>
+
+    <!-- Templates -->
+    <div class="templates-drawer" id="templates-drawer">
+      <div class="template-chips" id="template-chips">
+        <button class="template-chip" data-tpl="hello">👋 Hello World</button>
+        <button class="template-chip" data-tpl="loop">🔄 For Loop</button>
+        <button class="template-chip" data-tpl="func">📦 Funksiya</button>
+        <button class="template-chip" data-tpl="list">📋 List</button>
+        <button class="template-chip" data-tpl="calc">🔢 Kalkulyator</button>
+        <button class="template-chip" data-tpl="sort">📊 Sorting</button>
+      </div>
+    </div>
+
+    <!-- Editor + Output -->
+    <div class="compiler-body">
+      <div class="editor-section">
+        <div class="editor-header">
+          <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+          <span id="file-name">📝 main.py</span>
+        </div>
+        <div class="code-area">
+          <div class="line-nums" id="line-numbers"></div>
+          <textarea class="code-input" id="code-editor" spellcheck="false" placeholder="# Bu yerda kod yozing...
+
+print('Salom, dunyo!')
+">print('Salom, dunyo!')
+</textarea>
+        </div>
+      </div>
+
+      <div class="output-section">
+        <div class="output-header">
+          <div class="output-tabs">
+            <button class="output-tab active">📟 Natija</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="clear-output-btn" style="padding:4px 10px;font-size:0.72rem;">Tozalash</button>
+        </div>
+        <div class="output-body" id="output-body"><span class="info">Natija shu yerda chiqadi...
+Ctrl+Enter yoki "Ishga tushirish" tugmasini bosing.</span></div>
+      </div>
     </div>
   </div>
 
-  <!-- Compiler Section -->
-  <section class="section" style="padding-top:0;">
-    <div class="container">
-
-      <!-- XP Bar -->
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-lg);padding:var(--space-sm) var(--space-md);background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-full);">
-        <div style="display:flex;align-items:center;gap:var(--space-sm);">
-          <span class="level-display" style="font-size:0.85rem;font-weight:600;">🐣 Yangi</span>
-          <span class="xp-level-num" style="font-size:0.8rem;color:var(--text-tertiary);">Daraja 1</span>
-        </div>
-        <div style="flex:1;max-width:300px;margin:0 var(--space-md);">
-          <div style="width:100%;height:6px;background:var(--bg-tertiary);border-radius:var(--radius-full);overflow:hidden;">
-            <div class="xp-progress-bar" style="height:100%;width:0%;border-radius:var(--radius-full);transition:width 0.5s ease;"></div>
-          </div>
-        </div>
-        <span class="xp-display" style="font-family:var(--font-mono);font-size:0.85rem;font-weight:600;color:var(--accent-green);">0 XP</span>
-      </div>
-
-      <!-- Compiler -->
-      <div class="compiler-container">
-        <!-- Editor -->
-        <div class="editor-panel">
-          <div class="panel-header">
-            <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-            <span class="panel-title">📝 script.py</span>
-            <div></div>
-          </div>
-          <div class="editor-body">
-            <div id="line-numbers"></div>
-            <textarea id="code-editor" placeholder="# Python kodingizni shu yerda yozing...&#10;&#10;print('Salom, dunyo!')&#10;" spellcheck="false">print("Salom, dunyo! 👋")
-print("Men HunterEdu'da Python o'rganayapman!")
-
-# O'zgaruvchilar
-ism = "Sardor"
-yosh = 17
-
-print(f"Mening ismim {ism}, yoshim {yosh} da.")
-
-# Sikllar
-for i in range(1, 6):
-    print(f"{i}. Python juda ajoyib!")
-
-# Shartlar
-if yosh >= 18:
-    print("Siz kattasiz!")
-else:
-    print("Siz hali yoshsiz, lekin aqllisiz! 🧠")
-</textarea>
-          </div>
-          <div class="toolbar">
-            <button class="btn btn-primary btn-sm" id="run-btn">▶ Ishga tushirish</button>
-            <button class="btn btn-ghost btn-sm" id="clear-btn">🗑️ Tozalash</button>
-          </div>
-        </div>
-
-        <!-- Output -->
-        <div class="output-panel">
-          <div class="panel-header">
-            <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-            <span class="panel-title">📟 Natija (Output)</span>
-            <div></div>
-          </div>
-          <pre id="compiler-output"><span style="color:var(--text-tertiary);">Natija shu yerda chiqadi...
-
-"▶ Ishga tushirish" tugmasini bosing yoki
-namuna kodlardan birini tanlang.</span></pre>
-        </div>
-      </div>
-
-      <!-- Example Codes -->
-      <div style="margin-top:var(--space-2xl);">
-        <h3 style="margin-bottom:var(--space-sm);">📦 Namuna kodlar</h3>
-        <p style="color:var(--text-tertiary);font-size:0.9rem;">Bosing va editorga yuklang:</p>
-
-        <div class="examples-grid">
-          <button class="example-code-btn" data-code="# Salom, dunyo!\nprint('Salom, dunyo!')\nprint('Men dasturchi bo\\'laman!')\n\n# Matematika\nnatija = 15 + 27\nprint(f'15 + 27 = {natija}')">
-            <div class="example-icon">👋</div>
-            <div class="example-title">Salom dunyo</div>
-            <div class="example-desc">Eng birinchi dastur</div>
-          </button>
-
-          <button class="example-code-btn" data-code="# O'zgaruvchilar va ma'lumot turlari\nism = 'Ali'\nyosh = 18\nbo_yi = 1.75\ntalaba = True\n\nprint(f'Ism: {ism}')\nprint(f'Yosh: {yosh}')\nprint(f'Bo\\'yi: {bo_yi} m')\nprint(f'Talaba: {talaba}')\n\n# Turini tekshirish\nprint(type(ism))\nprint(type(yosh))">
-            <div class="example-icon">📦</div>
-            <div class="example-title">O'zgaruvchilar</div>
-            <div class="example-desc">str, int, float, bool</div>
-          </button>
-
-          <button class="example-code-btn" data-code="# For sikli bilan ko'paytirish jadvali\nson = 7\nprint(f'{son} sonining ko\\'paytirish jadvali:')\nprint('=' * 25)\n\nfor i in range(1, 11):\n    natija = son * i\n    print(f'{son} x {i} = {natija}')">
-            <div class="example-icon">🔄</div>
-            <div class="example-title">Ko'paytirish jadvali</div>
-            <div class="example-desc">For sikli bilan</div>
-          </button>
-
-          <button class="example-code-btn" data-code="# Caesar shifrlash\ndef shifrlash(matn, siljish):\n    natija = ''\n    for harf in matn:\n        if harf.isalpha():\n            b = ord('A') if harf.isupper() else ord('a')\n            natija = natija + chr((ord(harf) - b + siljish) % 26 + b)\n        else:\n            natija = natija + harf\n    return natija\n\nxabar = 'Salom dunyo'\nprint(f'Asl: {xabar}')\nprint(f'Shifr: {shifrlash(xabar, 3)}')">
-            <div class="example-icon">🔐</div>
-            <div class="example-title">Caesar shifri</div>
-            <div class="example-desc">Oddiy kriptografiya</div>
-          </button>
-
-          <button class="example-code-btn" data-code="# Fibonachchi sonlari\nn = 15\na = 0\nb = 1\n\nprint('Fibonachchi sonlari:')\nfor i in range(n):\n    print(f'{i + 1}. {a}')\n    temp = a + b\n    a = b\n    b = temp">
-            <div class="example-icon">🔢</div>
-            <div class="example-title">Fibonachchi</div>
-            <div class="example-desc">Raqamlar ketma-ketligi</div>
-          </button>
-
-          <button class="example-code-btn" data-code="# Parol kuchini tekshiruvchi\nparol = 'MyP@ss123'\nkuch = 0\n\nif len(parol) >= 8:\n    kuch = kuch + 1\n    print('✅ Uzunligi yetarli')\nelse:\n    print('❌ Juda qisqa')\n\nhas_upper = False\nhas_digit = False\nfor ch in parol:\n    if ch.isupper():\n        has_upper = True\n    if ch.isdigit():\n        has_digit = True\n\nif has_upper:\n    kuch = kuch + 1\n    print('✅ Katta harf bor')\n\nif has_digit:\n    kuch = kuch + 1\n    print('✅ Raqam bor')\n\nprint(f'Parol kuchi: {kuch}/3')">
-            <div class="example-icon">🛡️</div>
-            <div class="example-title">Parol tekshiruvchi</div>
-            <div class="example-desc">Xavfsizlik mashqi</div>
-          </button>
-        </div>
-      </div>
-
-      <!-- Telegram Bot Section -->
-      <div style="margin-top:var(--space-3xl);padding:var(--space-2xl);background:linear-gradient(135deg,rgba(0,136,204,0.08),rgba(0,255,136,0.05));border:1px solid rgba(0,136,204,0.2);border-radius:var(--radius-xl);">
-        <div style="display:grid;grid-template-columns:auto 1fr;gap:var(--space-xl);align-items:center;">
-          <div style="font-size:4rem;">🤖</div>
-          <div>
-            <h3 style="margin-bottom:var(--space-sm);">Telegram Bot bilan ulaning!</h3>
-            <p style="color:var(--text-secondary);margin-bottom:var(--space-md);">
-              <strong>@HunterEdu_Bot</strong> orqali to'g'ridan-to'g'ri Telegram'da tezkor testlar ishlang, yangi darslar haqida bildirishnomalar oling va CTF maslahatlarini olish mumkin.
-            </p>
-            <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
-              <a href="https://t.me/HunterProjects_uz" class="btn btn-primary btn-sm" target="_blank">📱 Botni ochish</a>
-              <button class="btn btn-ghost btn-sm" onclick="showToast('Bot tez kunda ishga tushadi! 🤖')">🔗 Akkauntni ulash</button>
-            </div>
-            <div style="margin-top:var(--space-md);display:flex;gap:var(--space-lg);flex-wrap:wrap;">
-              <span style="font-size:0.8rem;color:var(--text-tertiary);">📢 Yangiliklar</span>
-              <span style="font-size:0.8rem;color:var(--text-tertiary);">📝 Tezkor testlar</span>
-              <span style="font-size:0.8rem;color:var(--text-tertiary);">💬 Forum bildirnomalari</span>
-              <span style="font-size:0.8rem;color:var(--text-tertiary);">🏆 Reyting yangilanishlari</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
-          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
-          <div class="footer-social"><a href="#">📱</a><a href="#">🎬</a><a href="#">💻</a><a href="#">📸</a></div>
-        </div>
-                <div class="footer-col">
-          <h4>Sahifalar</h4>
-          <ul>
-            <li><a href="courses.html">Kurslar</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="tools.html">Asboblar</a></li>
-            <li><a href="games.html">O'yinlar</a></li>
-            <li><a href="career.html">Kasb xaritasi</a></li>
-            <li><a href="quiz.html">Viktorina</a></li>
-          </ul>
-        </div>
-        <div class="footer-col"><h4>Hamjamiyat</h4><ul><li><a href="forum.html">Forum</a></li><li><a href="leaderboard.html">Reyting</a></li><li><a href="login.html">Kirish</a></li></ul></div>
-        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="#">Telegram: @HunterEdu_uz</a></li><li><a href="#">Email: info@HunterEdu.uz</a></li></ul></div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
-        <span>O'zbekiston 🇺🇿 uchun yaratilgan</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/achievements.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js" type="text/javascript"></script>
-  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js" type="text/javascript"></script>
-  <script src="js/compiler.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+
+  <script>
+  (function() {
+    'use strict';
+
+    const editor = document.getElementById('code-editor');
+    const output = document.getElementById('output-body');
+    const lineNums = document.getElementById('line-numbers');
+    const runBtn = document.getElementById('run-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const clearOutput = document.getElementById('clear-output-btn');
+    const templateBtn = document.getElementById('template-btn');
+    const templateDrawer = document.getElementById('templates-drawer');
+    const runStatus = document.getElementById('run-status');
+    const charCount = document.getElementById('char-count');
+    const fileName = document.getElementById('file-name');
+
+    let currentLang = 'python';
+
+    const templates = {
+      python: {
+        hello: "# Hello World\nprint('Salom, dunyo!')",
+        loop: "# For Loop\nfor i in range(1, 11):\n    print(f'{i}. HunterEdu')",
+        func: "# Funksiya\ndef salomlash(ism):\n    return f'Salom, {ism}!'\n\nprint(salomlash('Hunter'))",
+        list: "# List bilan ishlash\nsonlar = [5, 2, 8, 1, 9, 3]\nsonlar.sort()\nprint('Tartiblangan:', sonlar)\nprint('Eng katta:', max(sonlar))\nprint('Yig\\'indi:', sum(sonlar))",
+        calc: "# Oddiy kalkulyator\na = 15\nb = 4\nprint(f'{a} + {b} = {a + b}')\nprint(f'{a} - {b} = {a - b}')\nprint(f'{a} * {b} = {a * b}')\nprint(f'{a} / {b} = {a / b:.2f}')",
+        sort: "# Bubble Sort\ndef bubble_sort(arr):\n    n = len(arr)\n    for i in range(n):\n        for j in range(0, n-i-1):\n            if arr[j] > arr[j+1]:\n                arr[j], arr[j+1] = arr[j+1], arr[j]\n    return arr\n\nsonlar = [64, 34, 25, 12, 22, 11, 90]\nprint('Oldin:', sonlar)\nprint('Keyin:', bubble_sort(sonlar))"
+      },
+      javascript: {
+        hello: "// Hello World\nconsole.log('Salom, dunyo!');",
+        loop: "// For Loop\nfor (let i = 1; i <= 10; i++) {\n  console.log(`${i}. HunterEdu`);\n}",
+        func: "// Funksiya\nfunction salomlash(ism) {\n  return `Salom, ${ism}!`;\n}\n\nconsole.log(salomlash('Hunter'));",
+        list: "// Array bilan ishlash\nconst sonlar = [5, 2, 8, 1, 9, 3];\nsonlar.sort((a, b) => a - b);\nconsole.log('Tartiblangan:', sonlar);\nconsole.log('Eng katta:', Math.max(...sonlar));\nconsole.log('Yigindi:', sonlar.reduce((a, b) => a + b, 0));",
+        calc: "// Oddiy kalkulyator\nconst a = 15;\nconst b = 4;\nconsole.log(`${a} + ${b} = ${a + b}`);\nconsole.log(`${a} - ${b} = ${a - b}`);\nconsole.log(`${a} * ${b} = ${a * b}`);\nconsole.log(`${a} / ${b} = ${(a / b).toFixed(2)}`);",
+        sort: "// Bubble Sort\nfunction bubbleSort(arr) {\n  const n = arr.length;\n  for (let i = 0; i < n; i++) {\n    for (let j = 0; j < n - i - 1; j++) {\n      if (arr[j] > arr[j + 1]) {\n        [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];\n      }\n    }\n  }\n  return arr;\n}\n\nconst sonlar = [64, 34, 25, 12, 22, 11, 90];\nconsole.log('Oldin:', sonlar.slice());\nconsole.log('Keyin:', bubbleSort(sonlar));"
+      },
+      html: {
+        hello: "<!-- Hello World -->\n<h1 style=\"color: #00ff88;\">Salom, dunyo!</h1>\n<p>HunterEdu.uz — IT ta'lim platformasi</p>",
+        loop: "<!-- HTML list -->\n<ul style=\"color: #f0f4f8;\">\n  <li>Python</li>\n  <li>JavaScript</li>\n  <li>Kiberxavfsizlik</li>\n  <li>Linux</li>\n</ul>",
+        func: "<!-- Form -->\n<form style=\"max-width:300px;\">\n  <input type=\"text\" placeholder=\"Ismingiz\" style=\"padding:10px;width:100%;margin-bottom:10px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;\">\n  <button style=\"padding:10px 20px;background:#00ff88;color:#000;border:none;border-radius:8px;cursor:pointer;font-weight:bold;\">Yuborish</button>\n</form>",
+        list: "<!-- Jadval -->\n<table style=\"width:100%;color:#f0f4f8;border-collapse:collapse;\">\n  <tr style=\"background:rgba(0,255,136,0.1);\">\n    <th style=\"padding:12px;text-align:left;\">Kurs</th>\n    <th style=\"padding:12px;\">Darslar</th>\n  </tr>\n  <tr style=\"border-bottom:1px solid #222;\">\n    <td style=\"padding:12px;\">Python</td>\n    <td style=\"padding:12px;text-align:center;\">30</td>\n  </tr>\n  <tr style=\"border-bottom:1px solid #222;\">\n    <td style=\"padding:12px;\">JavaScript</td>\n    <td style=\"padding:12px;text-align:center;\">25</td>\n  </tr>\n</table>",
+        calc: "<!-- Card -->\n<div style=\"background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;max-width:300px;\">\n  <h3 style=\"color:#f0f4f8;margin-bottom:8px;\">HunterEdu</h3>\n  <p style=\"color:#94a3b8;font-size:14px;\">IT va Kiberxavfsizlik ta'lim platformasi</p>\n  <button style=\"margin-top:16px;padding:10px 20px;background:linear-gradient(135deg,#00ff88,#00b4ff);color:#000;border:none;border-radius:10px;font-weight:bold;cursor:pointer;\">Boshlash</button>\n</div>",
+        sort: "<!-- Flexbox Layout -->\n<div style=\"display:flex;gap:16px;flex-wrap:wrap;\">\n  <div style=\"flex:1;min-width:200px;padding:20px;background:#0f172a;border-radius:12px;border:1px solid #1e293b;\">\n    <h4 style=\"color:#00ff88;\">🐍 Python</h4>\n    <p style=\"color:#94a3b8;font-size:13px;\">Dasturlash asoslari</p>\n  </div>\n  <div style=\"flex:1;min-width:200px;padding:20px;background:#0f172a;border-radius:12px;border:1px solid #1e293b;\">\n    <h4 style=\"color:#00b4ff;\">🔐 Security</h4>\n    <p style=\"color:#94a3b8;font-size:13px;\">Kiberxavfsizlik</p>\n  </div>\n</div>"
+      }
+    };
+
+    // Language switching
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentLang = btn.dataset.lang;
+        const names = { python: '📝 main.py', javascript: '📝 script.js', html: '📝 index.html' };
+        fileName.textContent = names[currentLang] || '📝 code';
+        editor.value = '';
+        output.innerHTML = '<span class="info">Til o\'zgartirildi: ' + currentLang + '</span>';
+        updateLineNumbers();
+      });
+    });
+
+    // Line numbers
+    function updateLineNumbers() {
+      const lines = editor.value.split('\n').length;
+      let nums = '';
+      for (let i = 1; i <= Math.max(lines, 20); i++) { nums += i + '\n'; }
+      lineNums.textContent = nums;
+      charCount.textContent = editor.value.length + ' belgi';
+    }
+
+    editor.addEventListener('input', updateLineNumbers);
+    editor.addEventListener('scroll', () => { lineNums.scrollTop = editor.scrollTop; });
+    updateLineNumbers();
+
+    // Tab support
+    editor.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = editor.selectionStart;
+        editor.value = editor.value.substring(0, start) + '    ' + editor.value.substring(editor.selectionEnd);
+        editor.selectionStart = editor.selectionEnd = start + 4;
+        updateLineNumbers();
+      }
+      // Ctrl+Enter to run
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        runCode();
+      }
+    });
+
+    // Run code
+    function runCode() {
+      const code = editor.value.trim();
+      if (!code) { output.innerHTML = '<span class="warning">⚠️ Kod bo\'sh. Biror narsa yozing.</span>'; return; }
+
+      runStatus.className = 'run-status running';
+      runStatus.textContent = '⟳ Ishlamoqda...';
+      output.innerHTML = '';
+
+      if (currentLang === 'python') {
+        runPython(code);
+      } else if (currentLang === 'javascript') {
+        runJavaScript(code);
+      } else if (currentLang === 'html') {
+        runHTML(code);
+      }
+    }
+
+    function runPython(code) {
+      if (typeof Sk === 'undefined') {
+        output.innerHTML = '<span class="error">❌ Python interpretatori yuklanmadi. Internetga ulaning.</span>';
+        setStatus('error', '✗ Xato'); return;
+      }
+      Sk.configure({
+        output: (text) => { output.textContent += text; },
+        read: (f) => {
+          if (Sk.builtinFiles === undefined || Sk.builtinFiles.files[f] === undefined)
+            throw "File not found: '" + f + "'";
+          return Sk.builtinFiles.files[f];
+        }
+      });
+      const t = performance.now();
+      Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code, true))
+        .then(() => { setStatus('done', `✓ ${((performance.now()-t)/1000).toFixed(2)}s`); })
+        .catch((err) => { output.innerHTML += '<span class="error">\n❌ ' + err.toString() + '</span>'; setStatus('error', '✗ Xato'); });
+    }
+
+    function runJavaScript(code) {
+      const t = performance.now();
+      const origLog = console.log;
+      let logs = [];
+      console.log = (...args) => { logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)).join(' ')); };
+      try {
+        const result = eval(code);
+        if (logs.length) output.textContent = logs.join('\n');
+        if (result !== undefined && !logs.length) output.textContent = String(result);
+        if (!output.textContent) output.innerHTML = '<span class="info">Natija yo\'q (console.log() ishlatib ko\'ring)</span>';
+        setStatus('done', `✓ ${((performance.now()-t)/1000).toFixed(2)}s`);
+      } catch(e) {
+        output.innerHTML = '<span class="error">❌ ' + e.message + '</span>';
+        setStatus('error', '✗ Xato');
+      } finally { console.log = origLog; }
+    }
+
+    function runHTML(code) {
+      const iframe = document.createElement('iframe');
+      iframe.style.cssText = 'width:100%;height:100%;border:none;background:#111;border-radius:8px;';
+      output.innerHTML = '';
+      output.appendChild(iframe);
+      iframe.contentDocument.open();
+      iframe.contentDocument.write(code);
+      iframe.contentDocument.close();
+      setStatus('done', '✓ Rendered');
+    }
+
+    function setStatus(type, text) {
+      runStatus.className = 'run-status ' + type;
+      runStatus.textContent = text;
+    }
+
+    runBtn.addEventListener('click', runCode);
+    clearBtn.addEventListener('click', () => { editor.value = ''; updateLineNumbers(); });
+    clearOutput.addEventListener('click', () => { output.innerHTML = '<span class="info">Natija tozalandi.</span>'; setStatus('idle', '● Tayyor'); });
+
+    // Templates
+    templateBtn.addEventListener('click', () => templateDrawer.classList.toggle('open'));
+    document.querySelectorAll('.template-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const tpl = chip.dataset.tpl;
+        const langTemplates = templates[currentLang] || templates.python;
+        if (langTemplates[tpl]) {
+          editor.value = langTemplates[tpl];
+          updateLineNumbers();
+          templateDrawer.classList.remove('open');
+        }
+      });
+    });
+  })();
+  </script>
+
   <script src="js/cyber-effects.js"></script>
   <script src="js/page-transition.js"></script>
+  <script src="js/shared-loader.js"></script>
 </body>
 </html>

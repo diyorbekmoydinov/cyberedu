@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HunterEdu.uz FAQ — Ko'p beriladigan savollar va javoblar. Platformadan foydalanish bo'yicha yordam.">
-  <title>Ko'p Beriladigan Savollar — HunterEdu.uz</title>
+  <meta name="description" content="HunterEdu.uz FAQ  Ko'p beriladigan savollar va javoblar. Platformadan foydalanish bo'yicha yordam.">
+  <title>Ko'p Beriladigan Savollar  HunterEdu.uz</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
   <style>
     .faq-hero { padding: calc(var(--nav-height) + var(--space-3xl)) 0 var(--space-2xl); text-align:center; position:relative; }
     .faq-hero::after { content:''; position:absolute; bottom:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--border-color),transparent); }
@@ -44,6 +45,14 @@
     .faq-contact h3 { margin-bottom: var(--space-sm); }
     .faq-contact p { margin-bottom: var(--space-lg); }
   </style>
+
+  <!-- PWA Setup -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 </head>
 <body>
   <div class="grid-bg"></div>
@@ -51,13 +60,17 @@
   <nav class="navbar" id="navbar">
     <div class="container">
       <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
-            <div class="nav-links" id="nav-links">
+                        <div class="nav-links" id="nav-links">
         <a href="index.html">Bosh sahifa</a>
         <a href="courses.html">Kurslar</a>
         <a href="blog.html">Blog</a>
         <a href="tools.html">Asboblar</a>
         <a href="games.html">O'yinlar</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
         <a href="forum.html">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
       </div>
       <div class="nav-actions">
         <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
@@ -74,7 +87,7 @@
 
   <section class="faq-hero">
     <div class="container">
-      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>❓</span> Yordam markazi</div>
+      <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-md);"><span>?</span> Yordam markazi</div>
       <h1>Ko'p Beriladigan <span class="text-gradient">Savollar</span></h1>
       <p style="max-width:600px;margin:var(--space-md) auto 0;">Platformadan foydalanish bo'yicha eng ko'p beriladigan savollar va ularga javoblar</p>
       <div class="faq-search">
@@ -90,48 +103,48 @@
     <div class="container">
 
       <div class="faq-cats">
-        <button class="faq-cat-btn active" data-cat="all">📋 Barchasi</button>
-        <button class="faq-cat-btn" data-cat="umumiy">🏠 Umumiy</button>
+        <button class="faq-cat-btn active" data-cat="all">📂 Barchasi</button>
+        <button class="faq-cat-btn" data-cat="umumiy">🌐 Umumiy</button>
         <button class="faq-cat-btn" data-cat="kurslar">📚 Kurslar</button>
-        <button class="faq-cat-btn" data-cat="ctf">🚩 CTF</button>
+        <button class="faq-cat-btn" data-cat="ctf">🏴 CTF</button>
         <button class="faq-cat-btn" data-cat="texnik">⚙️ Texnik</button>
-        <button class="faq-cat-btn" data-cat="hamjamiyat">👥 Hamjamiyat</button>
+        <button class="faq-cat-btn" data-cat="hamjamiyat">🤝 Hamjamiyat</button>
       </div>
 
       <div class="faq-list" id="faq-list">
 
         <div class="faq-item" data-cat="umumiy">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🏠</span><h3>HunterEdu.uz nima?</h3><div class="faq-toggle">+</div></div>
-          <div class="faq-answer"><div class="faq-answer-inner"><p>HunterEdu.uz — O'zbekistondagi birinchi o'zbek tilidagi bepul kiberxavfsizlik va dasturlash ta'lim platformasi. Bu yerda siz Python, Kali Linux, tarmoq xavfsizligi va boshqa ko'plab mavzularda darsliklar o'qishingiz, amaliy mashqlar bajarishingiz va hamjamiyatga qo'shilishingiz mumkin.</p></div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>HunterEdu.uz nima?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-answer"><div class="faq-answer-inner"><p>HunterEdu.uz  O'zbekistondagi birinchi o'zbek tilidagi bepul kiberxavfsizlik va dasturlash ta'lim platformasi. Bu yerda siz Python, Kali Linux, tarmoq xavfsizligi va boshqa ko'plab mavzularda darsliklar o'qishingiz, amaliy mashqlar bajarishingiz va hamjamiyatga qo'shilishingiz mumkin.</p></div></div>
         </div>
 
         <div class="faq-item" data-cat="umumiy">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">💰</span><h3>Kurslar pullikmi?</h3><div class="faq-toggle">+</div></div>
-          <div class="faq-answer"><div class="faq-answer-inner"><p>Yo'q! Barcha kurslar va darsliklar <strong>mutlaqo bepul</strong>. Hech qanday yashirin to'lov yoki obuna talab qilinmaydi. Bizning maqsadimiz — har bir o'zbek yoshiga IT sohasida bilim berish.</p></div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>Kurslar pullikmi?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-answer"><div class="faq-answer-inner"><p>Yo'q! Barcha kurslar va darsliklar <strong>mutlaqo bepul</strong>. Hech qanday yashirin to'lov yoki obuna talab qilinmaydi. Bizning maqsadimiz  har bir o'zbek yoshiga IT sohasida bilim berish.</p></div></div>
         </div>
 
         <div class="faq-item" data-cat="umumiy">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">📱</span><h3>Sayt telefondan ham ishlaydinmi?</h3><div class="faq-toggle">+</div></div>
-          <div class="faq-answer"><div class="faq-answer-inner"><p>Ha! Sayt to'liq responsive — ya'ni telefon, planshet va kompyuterdan bir xil qulay ishlaydi. Hech qanday ilova o'rnatish shart emas.</p></div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>Sayt telefondan ham ishlaydinmi?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-answer"><div class="faq-answer-inner"><p>Ha! Sayt to'liq responsive  ya'ni telefon, planshet va kompyuterdan bir xil qulay ishlaydi. Hech qanday ilova o'rnatish shart emas.</p></div></div>
         </div>
 
         <div class="faq-item" data-cat="kurslar">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">📚</span><h3>Kurslarni qanday boshlash mumkin?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>Kurslarni qanday boshlash mumkin?</h3><div class="faq-toggle">+</div></div>
           <div class="faq-answer"><div class="faq-answer-inner"><p>"Kurslar" sahifasiga o'ting, o'zingizga mos kursni tanlang va birinchi darsni boshlang. Ro'yxatdan o'tmasdan ham darslarni ko'rishingiz mumkin, lekin progress saqlash uchun ro'yxatdan o'tish tavsiya etiladi.</p></div></div>
         </div>
 
         <div class="faq-item" data-cat="kurslar">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">📜</span><h3>Sertifikat olsam bo'ladimi?</h3><div class="faq-toggle">+</div></div>
-          <div class="faq-answer"><div class="faq-answer-inner"><p>Ha! Kursni to'liq tugatganingizdan so'ng, <a href="certificate.html">Sertifikat</a> sahifasiga o'tib, chiroyli sertifikatni yuklab olishingiz mumkin. Uni LinkedIn, Telegram va boshqa ijtimoiy tarmoqlarda ulashishingiz ham mumkin.</p></div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>Sertifikat olsam bo'ladimi?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-answer"><div class="faq-answer-inner"><p>Ha! Kursni to'liq tugatganingizdan so'ng, <a href="faq.html">Sertifikat</a> sahifasiga o'tib, chiroyli sertifikatni yuklab olishingiz mumkin. Uni LinkedIn, Telegram va boshqa ijtimoiy tarmoqlarda ulashishingiz ham mumkin.</p></div></div>
         </div>
 
         <div class="faq-item" data-cat="kurslar">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🐍</span><h3>Qaysi kursdan boshlashim kerak?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>Qaysi kursdan boshlashim kerak?</h3><div class="faq-toggle">+</div></div>
           <div class="faq-answer"><div class="faq-answer-inner">
             <p>Bo'sh joyingiz va qiziqishingizga qarab:</p>
             <ul>
               <li><strong>Dasturlashga qiziqsangiz:</strong> Python Dasturlash Asoslari</li>
-              <li><strong>Xakerlikka qiziqsangiz:</strong> Kiberxavfsizlik Asoslari → Kali Linux</li>
+              <li><strong>Xakerlikka qiziqsangiz:</strong> Kiberxavfsizlik Asoslari ? Kali Linux</li>
               <li><strong>Sayt yaratmoqchi bo'lsangiz:</strong> Web Dasturlash Asoslari</li>
             </ul>
             <p>Yoki <a href="career.html">Kasb yo'l xaritasi</a> sahifasidan o'z kasbingizni tanlang!</p>
@@ -139,45 +152,45 @@
         </div>
 
         <div class="faq-item" data-cat="ctf">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🚩</span><h3>CTF nima?</h3><div class="faq-toggle">+</div></div>
-          <div class="faq-answer"><div class="faq-answer-inner"><p><strong>CTF (Capture The Flag)</strong> — kiberxavfsizlik sohasidagi interaktiv musobaqalar. Sizga turli xil qiyinlikdagi masalalar beriladi va siz "bayroqni" (flag) topishingiz kerak. Bu amaliy ko'nikmalarni oshirishning eng yaxshi usuli!</p></div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>CTF nima?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-answer"><div class="faq-answer-inner"><p><strong>CTF (Capture The Flag)</strong>  kiberxavfsizlik sohasidagi interaktiv musobaqalar. Sizga turli xil qiyinlikdagi masalalar beriladi va siz "bayroqni" (flag) topishingiz kerak. Bu amaliy ko'nikmalarni oshirishning eng yaxshi usuli!</p></div></div>
         </div>
 
         <div class="faq-item" data-cat="ctf">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🏆</span><h3>XP qanday ishlaydi?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>XP qanday ishlaydi?</h3><div class="faq-toggle">+</div></div>
           <div class="faq-answer"><div class="faq-answer-inner">
-            <p>XP (Experience Points) — tajriba ballari. Siz quyidagi usullar bilan XP yig'ishingiz mumkin:</p>
+            <p>XP (Experience Points)  tajriba ballari. Siz quyidagi usullar bilan XP yig'ishingiz mumkin:</p>
             <ul>
-              <li>📖 Darsliklar o'qish — har bir dars uchun 10 XP</li>
-              <li>🚩 CTF mashqlarni yechish — 20-50 XP</li>
-              <li>📝 Viktorina — to'g'ri javob uchun 5 XP</li>
-              <li>💬 Forumda javob berish — 5 XP</li>
+              <li>📖 Darsliklar o'qish  har bir dars uchun 10 XP</li>
+              <li>🏴 CTF mashqlarni yechish  20-50 XP</li>
+              <li>❓ Viktorina  to'g'ri javob uchun 5 XP</li>
+              <li>💬 Forumda javob berish  5 XP</li>
             </ul>
             <p>Ko'proq XP yig'sangiz, <a href="leaderboard.html">Reyting</a> doskasida o'rningiz oshadi!</p>
           </div></div>
         </div>
 
         <div class="faq-item" data-cat="texnik">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">💻</span><h3>Online kod yozish qanday ishlaydi?</h3><div class="faq-toggle">+</div></div>
-          <div class="faq-answer"><div class="faq-answer-inner"><p><a href="compiler.html">Kod yozish</a> sahifasida Python kodingizni brauzerda yozishingiz va natijani ko'rishingiz mumkin. Hech narsa o'rnatish shart emas — barcha hisoblash serverda bajariladi.</p></div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>Online kod yozish qanday ishlaydi?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-answer"><div class="faq-answer-inner"><p><a href="compiler.html">Kod yozish</a> sahifasida Python kodingizni brauzerda yozishingiz va natijani ko'rishingiz mumkin. Hech narsa o'rnatish shart emas  barcha hisoblash serverda bajariladi.</p></div></div>
         </div>
 
         <div class="faq-item" data-cat="texnik">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">⚙️</span><h3>Terminal sahifasi qanday ishlaydi?</h3><div class="faq-toggle">+</div></div>
-          <div class="faq-answer"><div class="faq-answer-inner"><p><a href="terminal.html">Terminal</a> sahifasi — Linux terminalini simulyatsiya qiluvchi interaktiv muhit. Bu yerda asosiy Linux buyruqlarini amaliy ravishda mashq qilishingiz mumkin, haqiqiy tizimga zarar yetkazmagan holda.</p></div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>Terminal sahifasi qanday ishlaydi?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-answer"><div class="faq-answer-inner"><p><a href="terminal.html">Terminal</a> sahifasi  Linux terminalini simulyatsiya qiluvchi interaktiv muhit. Bu yerda asosiy Linux buyruqlarini amaliy ravishda mashq qilishingiz mumkin, haqiqiy tizimga zarar yetkazmagan holda.</p></div></div>
         </div>
 
         <div class="faq-item" data-cat="texnik">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🔧</span><h3>Onlayn asboblar xavfsizmi?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>Onlayn asboblar xavfsizmi?</h3><div class="faq-toggle">+</div></div>
           <div class="faq-answer"><div class="faq-answer-inner"><p>Ha, to'liq xavfsiz! Barcha <a href="tools.html">onlayn asboblar</a> (Hash Generator, Base64, Parol tekshiruvi va boshqalar) sizning brauzeringizda mahalliy ravishda ishlaydi. Hech qanday ma'lumot serverga yuborilmaydi.</p></div></div>
         </div>
 
         <div class="faq-item" data-cat="hamjamiyat">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">👥</span><h3>Hamjamiyatga qanday qo'shilish mumkin?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>Hamjamiyatga qanday qo'shilish mumkin?</h3><div class="faq-toggle">+</div></div>
           <div class="faq-answer"><div class="faq-answer-inner">
             <p>Bizning hamjamiyatga har kim birlashtirishi mumkin:</p>
             <ul>
-              <li>📱 <strong>Telegram:</strong> @HunterEdu_uz guruhiga qo'shiling</li>
+              <li>📱 <strong>Telegram:</strong> @HunterProjects_uz guruhiga qo'shiling</li>
               <li>💬 <strong>Forum:</strong> <a href="forum.html">Forum</a>da savol bering va javob bering</li>
               <li>🏆 <strong>Reyting:</strong> XP yig'ib, <a href="leaderboard.html">leaderboard</a>da o'z o'rningizni egallang</li>
             </ul>
@@ -185,21 +198,21 @@
         </div>
 
         <div class="faq-item" data-cat="hamjamiyat">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🤝</span><h3>Loyihaga qanday hissa qo'shish mumkin?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>Loyihaga qanday hissa qo'shish mumkin?</h3><div class="faq-toggle">+</div></div>
           <div class="faq-answer"><div class="faq-answer-inner">
-            <p>HunterEdu — ochiq hamjamiyat loyihasi. Siz quyidagi usullar bilan hissa qo'shishingiz mumkin:</p>
+            <p>HunterEdu  ochiq hamjamiyat loyihasi. Siz quyidagi usullar bilan hissa qo'shishingiz mumkin:</p>
             <ul>
-              <li>📝 Maqolalar yozish va yuborish</li>
+              <li>✍️ Maqolalar yozish va yuborish</li>
               <li>🐛 Xatolarni topib xabar berish</li>
-              <li>💡 Yangi kurslar taklif etish</li>
+              <li>🆕 Yangi kurslar taklif etish</li>
               <li>🌐 Tarjima qilishda yordam berish</li>
-              <li>📢 Do'stlaringizga platforma haqida aytib berish</li>
+              <li>🤝 Do'stlaringizga platforma haqida aytib berish</li>
             </ul>
           </div></div>
         </div>
 
         <div class="faq-item" data-cat="umumiy">
-          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🌍</span><h3>Sayt qaysi tillarda mavjud?</h3><div class="faq-toggle">+</div></div>
+          <div class="faq-question" onclick="toggleFaq(this)"><span class="icon">🗣️</span><h3>Sayt qaysi tillarda mavjud?</h3><div class="faq-toggle">+</div></div>
           <div class="faq-answer"><div class="faq-answer-inner"><p>Hozirda sayt asosan <strong>o'zbek tilida</strong> ishlaydi. Ingliz tilida ham ba'zi materiallar mavjud. Kelajakda rus tilini ham qo'shish rejalashtirilmoqda.</p></div></div>
         </div>
 
@@ -207,12 +220,12 @@
 
       <!-- Contact -->
       <div class="faq-contact">
-        <div style="font-size:2.5rem;margin-bottom:var(--space-md);">💬</div>
+        <div style="font-size:2.5rem;margin-bottom:var(--space-md);">🔥</div>
         <h3>Savolingiz topilmadimi?</h3>
-        <p>Bizga to'g'ridan-to'g'ri murojaat qiling — tezda javob beramiz!</p>
+        <p>Bizga to'g'ridan-to'g'ri murojaat qiling  tezda javob beramiz!</p>
         <div style="display:flex;gap:var(--space-sm);justify-content:center;flex-wrap:wrap;">
-          <a href="https://t.me/HunterProjects_uz" target="_blank" class="btn btn-primary btn-sm">📱 Telegram orqali yozish</a>
-          <a href="mailto:info@hunteredu.uz" class="btn btn-secondary btn-sm">📧 Email yuborish</a>
+          <a href="https://t.me/HunterProjects_uz" target="_blank" class="btn btn-primary btn-sm">🔥 Telegram orqali yozish</a>
+          <a href="mailto:info@hunteredu.uz" class="btn btn-secondary btn-sm">✉️ Email yuborish</a>
           <a href="forum.html" class="btn btn-ghost btn-sm">💬 Forumda so'rang</a>
         </div>
       </div>
@@ -239,9 +252,9 @@
           </ul>
         </div>
         <div class="footer-col"><h4>Amaliyot</h4><ul><li><a href="ctf.html">CTF</a></li><li><a href="games.html">O'yinlar</a></li></ul></div>
-        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="#">Telegram: @HunterEdu_uz</a></li></ul></div>
+        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="https://t.me/HunterProjects_uz">Telegram: @HunterProjects_uz</a></li></ul></div>
       </div>
-      <div class="footer-bottom"><span>© 2026 HunterEdu.uz</span><span>O'zbekiston 🇺🇿</span></div>
+      <div class="footer-bottom"><span> 2026 HunterEdu.uz</span><span>O'zbekiston 🇺🇿</span></div>
     </div>
   </footer>
 
@@ -278,5 +291,22 @@
   </script>
   <script src="js/cyber-effects.js"></script>
   <script src="js/page-transition.js"></script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(registration => {
+            console.log('[PWA] ServiceWorker registered with scope:', registration.scope);
+          })
+          .catch(error => {
+            console.error('[PWA] ServiceWorker registration failed:', error);
+          });
+      });
+    }
+  </script>
+
+  <script src="js/shared-loader.js"></script>
 </body>
 </html>

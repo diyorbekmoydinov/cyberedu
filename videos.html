@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Darsliklar | HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
+  <style>
+    .videos-page { padding-top: calc(var(--nav-height) + 40px); min-height: 100vh; }
+
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-xl); }
+
+    .video-card {
+      background: var(--gradient-card); border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl); overflow: hidden; transition: all 0.3s ease; cursor: pointer;
+    }
+    .video-card:hover { transform: translateY(-4px); border-color: var(--border-hover); box-shadow: 0 8px 30px rgba(0,255,136,0.08); }
+
+    .video-thumb {
+      position: relative; aspect-ratio: 16/9; background: linear-gradient(135deg, #0f1923, #1a2332);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .video-thumb-icon { font-size: 3rem; opacity: 0.3; position: absolute; }
+    .video-play-btn {
+      width: 60px; height: 60px; border-radius: 50%; background: rgba(0,255,136,0.15);
+      border: 2px solid rgba(0,255,136,0.4); display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s; z-index: 1;
+    }
+    .video-play-btn::after { content: '▶'; color: var(--accent-green); font-size: 1.2rem; margin-left: 3px; }
+    .video-card:hover .video-play-btn { background: rgba(0,255,136,0.25); transform: scale(1.1); }
+
+    .video-duration {
+      position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.8);
+      padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-family: var(--font-mono);
+      color: var(--text-primary);
+    }
+    .video-badge {
+      position: absolute; top: 8px; left: 8px; padding: 3px 10px; border-radius: var(--radius-full);
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+    }
+    .video-badge.free { background: rgba(0,255,136,0.15); color: var(--accent-green); }
+    .video-badge.new { background: rgba(255,107,157,0.15); color: #ff6b9d; }
+
+    .video-info { padding: var(--space-lg); }
+    .video-info h3 { font-size: 1rem; margin-bottom: 6px; line-height: 1.4; }
+    .video-info p { font-size: 0.8rem; color: var(--text-tertiary); margin-bottom: var(--space-sm); }
+    .video-meta { display: flex; gap: var(--space-md); font-size: 0.75rem; color: var(--text-tertiary); }
+
+    .filter-tabs {
+      display: flex; gap: var(--space-sm); margin-bottom: var(--space-2xl); flex-wrap: wrap;
+      justify-content: center;
+    }
+    .filter-tab {
+      padding: 8px 18px; border-radius: var(--radius-full); border: 1px solid var(--border-glass);
+      background: transparent; color: var(--text-secondary); cursor: pointer; font-size: 0.85rem;
+      font-weight: 600; transition: all 0.3s; font-family: inherit;
+    }
+    .filter-tab:hover { border-color: var(--border-hover); color: var(--text-primary); }
+    .filter-tab.active {
+      background: var(--gradient-primary); border-color: transparent;
+      color: var(--text-inverse); box-shadow: 0 4px 15px rgba(0,255,136,0.2);
+    }
+
+    /* Video Modal */
+    .video-modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9999;
+      display: none; align-items: center; justify-content: center; padding: var(--space-xl);
+    }
+    .video-modal.active { display: flex; }
+    .video-modal-content { width: 100%; max-width: 900px; }
+    .video-modal-close {
+      position: absolute; top: 20px; right: 20px; font-size: 2rem; color: #fff;
+      cursor: pointer; background: none; border: none; z-index: 10;
+    }
+    .video-modal iframe { width: 100%; aspect-ratio: 16/9; border: none; border-radius: var(--radius-lg); }
+
+    @media (max-width: 768px) {
+      .video-grid { grid-template-columns: 1fr; }
+      .filter-tabs { overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; padding-bottom: 8px; }
+      .filter-tab { white-space: nowrap; flex-shrink: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        Hunter<span>Edu</span>
+      </a>
+                  <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
+        <a href="forum.html">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="videos-page">
+    <div class="container">
+      <div style="text-align:center; margin-bottom: var(--space-2xl);" class="">
+        <div class="section-tag" style="display:inline-flex; margin-bottom: var(--space-md);"><span>📹</span> Video Kurslar</div>
+        <h1>Video <span class="text-gradient">Darsliklar</span></h1>
+        <p style="color:var(--text-secondary); max-width:550px; margin: var(--space-md) auto 0;">Professional IT darslarni video formatda ko'ring. Tushunish osonroq!</p>
+      </div>
+
+      <div class="filter-tabs ">
+        <button class="filter-tab active" onclick="filterVideos('all', this)">Hammasi</button>
+        <button class="filter-tab" onclick="filterVideos('python', this)">🐍 Python</button>
+        <button class="filter-tab" onclick="filterVideos('cyber', this)">🛡️ Kiberxavfsizlik</button>
+        <button class="filter-tab" onclick="filterVideos('web', this)">🌐 Web</button>
+        <button class="filter-tab" onclick="filterVideos('linux', this)">🐧 Linux</button>
+        <button class="filter-tab" onclick="filterVideos('ai', this)">🤖 AI</button>
+      </div>
+
+      <div class="video-grid" id="video-grid"></div>
+    </div>
+  </main>
+
+  <!-- Video Modal -->
+  <div class="video-modal" id="video-modal" onclick="closeVideoModal(event)">
+    <button class="video-modal-close" onclick="closeVideoModal()">&times;</button>
+    <div class="video-modal-content">
+      <iframe id="video-iframe" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/cyber-effects.js"></script>
+  <script>
+    const videos = [
+      { id: 1, title: "Python dasturlash tili | Imkoniyatlar", desc: "Python nima va u bilan nimalar qilish mumkin — o'zbek tilida", cat: "python", duration: "15:20", views: "2.4K", badge: "free", yt: "_f8cpjAz0sw", icon: "🐍" },
+      { id: 2, title: "1-dastur | Python dasturlash tili", desc: "Python'da birinchi dasturingizni yozing — o'zbek tilida tushuntirish", cat: "python", duration: "18:20", views: "1.8K", badge: "free", yt: "fj_GLU344bQ", icon: "🐍" },
+      { id: 3, title: "#1 dars | Kirish darsi | Python", desc: "Python dasturlash tiliga kirish — noldan boshlash uchun", cat: "python", duration: "22:15", views: "1.5K", badge: "free", yt: "73WtJpt_4gA", icon: "🐍" },
+      { id: 4, title: "Kiberxavfsizlik nima va sertifikatlar", desc: "Kiberxavfsizlik sohasiga kirish va xalqaro sertifikatlar haqida", cat: "cyber", duration: "15:40", views: "3.1K", badge: "free", yt: "7Q1ZqC4DptQ", icon: "🛡️" },
+      { id: 5, title: "Kiber Xavfsizlik — 2-dars", desc: "Kiberxavfsizlik asoslari va amaliy ko'nikmalar — o'zbek tilida", cat: "cyber", duration: "25:10", views: "2.2K", badge: "free", yt: "hC2UJpxgj5g", icon: "🔍" },
+      { id: 6, title: "Kiber Xavfsizlik — 3-dars", desc: "Tarmoq xavfsizligi va himoya usullari — o'zbek tilida", cat: "cyber", duration: "20:30", views: "1.9K", badge: "new", yt: "0OStMi8cDpo", icon: "🛡️" },
+      { id: 7, title: "001. HTML Kirish darsi", desc: "HTML asoslari — web sahifalar yaratishni o'rganamiz", cat: "web", duration: "14:30", views: "4.0K", badge: "free", yt: "WVHcX-oYlgA", icon: "🌐" },
+      { id: 8, title: "002. Kerakli dasturlar (HTML/CSS)", desc: "Web dasturlash uchun zarur bo'lgan dasturlarni o'rnatish", cat: "web", duration: "12:45", views: "2.8K", badge: "free", yt: "lRjECaLlucg", icon: "🎨" },
+      { id: 9, title: "1-dars | Linux terminal asoslari", desc: "Linux terminalida ishlashni o'rganish — o'zbek tilida", cat: "linux", duration: "30:00", views: "1.9K", badge: "free", yt: "YxMQ-QInmhs", icon: "🐧" },
+      { id: 10, title: "2-dars | Linux terminal buyruqlari", desc: "Asosiy Linux buyruqlari va fayllar bilan ishlash", cat: "linux", duration: "28:15", views: "1.5K", badge: "free", yt: "cM7bdt1pyVE", icon: "🐧" },
+      { id: 11, title: "Sun'iy intellektlar kursi", desc: "AI va Machine Learning asoslari — o'zbek tilida", cat: "ai", duration: "19:50", views: "1.2K", badge: "new", yt: "eCkuazw-DNU", icon: "🤖" },
+      { id: 12, title: "Sun'iy Intellektga kirish", desc: "AI nima va u qanday ishlaydi — boshlang'ich kurs", cat: "ai", duration: "35:20", views: "980", badge: "new", yt: "bVxdpW8Q9Go", icon: "🤖" },
+    ];
+
+    function renderVideos(filter = 'all') {
+      const grid = document.getElementById('video-grid');
+      const filtered = filter === 'all' ? videos : videos.filter(v => v.cat === filter);
+      grid.innerHTML = filtered.map(v => `
+        <div class="video-card" onclick="openVideoModal('${v.yt}')">
+          <div class="video-thumb">
+            <div class="video-thumb-icon">${v.icon}</div>
+            <div class="video-play-btn"></div>
+            <span class="video-duration">${v.duration}</span>
+            <span class="video-badge ${v.badge}">${v.badge === 'free' ? 'Bepul' : 'Yangi'}</span>
+          </div>
+          <div class="video-info">
+            <h3>${v.title}</h3>
+            <p>${v.desc}</p>
+            <div class="video-meta">
+              <span>👁 ${v.views} ko'rish</span>
+              <span>⏱ ${v.duration}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterVideos(cat, btn) {
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderVideos(cat);
+    }
+
+    function openVideoModal(ytId) {
+      document.getElementById('video-iframe').src = `https://www.youtube.com/embed/${ytId}?autoplay=1`;
+      document.getElementById('video-modal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoModal(e) {
+      if (e && e.target !== e.currentTarget && !e.target.classList.contains('video-modal-close')) return;
+      document.getElementById('video-iframe').src = '';
+      document.getElementById('video-modal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    renderVideos();
+  </script>
+  <script src="js/shared-loader.js"></script>
+</body>
+</html>

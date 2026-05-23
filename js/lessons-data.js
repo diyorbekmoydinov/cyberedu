@@ -3,41 +3,1230 @@ const lessonData = {
     title: "Python 10x: Noldan Mutaxassisgacha",
     description: "Xakerlik sirlari va 35 bosqichdan iborat eng mukammal Python yo'riqnomasi.",
     chapters: [
-      { id: "ch1", title: "1-dars: Tizimga Kirish (Hello World)", duration: "10 min", xp: 15, content: `<h2>Python — Sizning kiber-qurolingiz</h2><p>Python o'qish va yozish uchun eng oson tildir. O'ng tarafdagi Qora oynada xakerning ilk vazifasi - ekranga matn chiqarishni sinang!</p><pre><code class="language-python"># Ilk kod! \nprint("Hello, HunterEdu!")\nprint("Terminal faol...")</code></pre><blockquote class="info-quote">💡 Kodni yozib <b>▶ Ishga tushirish</b> tugmasini bosing.</blockquote>` },
-      { id: "ch2", title: "2-dars: Xotira Qutilari (O'zgaruvchilar)", duration: "15 min", xp: 20, content: `<h2>O'zgaruvchilar</h2><p>Serverdan o'g'irlangan raqamlarni biror harf yozilgan qutida (o'zgaruvchida) saqlaymiz.</p><pre><code class="language-python">hacker = "Mr.Robot"\ndaraja = 99\nvip_mi = True\nprint(hacker, daraja, vip_mi)</code></pre><p>Str, Int, Float, Bool kabi tiplar aynan ma'lumot qandayligini bildiradi.</p>` },
-      { id: "ch3", title: "3-dars: Himoya devori (If/Elif/Else)", duration: "20 min", xp: 25, content: `<h2>Shartlar va Mantiq</h2><p>Qachon ruxsat berish yoki bloklashni kompyuter mustaqil hal qiladi:</p><pre><code class="language-python">parol = "root"\nif parol == "root":\n    print("Kirdingiz!")\nelse:\n    print("Xato!")</code></pre>` },
-      { id: "ch4", title: "4-dars: Mantiqiy Qopqonlar (and, or, not)", duration: "20 min", xp: 30, content: `<h2>Murakkab Qulf</h2><pre><code class="language-python">ip = "192.168.1.1"\nadmin_mi = True\nif ip == "192.168.1.1" and admin_mi:\n    print("Root ruxsati berildi.")</code></pre>` },
-      { id: "ch5", title: "5-dars: Cheksiz Hujum (For va While)", duration: "25 min", xp: 35, content: `<h2>Sikllar - Tinimsiz takrorlash</h2><p>Avtomatlashtirilgan DDoS yoki parolni iteratsiya qilish sirlari:</p><pre><code class="language-python">for i in range(1, 6):\n    print(f"Hujum to'lqini {i}")\n\n# While cheksizligi\nson = 5\nwhile son > 0:\n    print("Tayyor! Qolgan soniya:", son)\n    son = son - 1</code></pre>` },
-      { id: "ch6", title: "6-dars: Qurollar Zanjiri (List va Tuple)", duration: "25 min", xp: 40, content: `<h2>Ro'yxatlar (Lists)</h2><p>Ro'yxat kvadrat qavsda yaraladi.</p><pre><code class="language-python">arsenal = ["Nmap", "Wireshark"]\narsenal.append("Metasploit")\nprint(arsenal[0])</code></pre>` },
-      { id: "ch7", title: "7-dars: Baza Asosi (Dictionaries)", duration: "30 min", xp: 40, content: `<h2>Lug'atlar</h2><p>Jadval strukturasi:</p><pre><code class="language-python">nishon = {"ism": "Vali", "yosh": 25}\nprint(nishon["ism"])</code></pre>` },
-      { id: "ch8", title: "8-dars: Shablon yaratish (Funksiyalar)", duration: "30 min", xp: 45, content: `<h2>def orqali blok yozish</h2><pre><code class="language-python">def hujum(ip):\n    return ip + " ga ulandik!"\nprint(hujum("10.0.0.1"))</code></pre>` },
-      { id: "ch9", title: "9-dars: Matn bilan sirlashish (String Methods)", duration: "30 min", xp: 45, content: `<h2>Matnlarni burish, kesish, qo'shish</h2><p>Eng ko'p ishlatiladigan vosita - bu String (Satr)lardir!</p><pre><code class="language-python">sirli_soz = "  Cyber EDU  "\ntoza = sirli_soz.strip()\nprint(toza.lower())\nprint(toza.split(" "))\n</code></pre>` },
-      { id: "ch10", title: "10-dars: Try / Except - Qulashdan himoya", duration: "25 min", xp: 40, content: `<h2>Himoya Qutqaruvchisi</h2><pre><code class="language-python">try:\n    x = 10 / 0\nexcept ZeroDivisionError:\n    print("Nolga bo'lish mumkin emas!")</code></pre>` },
-      { id: "ch11", title: "11-dars: OOP (Classlar va Obyektlar)", duration: "40 min", xp: 60, content: `<h2>Class arxitekturasi</h2><pre><code class="language-python">class Xaker:\n    def __init__(self, ism):\n        self.ism = ism\n    def salom(self):\n        print("Men", self.ism)\n\nh = Xaker("ZeroCool")\nh.salom()</code></pre>` },
-      { id: "ch12", title: "12-dars: OOP (Merosxo'rlik)", duration: "35 min", xp: 55, content: `<h2>Inheritance</h2><p>Tayyor kodni o'g'irlash siri :)</p><pre><code class="language-python">class Odam:\n    jon = 100\n\nclass Ask(Odam):\n    qurol = "AK-47"\n\na = Ask()\nprint(a.jon, a.qurol)</code></pre>` },
-      { id: "ch13", title: "13-dars: Modullar (Math, Random)", duration: "30 min", xp: 50, content: `<h2>Tayyor asboblar</h2><pre><code class="language-python">import random\nimport math\nprint(random.randint(100, 999))\nprint(math.sqrt(64))</code></pre>` },
-      { id: "ch14", title: "14-dars: Qisqa yo'l (List Comprehensions)", duration: "30 min", xp: 50, content: `<h2>1 Qatorlik mo'jiza</h2><p>Barcha looplarni 1 qatorda tezkor ochish:</p><pre><code class="language-python">sonlar = [1, 2, 3, 4, 5]\nkvadratlar = [s * s for s in sonlar]\nprint(kvadratlar)</code></pre>` },
-      { id: "ch15", title: "15-dars: Murakkab Lug'atlar (Nested Dicts)", duration: "35 min", xp: 55, content: `<h2>Katta JSON malumotlari haqida</h2><p>Ichma-ich malumot:</p><pre><code class="language-python">server = {\n  'tizim': {'nom': 'Ubuntu', 'ip': '1.1.1.1'},\n  'portlar': [80, 443]\n}\nprint(server['tizim']['ip'])</code></pre>` },
-      { id: "ch16", title: "Masala #1: Tub sonlar", duration: "35 min", xp: 60, content: `<h2>Tub sonlarni aniqlash mantiqi</h2><pre><code class="language-python">def is_prime(n):\n    if n < 2: return False\n    for i in range(2, int(n**0.5)+1):\n        if n % i == 0: return False\n    return True\nprint("17 tub sonmi?", is_prime(17))</code></pre>` },
-      { id: "ch17", title: "Masala #2: Polindrom va So'z o'yinlari", duration: "25 min", xp: 50, content: `<h2>Polindrom</h2><pre><code class="language-python">def is_pal(w):\n    return w == w[::-1]\nprint('kiyik', is_pal('kiyik'))</code></pre>` },
-      { id: "ch18", title: "Masala #3: Fibonachchi Ketma-Ketligi", duration: "30 min", xp: 60, content: `<h2>Tabiat raqamlari</h2><pre><code class="language-python">a, b = 0, 1\nfor _ in range(10):\n    print(a, end=" ")\n    a, b = b, a + b</code></pre>` },
-      { id: "ch19", title: "Masala #4: Saralash (Bubble Sort)", duration: "40 min", xp: 70, content: `<h2>Qo'lda tartiblash algoritmi</h2><pre><code class="language-python">arr = [10, 3, 1, 9]\nfor i in range(len(arr)):\n   for j in range(0, len(arr)-i-1):\n       if arr[j] > arr[j+1]:\n           arr[j], arr[j+1] = arr[j+1], arr[j]\nprint(arr)</code></pre>` },
-      { id: "ch20", title: "Masala #5: Rekursiya Falsafasi", duration: "30 min", xp: 70, content: `<h2>O'zini o'zi chaqiruvchi algoritm</h2><pre><code class="language-python">def fakt(n):\n    if n == 1: return 1\n    return n * fakt(n-1)\nprint("6! = ", fakt(6))</code></pre>` },
-      { id: "ch21", title: "21-dars: Map va Filter funksiyalari", duration: "35 min", xp: 60, content: `<h2>Funksional Dasturlash Asoslari</h2><pre><code class="language-python">sonlar = [1, 2, 3, 4]\n# Map qanday ishlaydi\nkvadrat = list(map(lambda x: x*x, sonlar))\nprint("Kvadratlari:", kvadrat)</code></pre>` },
-      { id: "ch22", title: "22-dars: Dunder (Magic) Methods yoxud Klass sehri", duration: "40 min", xp: 80, content: `<h2>__str__, __add__, __len__ degan narsalar nima?</h2><pre><code class="language-python">class Qurol:\n    def __init__(self, dam):\n        self.dam = dam\n    def __add__(self, boshqasi):\n        return self.dam + boshqasi.dam\n\nq1 = Qurol(50)\nq2 = Qurol(20)\nprint("Umumiy zarar:", q1 + q2)</code></pre>` },
-      { id: "ch23", title: "23-dars: Generator va Yield (Cheksiz energiya)", duration: "35 min", xp: 80, content: `<h2>Return vs Yield: RAM ni portlatmasdan ishlash</h2><pre><code class="language-python">def cheksiz_sanoq():\n    i = 0\n    while True:\n        yield i\n        i += 1\n\ng = cheksiz_sanoq()\nprint(next(g)) # 0\nprint(next(g)) # 1\n</code></pre>` },
-      { id: "ch24", title: "24-dars: Dekoratorlar (@) — Boshqa kodlarni O'zgartirish", duration: "45 min", xp: 90, content: `<h2>Birovning kodiga teginmasdan o'zgartirish sehri</h2><pre><code class="language-python">def qorovul(func):\n    def o_rab_olingan():\n        print("✅ Eshik ochildi, Ichkariga o'tingiz.")\n        func() # Asl funksiyani yurgizamiz\n    return o_rab_olingan\n\n@qorovul\ndef kassa():\n    print("... Pullarni hozir sanayapman ...")\n\nkassa()</code></pre>` },
-      { id: "ch25", title: "25-dars: Fayllar va Papkalar Menejeri", duration: "40 min", xp: 80, content: `<h2>Kompyuterdagi barcha papkalarni nazorat qilish</h2><pre><code class="language-python">print("Haqiqiy Desktopda ishlating:\\nimport os\\nos.mkdir('hacker_papka')")</code></pre>` },
-      { id: "ch26", title: "26-dars: Xususiy Xatolar Mutaxassisi (Raise Exception)", duration: "35 min", xp: 60, content: `<h2>Zarur vaziyatda qasddan xato berish</h2><pre><code class="language-python">yoshi = -5\ntry:\n    if yoshi < 0:\n        raise Exception("Yoshi manfiy bo'lishi mumkin emas!")\nexcept Exception as e:\n    print("XATO:", e)</code></pre>` },
-      { id: "ch27", title: "27-dars: Muntazam Ifodalar (RegEx)", duration: "40 min", xp: 90, content: `<h2>Textlar Ichidan telefon qidirish</h2><pre><code class="language-python">import re\nchat = "Menga sms yozing: +998991234567"\njavob = re.findall(r'\\+998\\d{9}', chat)\nprint("Topilgan:", javob)</code></pre>` },
-      { id: "ch28", title: "28-dars: Ma'lumotlar Bazasi Intro (Database/SQL)", duration: "45 min", xp: 80, content: `<h2>Xakerlik nimadan foyda topadi? - DB!</h2><pre><code class="language-python">db_foydalanuvchilar = [\n   {"id": 1, "mony": 500},\n   {"id": 2, "mony": 100} \n]\ndef SELECT_WHERE(min):\n    return [d for d in db_foydalanuvchilar if d["mony"] > min]\n\nprint("Eng boylar: ", SELECT_WHERE(200))</code></pre>` },
-      { id: "ch29", title: "29-dars: Asyncron Dasturlash Asoslari", duration: "45 min", xp: 100, content: `<h2>Sinchron vs Asyncron</h2><pre><code class="language-python">print("import asyncio\\nasync def get_data():\\n    await asyncio.sleep(1)\\n    return 'Hello'")</code></pre>` },
-      { id: "ch30", title: "30-dars: Advanced OOP - Xususiyatlarni Yopish", duration: "40 min", xp: 90, content: `<h2>Qulf urilgan ma'lumotlar (Encapsulation)</h2><pre><code class="language-python">class Obyekt:\n    def __init__(self):\n        self.__sekret = "Bank Parolim"\n\n    def get_maxfiy(self):\n        return self.__sekret \n\no = Obyekt()\nprint(o.get_maxfiy())</code></pre>` },
-      { id: "ch31", title: "31-dars: API Va API-Key bilan Tanishish", duration: "30 min", xp: 70, content: `<h2>API Bilan ishlash</h2><pre><code class="language-python">import json\njson_malumot = '{"harorat": 24, "namlik": 60}'\ntarqatilgan = json.loads(json_malumot)\nprint("Muvaffaqiyatli tortilan json!\\n", tarqatilgan['harorat'])</code></pre>` },
-      { id: "ch32", title: "32-dars: Data Tahliliga Kirish", duration: "40 min", xp: 80, content: `<h2>Ma'lumotlarni Pishirish sirlari!</h2><pre><code class="language-python">matrix = [\n   [1, 2],\n   [3, 4]\n]\ntrans = [[row[i] for row in matrix] for i in range(2)]\nprint(trans)</code></pre>` },
-      { id: "ch33", title: "Masala #6: Vigenere Kriptografiyasi", duration: "45 min", xp: 120, content: `<h2>Parij Qirol saroylaridan chiqqan kod</h2><pre><code class="language-python">def sifrlash(key, matn):\n    return "".join(chr((ord(c) - 65 + ord(key[i%len(key)])-65)%26+65) for i,c in enumerate(matn))\nprint(sifrlash("KEY", "HELLO"))</code></pre>` },
-      { id: "ch34", title: "Masala #7: Qo'rg'ondan Qochish Agloritmi", duration: "50 min", xp: 120, content: `<h2>Labirint (Breadth First Search)</h2><pre><code class="language-python">graph = {'A':['B'],'B':['C'],'C':[]}\nvisited, navbat = [], ['A']\nwhile navbat:\n  m = navbat.pop(0)\n  if m not in visited:\n    visited.append(m)\n    navbat.extend(graph[m])\nprint(visited)</code></pre>` },
-      { id: "ch35", title: "35-dars - DAHOLAR UCHUN: Kiber Ob-Havo Boti!", duration: "50 min", xp: 200, content: `<h2>Requests moduli amalda!</h2><pre><code class="language-python">import requests\ndef iqlim():\n    javob = requests.get("https://wttr.in/Tashkent")\n    if javob.status_code == 200:\n        print(javob.text)\n    else:\n        print("Xato")\niqlim()</code></pre>` }
+      { id: "ch1", title: "1-dars: Tizimga Kirish (Hello World) va Python Tarixi", duration: "15 min", xp: 15, content: `<h2>Python — Sizning kiber-qurolingiz va uning kelib chiqishi</h2>
+<p>Python o'qish va yozish uchun eng oson tildir, ammo uning ortida qiziqarli tarix yotadi. Python 1980-yillarning oxirida Niderlandiyalik dasturchi <strong>Guido van Rossum</strong> tomonidan yaratilgan va birinchi marta 1991-yilda ommaga e'lon qilingan. Guido bu tilni ABC deb nomlangan boshqa bir tilning kamchiliklarini to'g'rilash va dasturlashni inson tiliga imkon qadar yaqinlashtirish maqsadi bilan yozib chiqqan.</p>
+
+<h3>Nega aynan "Python"?</h3>
+<p>Ko'pchilik o'ylaganidek, tilning nomi ilon (Piton) nomidan olinmagan. Guido van Rossum o'sha paytda mashhur bo'lgan Britaniyaning komedik teleko'rsatuvi — <em>"Monty Python's Flying Circus"</em> muxlisi edi va dasturlash tilini aynan shu ko'rsatuv sharafiga shunday atagan.</p>
+
+<h3>Nima uchun Python'ni o'rganishimiz kerak?</h3>
+<ul>
+  <li><strong>Soddalik va O'qishga qulaylik:</strong> Python kodi deyarli oddiy ingliz tiliga o'xshaydi. Bu esa dasturni yozishdan ko'ra, uning mantig'iga ko'proq e'tibor qaratish imkonini beradi.</li>
+  <li><strong>Kiberxavfsizlikdagi o'rni:</strong> Xavfsizlik mutaxassislari, Pentesterlar va xakerlar turli tarmoq skriptlari, exploitlar va avtomatlashtirilgan vositalarni yozishda Python'dan keng foydalanadilar.</li>
+  <li><strong>Boy kutubxonalar:</strong> Python'da deyarli barcha narsa uchun tayyor kod (kutubxona) mavjud. Tarmoqqa ulanish, sun'iy intellekt yaratish yoki ma'lumotlarni tahlil qilish uchun noldan kod yozishingiz shart emas.</li>
+</ul>
+
+<h3>Kelajakda bizga nimaga kerak bo'ladi?</h3>
+<p>Python nafaqat bugungi kunning, balki kelajakning ham asosiy tilidir. <strong>Sun'iy Intellekt (AI)</strong>, Data Science, Machine Learning va avtomatlashtirish kabi eng tez rivojlanayotgan sohalar to'g'ridan-to'g'ri Python'ga bog'langan. Agar siz kompyuterlarni o'z izmingizga bo'ysundirib, katta tizimlarni himoya qilishni yoki ulardagi zaifliklarni topishni (Hacking) maqsad qilgan bo'lsangiz, Python sizning birinchi va eng ishonchli qurolingizga aylanadi.</p>
+
+<p>Keling, ilk qadamingizni tashlaymiz. O'ng tarafdagi Qora oynada xakerning ilk vazifasi - ekranga matn chiqarishni sinang!</p>
+
+<pre><code class="language-python"># Ilk kod! \nprint("Hello, HunterEdu!")\nprint("Terminal faol...")\nprint("Python orqali tizimga muvaffaqiyatli ulandik.")</code></pre>
+<blockquote class="info-quote">💡 Kodni yozib <b>▶ Ishga tushirish</b> tugmasini bosing.</blockquote>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Python dasturlash tili kim tomonidan yaratilgan va u nima uchun 'Python' deb nomlangan?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Guido van Rossum tomonidan yaratilgan. Nomi 'Monty Python' komedik ko'rsatuvidan olingan, ilon nomidan emas.
+    </div>
+  </details>
+</div>` },
+      { id: "ch2", title: "2-dars: Xotira Qutilari (O'zgaruvchilar)", duration: "15 min", xp: 20, content: `<h2>O'zgaruvchilar (Variables) - Ma'lumotlarni Saqlash</h2>
+<p>Dasturlashda ma'lumotlarni kompyuter xotirasida saqlash va ularni keyinroq ishlatish uchun bizga <strong>o'zgaruvchilar</strong> kerak bo'ladi. Ularni ustiga ism yozilgan yopiq qutilarga o'xshatish mumkin. Siz qutining ichiga istalgan narsani (sonlar, matnlar) solib qo'yasiz va qachon kerak bo'lsa, quti nomini aytib ichidagi narsani olasiz.</p>
+<h3>Kiberxavfsizlikda nima uchun kerak?</h3>
+<p>Tasavvur qiling, siz serverdan minglab IP manzillarni yoki parollarni o'g'irlab oldingiz. Ularni havoda saqlay olmaysiz. Barcha IP manzillar va nishonlar o'zgaruvchilar ichida saqlanadi va tahlil qilinadi.</p>
+<h3>Python Data Tiplari (Kutubxona kerak emas)</h3>
+<ul>
+  <li><code>String (str)</code> - Matnlar. Qo'shtirnoq ichida yoziladi: <code>"Mr.Robot"</code></li>
+  <li><code>Integer (int)</code> - Butun sonlar: <code>99</code></li>
+  <li><code>Float (float)</code> - O'nlik (nuqtali) sonlar: <code>3.14</code></li>
+  <li><code>Boolean (bool)</code> - Mantiqiy rost (<code>True</code>) yoki yolg'on (<code>False</code>) qiymatlar.</li>
+</ul>
+<pre><code class="language-python"># O'zgaruvchilarni e'lon qilamiz:
+hacker_ismi = "Mr.Robot"      # Matn turi (String)
+daraja = 99                   # Butun son (Integer)
+aniqlik_foizi = 99.9          # O'nlik son (Float)
+admin_huquqi_bormi = True     # Mantiqiy (Boolean)
+
+# Ularni ekranga (terminalga) chiqaramiz
+print("Xaker ismi:", hacker_ismi)
+print("Hujum kuchi:", daraja)
+print("Tizimga kirish mumkinmi?", admin_huquqi_bormi)</code></pre>
+<blockquote class="info-quote">💡 Kodni yozib <b>▶ Ishga tushirish</b> tugmasini bosing va har xil o'zgaruvchilar terminalga qanday chiqishini ko'ring!</blockquote>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Dasturlashda o'zgaruvchi (variable) nima vazifani bajaradi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> U ma'lumotlarni (matn, son va hokazo) kompyuter xotirasida saqlab turadigan 'quti' vazifasini bajaradi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch3", title: "3-dars: Himoya devori (If/Elif/Else)", duration: "20 min", xp: 25, content: `<h2>Shartlar va Mantiq - Qaror Qabul Qilish</h2>
+<p>Kompyuter shunchaki buyruqlarni bajaradigan kar mašina emas. Biz unga <strong>"Agar falon ish bo'lsa, buni qil, aks holda buni qil"</strong> deb o'rgatishimiz mumkin. Buni <code>if</code>, <code>elif</code> va <code>else</code> yordamida amalga oshiramiz.</p>
+<h3>Kiberxavfsizlikda qanday ishlatiladi?</h3>
+<p>Himoya devori (Firewall) qanday ishlaydi deb o'ylaysiz? U ham huddi shu shartlardan iborat: "AGAR IP manzil qora ro'yxatda bo'lsa (if) -> BLOKLA, AKS HOLDA (else) -> RUXSAT BER". Ushbu mantiq barcha kiber-hujum va himoya tizimlarining yuragi hisoblanadi.</p>
+<h3>Muhim Sintaksis</h3>
+<p>Python'da <code>if</code> sharti yozilgach, uning ichidagi qatorlar doim **4 ta probel (bo'sh joy)** tashlab yozilishi shart. Bu kod qayerdan boshlanib qayerda tugashini bildiradi.</p>
+<pre><code class="language-python">parol = "root123"
+
+# Parolni tekshiramiz:
+if parol == "root123":
+    # Agar parol to'g'ri bo'lsa:
+    print("✅ Tizimga ruxsat berildi. Xush kelibsiz, Admin!")
+elif parol == "guest":
+    # Agar parol mehmon paroli bo'lsa:
+    print("⚠️ Ruxsat cheklangan. Mehmon rejimi.")
+else:
+    # Agar umuman xato bo'lsa:
+    print("❌ XATO: Parol noto'g'ri. Hujum aniqlandi!")</code></pre>
+<blockquote class="warning-quote">⚠️ Diqqat qiling: <code>==</code> belgisi "tengmi?" deb tekshirish uchun ishlatiladi. Bitta <code>=</code> belgisi esa qiymat berish (o'zgaruvchi yaratish) uchun ishlatiladi.</blockquote>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> If va Else qanday hollarda ishlatiladi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Dastur qaror qabul qilishi kerak bo'lganda. Masalan, parol to'g'ri bo'lsa (if) tizimga kiritadi, noto'g'ri bo'lsa (else) bloklaydi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch4", title: "4-dars: Mantiqiy Qopqonlar (and, or, not)", duration: "20 min", xp: 30, content: `<h2>Mantiqiy Operatorlar (Logical Operators)</h2>
+<p>Ba'zida bitta emas, bir nechta shart bir vaqtda bajarilishi kerak bo'ladi. Masalan, "Foydalanuvchi Admin BO'LSA **VA** uning IP manzili O'zbekistondan BO'LSA". Buni ulash uchun mantiqiy operatorlardan foydalanamiz.</p>
+<h3>Operatorlar izohi</h3>
+<ul>
+  <li><code>and</code> (VA) - Barcha shartlar rost (True) bo'lsagina ishlaydi.</li>
+  <li><code>or</code> (YOKI) - Shartlardan kamida bittasi rost bo'lsa ham ishlaydi.</li>
+  <li><code>not</code> (EMAS) - Shartning teskarisini oladi (rostni yolg'on qiladi).</li>
+</ul>
+<h3>Real Vaziyat</h3>
+<p>Tasavvur qiling, siz bank tizimi xavfsizligini tekshiryapsiz. Tranzaksiyani o'tkazish uchun foydalanuvchida ham parol to'g'ri bo'lishi kerak, ham maxfiy SMS kod to'g'ri kiritilishi kerak.</p>
+<pre><code class="language-python">ip_manzil = "192.168.1.1"
+admin_mi = True
+xavfli_hudud = False
+
+# AND ishlashi (Ikkalasi ham rost bo'lishi kerak):
+if ip_manzil == "192.168.1.1" and admin_mi == True:
+    print("🔓 Root serverga ulanish muvaffaqiyatli.")
+
+# OR ishlashi (Bittasi rost bo'lsa yetarli):
+if ip_manzil == "10.0.0.5" or admin_mi == True:
+    print("⚡ Zaxira serveriga ruxsat berildi.")
+
+# NOT ishlashi (Teskari mantiq):
+if not xavfli_hudud:
+    print("✅ Tizim xavfsiz, xakerlik izlari yo'q.")</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> 'and' (VA) operatori ishlashi uchun nechta shart rost bo'lishi kerak?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Barcha ulangan shartlar rost (True) bo'lishi shart. Biri xato bo'lsa ham ishlamaydi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch5", title: "5-dars: Cheksiz Hujum (For va While)", duration: "25 min", xp: 35, content: `<h2>Sikllar (Loops) - Tinimsiz Takrorlash</h2>
+<p>Kompyuterlarning eng zo'r xususiyati — ular zerikmaydi! Agar kompyuterga bitta ishni 1,000,000 marta takrorlashni buyursangiz, uni bir necha soniyada bajaradi. Buning uchun bizga <code>for</code> va <code>while</code> sikllari yordam beradi.</p>
+<h3>Kiberxavfsizlikdagi o'rni</h3>
+<p><strong>Brute-Force (Qo'pol kuch)</strong> hujumlari qanday ishlaydi? Xaker dastur yozadi va minglab parollarni ro'yxatdan olib, birma-bir tizimga kiritib tekshiraveradi. Yoki DDoS hujumlari serverga tinimsiz, millionlab so'rovlar jo'natadi. Bularning barchasi sikllar orqali qilinadi.</p>
+<h3>For va While farqi</h3>
+<ul>
+  <li><code>for</code> - Aniq bir chegaragacha yoki ro'yxatning oxirigacha ishlaydi.</li>
+  <li><code>while</code> - Shart to'g'ri (True) bo'lib turgunicha CHEKSIZ ishlayveradi.</li>
+</ul>
+<pre><code class="language-python"># 1. FOR sikli bilan hujum to'lqinlarini yasaymiz:
+print("--- DDoS Hujum Simulyatsiyasi ---")
+for i in range(1, 6): # 1 dan 5 gacha sanaydi
+    print(f"Hujum paketlari yuborilmoqda... To'lqin {i}")
+
+# 2. WHILE sikli yordamida ortga sanash:
+print("
+--- O'z-o'zini yo'q qilish protokoli ---")
+soniya = 5
+while soniya > 0:
+    print(f"Portlashga {soniya} soniya qoldi!")
+    soniya = soniya - 1 # Har safar 1 ga kamayadi
+    
+print("BOOM! Tizim vayron bo'ldi.")</code></pre>
+<blockquote class="info-quote">💡 Kodni yozayotganda sikllar qanday qilib bir nechta qatorni ekranga chop etayotganiga e'tibor bering.</blockquote>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> For va While sikllarining asosiy farqi nimada?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> For aniq bir chegaragacha sanaydi, While esa shart to'g'ri bo'lib turguncha cheksiz davom etadi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch6", title: "6-dars: Qurollar Zanjiri (List va Tuple)", duration: "25 min", xp: 40, content: `<h2>Ro'yxatlar (Lists) - Ma'lumotlar Ombori</h2>
+<p>Shu paytgacha biz bitta o'zgaruvchida faqat bitta ma'lumot saqladik. Ammo sizda 100 ta IP manzil yoki 50 xil qurol bo'lsa nima qilasiz? Har biri uchun alohida o'zgaruvchi ochmaysiz-ku! Buning uchun bizga to'plamlar, ya'ni **Ro'yxatlar (List)** kerak.</p>
+<h3>Xakerlik uchun ahamiyati</h3>
+<p>Ro'yxatlar yordamida siz o'g'irlangan parollar ro'yxatini, ochiq portlarni yoki port skanerlash natijalarini bitta joyda saqlaysiz. Keyin <code>for</code> sikli yordamida butun ro'yxatni tekshirib chiqishingiz mumkin.</p>
+<h3>List operatsiyalari</h3>
+<p>Ro'yxatlar <code>[ ]</code> kvadrat qavslar ichida yoziladi. Ularni o'zgartirish, yangi element qo'shish yoki o'chirish juda oson.</p>
+<pre><code class="language-python"># Xakerning qurollar bazasi
+arsenal = ["Nmap", "Wireshark", "Burp Suite"]
+
+# 1. Yangi qurol qo'shish (append):
+arsenal.append("Metasploit")
+print("Barcha qurollar:", arsenal)
+
+# 2. Ro'yxatdan keraklisini olish (Index orqali):
+# Dasturlashda sanoq 1 dan emas, 0 dan boshlanadi!
+eng_muhim_qurol = arsenal[0] 
+print("Eng birinchi qurol:", eng_muhim_qurol) # Nmap
+
+# 3. Ro'yxat uzunligini o'lchash (len):
+qurollar_soni = len(arsenal)
+print("Sizning omboringizda jami", qurollar_soni, "ta asbob bor.")
+
+# 4. For sikli bilan ro'yxatni aylanib chiqish:
+print("
+Qurollarni tekshirmoqdamiz:")
+for qurol in arsenal:
+    print("[+] Yuklanmoqda:", qurol)</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Ro'yxatga (List) yangi ma'lumot qo'shish uchun qaysi buyruq ishlatiladi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> append() buyrug'i orqali ro'yxatning eng oxiriga yangi element qo'shiladi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch7", title: "7-dars: Baza Asosi (Dictionaries)", duration: "30 min", xp: 40, content: `<h2>Lug'atlar (Dictionaries) - Kalit va Qiymat</h2>
+<p>Ro'yxatlar (List) ma'lumotlarni ketma-ket saqlaydi, lekin qaysi ma'lumot nimaga tegishli ekanligini ko'rsatmaydi. Agar siz har bir foydalanuvchining ismini, yoshini va IP manzilini birga saqlamoqchi bo'lsangiz, sizga <strong>Lug'atlar (Dictionary)</strong> kerak bo'ladi.</p>
+<h3>Lug'at qanday ishlaydi?</h3>
+<p>Lug'atlar <code>{ }</code> jingalak qavslar ichida yoziladi va ular <strong>Kalit : Qiymat (Key : Value)</strong> juftligida ishlaydi. Haqiqiy kitob-lug'atdek: so'zni (kalitni) izlaysiz va uning tarjimasini (qiymatini) topasiz.</p>
+<h3>Kiberxavfsizlikda nega kerak?</h3>
+<p>JSON formatidagi ma'lumotlar, server API javoblari, foydalanuvchilarning bazadagi ma'lumotlari aynan Python lug'atlari shaklida olinadi. O'ljangiz haqidagi profilni yaratishda lug'at eng zo'r vositadir!</p>
+<pre><code class="language-python"># Hujum qilinayotgan nishonning profili
+nishon = {
+    "ism": "John Doe",
+    "ip_manzil": "192.168.0.105",
+    "os_tizim": "Windows 11",
+    "ochiq_portlar": [80, 443, 3389]
+}
+
+# 1. Lug'atdan ma'lumotni o'qish (kalit orqali):
+print("Nishonning IP manzili:", nishon["ip_manzil"])
+print("Foydalanayotgan operatsion tizimi:", nishon["os_tizim"])
+
+# 2. Lug'atga yangi ma'lumot qo'shish:
+nishon["admin_mi"] = False
+print("Admin huquqiga egami?", nishon["admin_mi"])
+
+# 3. Ichidagi ochiq portlarni chiqarish:
+print("
+Agar shu portlar ochiq bo'lsa hujum qiling:")
+for port in nishon["ochiq_portlar"]:
+    print("Port", port, "- OCHIQ 🟢")</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Lug'atlar (Dictionaries) qanday juftlik asosida ishlaydi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Kalit va Qiymat (Key : Value) juftligida. Masalan: {'ism': 'Ali'}
+    </div>
+  </details>
+</div>` },
+      { id: "ch8", title: "8-dars: Shablon yaratish (Funksiyalar)", duration: "30 min", xp: 45, content: `<h2>Funksiyalar (Functions) - Kodni Qayta Ishlatish</h2>
+<p>Katta dastur yozayotganda bitta mantiqni o'nlab joylarda takrorlashga to'g'ri keladi. Qayta-qayta bir xil kodni yozish — dasturchining eng katta dushmani. Buni oldini olish uchun kodlar blokini bitta nom ostiga birlashtiramiz va bu <strong>Funksiya</strong> deb ataladi.</p>
+<h3>Nima uchun muhim?</h3>
+<p>Xakerlik vositalarida (masalan, port skaner), siz IP manzilni kiritib skanerlaysiz. Kod bir xil, faqat IP o'zgaradi xolos. Funksiyalar sizga shunday qulay shablonlarni tayyorlash imkonini beradi.</p>
+<h3>Sintaksis va Qoidalar</h3>
+<p>Python'da funksiya ochish uchun <code>def</code> so'zidan foydalaniladi. Funksiya ichiga <code>return</code> orqali javobni qaytarishimiz mumkin.</p>
+<pre><code class="language-python"># 1. Oddiy funksiya yaratish
+def salomlash(ism):
+    # Bu funksiya ism qabul qilib, unga salom beradi
+    print(f"Assalomu alaykum, kiber-jangchi {ism}!")
+
+# Funksiyani chaqirish (ishga tushirish)
+salomlash("Shadow")
+salomlash("Neo")
+
+# 2. Hisoblovchi va qiymat qaytaruvchi funksiya
+def port_tekshirish(port_raqami):
+    if port_raqami == 80 or port_raqami == 443:
+        return "Web server ishlayapti 🌐"
+    elif port_raqami == 22:
+        return "SSH port ochiq, parolni buzish mumkin 🔓"
+    else:
+        return "Noma'lum port 🛡️"
+
+# Funksiyani chaqirib, natijani o'zgaruvchiga saqlaymiz:
+natija1 = port_tekshirish(22)
+natija2 = port_tekshirish(80)
+
+print("
+--- Skaner natijalari ---")
+print("Port 22:", natija1)
+print("Port 80:", natija2)</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Python'da yangi funksiya yaratish uchun qaysi so'z ishlatiladi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> def so'zi orqali funksiya yaratiladi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch9", title: "9-dars: Matn bilan sirlashish (String Methods)", duration: "30 min", xp: 45, content: `<h2>Matnlarni burish, kesish, qo'shish</h2>
+<p>Kiber-olamda deyarli barcha narsa matn (String) shaklida yuradi: parollar, xabarlar, shifrlangan kodlar. Shuning uchun matnlar bilan erkin ishlash eng muhim ko'nikmalardan biridir. Python matnlar ustida amal bajarish uchun juda ko'p tayyor qurollarga ega.</p>
+<h3>Kiberxavfsizlikda qanday ishlatiladi?</h3>
+<p>Deylik siz tizimdan parollarni o'g'irladingiz, lekin ularning yonida ortiqcha bo'sh joylar yoki belgilar bor. Ularni <code>strip()</code> orqali tozalaysiz. Yoki xabarni qismlarga ajratish uchun <code>split()</code> dan foydalanasiz.</p>
+<pre><code class="language-python"># 1. Matnni tozalash
+sirli_soz = "   Kiber-Hujum-001   "
+toza = sirli_soz.strip()  # Ikki yondagi bo'shliqlarni olib tashlaydi
+print("Toza parol:", toza)
+
+# 2. Harflarni kichraytirish va kattalashtirish
+print("Kichik:", toza.lower())
+print("KATTA:", toza.upper())
+
+# 3. Matnni qismlarga bo'lish
+url = "https://www.hunteredu.uz/admin_panel"
+qismlar = url.split("/")
+print("Yashirin papka:", qismlar[-1]) # admin_panel ni ajratib oladi
+
+# 4. Matnning malum qismini o'zgartirish (Replace)
+yolg_on_url = url.replace("admin_panel", "login")
+print("Soxta URL:", yolg_on_url)</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Matnning ikki yondagi ortiqcha bo'sh joylarini tozalash uchun qaysi funksiya ishlatiladi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> strip() funksiyasi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch10", title: "10-dars: Try / Except - Qulashdan himoya", duration: "25 min", xp: 40, content: `<h2>Xatoliklarni boshqarish (Exception Handling)</h2>
+<p>Dasturlar mukammal emas. Ba'zida kod ishlayotgan paytda xatolik yuz beradi. Masalan, server ishlamay qoladi, fayl topilmaydi yoki nolga bo'lish xatoligi chiqadi. Oddiy holatda bu dasturning "qulashiga" olib keladi. Ammo biz <code>try</code> va <code>except</code> yordamida dasturni qutqarib qolishimiz mumkin.</p>
+<h3>Hakerlar uchun nega kerak?</h3>
+<p>Siz IP manzilni skaner qilyapsiz. Agar internet uzilib qolsa, dastu qulab tushmasligi kerak. U xatolikni ushlab qolib, "Internet uzildi, qaytadan ulanmoqda..." deb ishlashda davom etishi shart.</p>
+<pre><code class="language-python"># Xavfli operatsiyani 'try' blokiga yozamiz
+try:
+    print("Serverga ulanmoqdamiz...")
+    # Nolga bo'lish - bu matematik xato, dasturni qulatadi
+    xavfli_amal = 100 / 0
+    print("Ulandik!") # Bu qator ishlamaydi
+    
+except ZeroDivisionError:
+    # Agar nolga bo'lish xatosi chiqsa, dastur shu yerdan davom etadi
+    print("⚠️ XATO: Nolga bo'lish mumkin emas!")
+    
+except Exception as e:
+    # Boshqa har qanday noma'lum xatoni ushlash uchun
+    print("⚠️ Noma'lum xatolik yuz berdi:", str(e))
+
+print("Dastur qulamadi! Ishlashda davom etmoqda... ✅")</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Nolga bo'lish kabi xatoliklarda dastur qulab tushmasligi uchun nima ishlatamiz?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> try va except bloklaridan foydalanamiz.
+    </div>
+  </details>
+</div>` },
+      { id: "ch11", title: "11-dars: OOP (Classlar va Obyektlar)", duration: "40 min", xp: 60, content: `<h2>Obyektga Yo'naltirilgan Dasturlash (OOP)</h2>
+<p>Biz shu paytgacha kodlarni tepadan pastga qarab yozdik. Lekin dastur juda kattalashib ketsa nima bo'ladi? Uni boshqarish imkonsiz bo'lib qoladi. <strong>OOP (Object-Oriented Programming)</strong> — bu kodlarni xuddi hayotdagi obyektlar (mashina, odam, bino) kabi qoliplarga solishdir.</p>
+<h3>OOP ning ma'nosi nima?</h3>
+<ul>
+  <li><code>Class</code> (Sinf) — Bu qolip. Masalan: Mashina chizmasi.</li>
+  <li><code>Object</code> (Obyekt) — Qolipdan yasalgan tayyor mahsulot. Masalan: Tayyor zavoddan chiqqan Matiz.</li>
+</ul>
+<h3>Xakerlikdagi roli</h3>
+<p>Malware yoki Virus yaratishda har bir virus mustaqil "obyekt" sifatida harakat qilishi uchun u Class qilib yoziladi.</p>
+<pre><code class="language-python"># 1. Qolip yaratamiz (Class)
+class KiberHujum:
+    # __init__ bu obyekt yaratilayotganda birinchi ishlaydigan tayyorgarlik funksiyasi
+    def __init__(self, ip, port):
+        self.ip = ip
+        self.port = port
+        print(f"[{self.ip}:{self.port}] Nishon qulflab olindi!")
+        
+    # Obyekt bajara oladigan amal (Method)
+    def hujum_qilish(self):
+        print(f"Hujum boshlandi: {self.ip} port {self.port} ga paketlar yuborilmoqda...")
+
+# 2. Qolipdan aniq Obyektlarni yaratamiz
+server_A = KiberHujum("192.168.1.5", 80)
+server_B = KiberHujum("10.0.0.99", 443)
+
+# 3. Ularni ishga tushiramiz
+server_A.hujum_qilish()
+server_B.hujum_qilish()</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> OOP da Class va Object ning farqi nima?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Class - bu qolip (chizma), Object - shu qolipdan yasalgan tayyor narsa.
+    </div>
+  </details>
+</div>` },
+      { id: "ch12", title: "12-dars: OOP (Merosxo'rlik)", duration: "35 min", xp: 55, content: `<h2>Merosxo'rlik (Inheritance) - Tayyor kodni o'zlashtirish</h2>
+<p>Agar sizda tayyor bitta <code>Class</code> bo'lsa va siz yana shunga o'xshash, lekin bir oz kuchliroq class yaratmoqchi bo'lsangiz, noldan kod yozmaysiz. Siz avvalgi qolipning barcha kuchlarini **meros qilib olasiz** (Inheritance).</p>
+<h3>Amaliy misol</h3>
+<p>Oddiyfoydalanuvchi va Admin kompyuterda bir xil ishlarni qila oladi, lekin Admin qo'shimcha huquqlarga ega. Demak, Admin classi Oddiyfoydalanuvchi classidan meros olishi mumkin.</p>
+<pre><code class="language-python"># Asosiy Class (Ota class)
+class Foydalanuvchi:
+    def __init__(self, ism):
+        self.ism = ism
+        self.huquq = "Mehmon"
+        
+    def info(self):
+        print(f"Foydalanuvchi: {self.ism} | Huquqi: {self.huquq}")
+
+# Merosxo'r Class (Bola class)
+class Admin(Foydalanuvchi):
+    # Admin barcha Foydalanuvchi kodini o'ziga oladi
+    # Biz unga qo'shimcha kuch (metod) qo'shamiz:
+    def ban_qilish(self, kimni):
+        print(f"⚠️ {self.ism} nomli admin {kimni} ni bloklab qo'ydi!")
+
+# Obyektlar yaratamiz
+oddiy_user = Foydalanuvchi("Ali")
+hacker_admin = Admin("Shadow")
+hacker_admin.huquq = "ROOT"
+
+# Ikkalasi ham info() ni ishlata oladi (chunki meros olingan)
+oddiy_user.info()
+hacker_admin.info()
+
+# Lekin faqat Admin bloklay oladi
+hacker_admin.ban_qilish("Ali")</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Merosxo'rlik (Inheritance) dasturlashda nima uchun kerak?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Avval yozilgan tayyor kodlarni (Classni) boshqa yangi Classga osonlik bilan o'zlashtirib olish uchun.
+    </div>
+  </details>
+</div>` },
+      { id: "ch13", title: "13-dars: Modullar (Math, Random)", duration: "30 min", xp: 50, content: `<h2>Modullar - Boshqalarning qurollaridan foydalanish</h2>
+<p>Python'ning eng kuchli tomoni shundaki, millionlab dasturchilar turli xil asboblar (funksiyalar to'plami) yozib, ularni hamma uchun ochiq qilib qo'yishgan. Ularni <strong>Modul</strong> deb ataymiz. Biz o'zimiz noldan kod yozish o'rniga, tayyor modullarni <code>import</code> orqali loyihamizga chaqiramiz.</p>
+<h3>Modul nima va qanday ishlatiladi?</h3>
+<p>Masalan, tasodifiy raqam yaratmoqchisiz. Buning algoritmini o'zingiz yozmaysiz. Python'ning o'zida tayyor <code>random</code> moduli bor.</p>
+<pre><code class="language-python"># 1. Modulni chaqirib olish
+import random
+import math
+
+# 2. Random modulidan foydalanamiz
+tasodifiy_parol = random.randint(1000, 9999) # 1000 dan 9999 gacha tasodifiy son
+print("🔑 Sizning OTP parolingiz:", tasodifiy_parol)
+
+ruyhat = ["Admin", "User", "Hacker", "Guest"]
+tasodifiy_odam = random.choice(ruyhat) # Ro'yxatdan tasodifiy tanlab oladi
+print("🎲 Qurbon tanlandi:", tasodifiy_odam)
+
+# 3. Math (Matematika) moduli
+kvadrat_ildiz = math.sqrt(64) # 64 ning ildizi
+print("🧮 64 ning ildizi:", kvadrat_ildiz)</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Python'da boshqa fayl yoki tayyor qutini (modulni) o'z dasturimizga qo'shish uchun qaysi so'z yoziladi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> import so'zi orqali modullar chaqiriladi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch14", title: "14-dars: Qisqa yo'l (List Comprehensions)", duration: "30 min", xp: 50, content: `<h2>List Comprehensions - 1 Qatorlik Mo'jiza</h2>
+<p>Kiberxavfsizlikda ba'zida soniyalarning o'ndan bir ulushi ham hal qiluvchi rol o'ynaydi. Uzoq yozilgan kodlar sekinroq ishlaydi. Python'da ro'yxatlar ustida amallar bajarish uchun bir necha qator <code>for</code> sikli o'rniga faqat bitta qator kod yozish mumkin. Bunga <strong>List Comprehension</strong> deyiladi.</p>
+<h3>Sintaksis tuzilishi</h3>
+<p><code>[yangi_qiymat for element in ruyhat if shart]</code></p>
+<pre><code class="language-python"># Odatdagi (uzoq) usul: 1 dan 5 gacha sonlarning kvadratini olish
+eski_usul = []
+for s in range(1, 6):
+    eski_usul.append(s * s)
+print("Eski usul:", eski_usul)
+
+# Kiber-tezlik usuli (List Comprehension):
+kiber_usul = [s * s for s in range(1, 6)]
+print("Tezkor usul:", kiber_usul)
+
+# Yana bir misol: Faqat .exe fayllarni ajratib olish
+fayllar = ["virus.exe", "rasm.png", "trojan.exe", "musiqa.mp3"]
+xavfli_fayllar = [f for f in fayllar if f.endswith(".exe")]
+
+print("Xavfli fayllar topildi:", xavfli_fayllar)</code></pre>
+<blockquote class="info-quote">💡 Professional dasturchilar va xakerlar doimo shu usuldan foydalanishadi, chunki u ham tezroq ishlaydi, ham chiroyli ko'rinadi.</blockquote>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> List Comprehension nima maqsadda ishlatiladi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Bir necha qator for sikli o'rniga bitta qatorda qisqa, tez va chiroyli kod yozish uchun.
+    </div>
+  </details>
+</div>` },
+      { id: "ch15", title: "15-dars: Murakkab Lug'atlar (Nested Dicts)", duration: "35 min", xp: 55, content: `<h2>Ichma-ich Lug'atlar (Katta JSON formati)</h2>
+<p>Haqiqiy loyihalarda (masalan, API bilan ishlashda yoki serverni buzib kirganda) ma'lumotlar oddiy bo'lmaydi. Ular juda ko'p qavatli qutilarga o'xshaydi: Lug'at ichida Ro'yxat, uning ichida yana Lug'at bo'ladi. Bularni <strong>Nested Dictionaries</strong> deymiz.</p>
+<h3>Qanday ishlaydi?</h3>
+<p>Ma'lumotni olish uchun kalitlarni ketma-ket yozish kifoya: <code>obyekt["kalit1"]["kalit2"]</code>.</p>
+<pre><code class="language-python"># Yirik server arxitekturasi haqida maxfiy ma'lumot
+markaziy_server = {
+    "nomi": "Cyber-Core-99",
+    "status": "Online",
+    "tizim": {
+        "os": "Ubuntu Linux",
+        "versiya": "22.04 LTS",
+        "admin": "John Doe"
+    },
+    "portlar": [
+        {"port": 80, "holati": "Ochiq", "xizmat": "HTTP"},
+        {"port": 22, "holati": "Ochiq", "xizmat": "SSH"},
+        {"port": 3306, "holati": "Yopiq", "xizmat": "MySQL"}
+    ]
+}
+
+# Keling, u yerdan eng kerakli sirlarni ajratib olamiz:
+print("🖥️ Server Opeatsion tizimi:", markaziy_server["tizim"]["os"])
+
+print("
+🔍 Skaner qilingan ochiq portlar:")
+for port_info in markaziy_server["portlar"]:
+    if port_info["holati"] == "Ochiq":
+        print(f"[+] {port_info['port']} ({port_info['xizmat']}) - Hujum qilish mumkin!")</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Ichma-ich lug'atlardan (Nested Dicts) malumotni olish uchun nima qilinadi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Kalitlarni ketma-ket kvadrat qavslarda yozamiz: server['tizim']['ip']
+    </div>
+  </details>
+</div>` },
+      { id: "ch16", title: "Masala #1: Tub sonlar (Prime Numbers)", duration: "35 min", xp: 60, content: `<h2>Mantiqiy Mashq: Tub sonlarni aniqlash</h2>
+<p>Kriptografiya (Ma'lumotlarni shifrlash) fanining butunlay zamini <strong>Tub sonlarga</strong> asoslangan! Parollarni shifrlaydigan RSA algoritmlari juda katta tub sonlarni ko'paytirish orqali ishlaydi. Keling, algoritmlar ustasida ishlashni o'rganamiz.</p>
+<h3>Tub son o'zi nima?</h3>
+<p>O'ziga va 1 ga qoldiqsiz bo'linadigan son. (Masalan: 2, 3, 5, 7, 11). 9 soni tub emas, chunki u 3 ga bo'linadi.</p>
+<pre><code class="language-python">def is_prime(n):
+    # 2 dan kichik sonlar tub bo'lmaydi
+    if n < 2: return False
+    
+    # 2 dan boshlab n ning ildizigacha bo'lgan barcha sonlarga bo'lib ko'ramiz
+    # Matematik sir: Agar son o'zining ildizigacha bo'lgan songa bo'linmasa, umuman bo'linmaydi.
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:  # Agar qoldiqsiz bo'linsa
+            return False # Tub emas!
+            
+    return True # Barcha to'siqlardan o'tsa - Tub son!
+
+# Test qilib ko'ramiz
+sonlar = [10, 13, 17, 21, 97]
+for s in sonlar:
+    holat = "TUB SON 🟢" if is_prime(s) else "Oddiy son 🔴"
+    print(f"{s} -> {holat}")</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Tub son deb qanday songa aytiladi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Faqat o'ziga va 1 ga qoldiqsiz bo'linadigan songa tub son deyiladi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch17", title: "Masala #2: Polindrom va So'z o'yinlari", duration: "25 min", xp: 50, content: `<h2>Polindrom (Palindromes) - Oynadagi so'zlar</h2>
+<p>Polindrom - bu orqasidan o'qiganda ham, oldidan o'qiganda ham bir xil ma'noni beradigan so'z yoki gap. Masalan: <strong>kiyik</strong>, <strong>radar</strong>, <strong>level</strong>.</p>
+<h3>Dasturlashdagi foydasi</h3>
+<p>Bu oddiygina stringlar (matnlar) ustida amal bajarish va mantiqiy fikrlashni kuchaytirish uchun ideal mashq.</p>
+<pre><code class="language-python">def is_palindrome(word):
+    # Matnni tozalab, hammasini kichik harfga o'tkazamiz
+    t_word = word.replace(" ", "").lower()
+    
+    # Python'ning maxsus kodi [::-1] matnni orqasidan o'girib beradi!
+    reverse_word = t_word[::-1]
+    
+    # Asl matn o'girilgan matnga tengmi?
+    if t_word == reverse_word:
+        return True
+    else:
+        return False
+
+# Sinab ko'ramiz
+test1 = "kiyik"
+test2 = "Salom dunyo"
+test3 = "Aziza"
+
+print(f"'{test1}' polindrommi? {is_palindrome(test1)}")
+print(f"'{test2}' polindrommi? {is_palindrome(test2)}")
+print(f"'{test3}' polindrommi? {is_palindrome(test3)}")</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Polindrom so'zga bitta misol keltiring.</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> kiyik, radar, level (orqasidan o'qiganda ham bir xil).
+    </div>
+  </details>
+</div>` },
+      { id: "ch18", title: "Masala #3: Fibonachchi Ketma-Ketligi", duration: "30 min", xp: 60, content: `<h2>Fibonacci - Tabiat Matematikasi</h2>
+<p>Fibonachchi ketma-ketligida har bir son o'zidan oldingi ikkita sonning yig'indisiga teng bo'ladi: 0, 1, 1, 2, 3, 5, 8, 13, 21...</p>
+<h3>Nima uchun o'rganamiz?</h3>
+<p>Bu ketma-ketlik nafaqat tabiatda (gullar yaprog'i, chig'anoqlar shakli), balki savdo tizimlarida (Treyderlik), shuningdek, Algoritmlarning eng yaxshi testlarida ishlatiladi. Kompyuterning hisoblash quvvatini va algoritmingiz tezligini tekshirish uchun mukammal vazifa.</p>
+<pre><code class="language-python">def fibonacci_generator(miqdor):
+    # Birinchi ikkita asosiy son
+    a = 0
+    b = 1
+    
+    # Barcha sonlarni saqlash uchun ro'yxat
+    natija = []
+    
+    # For sikli orqali kerakli miqdorda aylantiramiz
+    for _ in range(miqdor):
+        natija.append(a)
+        # Sehrli qator: a ga b ning qiymati beriladi, b ga esa a va b ning yig'indisi.
+        # Bu bir vaqtning o'zida almashish deyiladi.
+        a, b = b, a + b
+        
+    return natija
+
+# Dastlabki 10 ta Fibonachchi sonini hisoblaymiz:
+fibo_10 = fibonacci_generator(10)
+print("Dastlabki 10 ta Fibonachchi sonlari:")
+print(fibo_10)</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Fibonachchi ketma-ketligida keyingi son qanday topiladi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> O'zidan oldingi ikkita sonni qo'shish orqali.
+    </div>
+  </details>
+</div>` },
+      { id: "ch19", title: "Masala #4: Saralash (Bubble Sort)", duration: "40 min", xp: 70, content: `<h2>Kodni qo'lda tartiblash - Bubble Sort</h2>
+<p>Python'da ro'yxatni tartibga solish uchun tayyor <code>sort()</code> komandasi mavjud. Ammo o'zingizni haqiqiy dasturchi deb hisoblasangiz, kompyuter buni qanday bajarishini ichidan tushunishingiz kerak.</p>
+<h3>Pufakcha saralash (Bubble Sort) qanday ishlaydi?</h3>
+<p>U ro'yxatdagi qo'shni ikkita sonni bir-biri bilan solishtiradi. Agar birinchi son ikkinchisidan katta bo'lsa, ularning o'rnini almashtiradi. Xuddi suv ostidagi havo pufakchasi yuqoriga suzib chiqqani kabi, eng katta sonlar ro'yxat oxiriga "suzib" boradi.</p>
+<pre><code class="language-python">def bubble_sort(arr):
+    n = len(arr)
+    # Butun ro'yxatni aylanib chiqish uchun sikl
+    for i in range(n):
+        # Ichki sikl orqali yonma-yon sonlarni tekshiramiz
+        for j in range(0, n - i - 1):
+            # Agar chapdagi o'ngdagidan katta bo'lsa:
+            if arr[j] > arr[j + 1]:
+                # Ularning o'rnini almashtiramiz!
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+
+tartibsiz_ruyhat = [64, 34, 25, 12, 22, 11, 90]
+print("Tartibsiz:", tartibsiz_ruyhat)
+
+tartiblangan = bubble_sort(tartibsiz_ruyhat)
+print("Tartiblangan (Bubble Sort):", tartiblangan)</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Pufakchali saralash (Bubble Sort) qanday ishlaydi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Yonma-yon turgan ikkita sonni solishtiradi va katta bo'lsa o'rnini almashtirib boradi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch20", title: "Masala #5: Rekursiya Falsafasi", duration: "30 min", xp: 70, content: `<h2>Rekursiya - O'zini-o'zi chaqiruvchi algoritm</h2>
+<p>Dasturlashdagi eng murakkab va ayni paytda eng sehrli tushunchalardan biri — bu <strong>Rekursiya</strong>. Bu shunday funksiyaki, o'z ishini tugatish uchun qadam-baqadam yana O'ZINI ishga tushiradi.</p>
+<h3>Hayotiy o'xshatish</h3>
+<p>Ikki qavat oyna oldida turgansiz va oynaning ichida yana oyna, uning ichida yana oyna cheksiz davom etadi. Dasturlashda ham xuddi shunday, ammo biz cheksizlikning oldini olish uchun "to'xtash sharti" (base case) qo'yamiz.</p>
+<pre><code class="language-python"># Faktoriyal hisoblash (Masalan: 5! = 5 * 4 * 3 * 2 * 1)
+def factorial(n):
+    # To'xtash sharti: Agar n 1 ga teng bo'lsa, 1 qaytarib orqaga qaytishni boshlaydi
+    if n == 1:
+        return 1
+    
+    # Asosiy sehr: n sonini yana o'zidan bitta kam funksiyaga ko'paytiradi
+    return n * factorial(n - 1)
+
+son = 5
+javob = factorial(son)
+print(f"{son} ning faktoriyali: {javob}")
+
+# Qanday ishladi?
+# 5 * factorial(4)
+# 5 * (4 * factorial(3))
+# 5 * 4 * (3 * factorial(2))
+# 5 * 4 * 3 * (2 * factorial(1))
+# 5 * 4 * 3 * 2 * 1 = 120</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Rekursiya nima?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Funksiyaning o'z ishini bajarish uchun ichkarida yana o'zini-o'zi ishga tushirishiga aytiladi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch21", title: "21-dars: Map va Filter funksiyalari", duration: "35 min", xp: 60, content: `<h2>Funksional Dasturlash (Map & Filter)</h2>
+<p>Odatda biz ro'yxatdagi elementlarni o'zgartirish uchun uzun <code>for</code> siklini ishlatamiz. Ammo katta loyihalarda <strong>Funksional yondashuv</strong> deb ataladigan, juda toza kod yozish usuli bor. Bunda <code>map()</code> va <code>filter()</code> muhim rol o'ynaydi.</p>
+<h3>Nima vazifani bajaradi?</h3>
+<ul>
+  <li><code>map(funksiya, ruyhat)</code> - Ro'yxatdagi HAR BIR elementga ko'rsatilgan funksiyani bajarib chiqadi.</li>
+  <li><code>filter(shart, ruyhat)</code> - Ro'yxatdagi elementlarni filtrlash uchun (faqat to'g'ri keladiganlarni olib qolish uchun) ishlatiladi.</li>
+</ul>
+<pre><code class="language-python"># Tayyor ro'yxat
+sonlar = [1, 2, 3, 4, 5, 6, 7, 8]
+
+# 1. MAP - barcha sonlarni kvadratga oshiramiz.
+# (lambda - bu nomsiz, bir martalik qisqa funksiya)
+kvadratlar = list(map(lambda x: x * x, sonlar))
+print("Asl sonlar:", sonlar)
+print("Map (Kvadratlar):", kvadratlar)
+
+# 2. FILTER - faqat juft sonlarni ajratib olamiz
+# Agar x % 2 == 0 bo'lsa juft bo'ladi
+juft_sonlar = list(filter(lambda x: x % 2 == 0, sonlar))
+print("Filter (Faqat juft):", juft_sonlar)</code></pre>
+<blockquote class="info-quote">💡 Map va Filter odatda "lambda" nomli nomsiz qisqa funksiyalar bilan birga ajralmas do'st sifatida ishlatiladi.</blockquote>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Map funksiyasi qanday ishlaydi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Ro'yxatdagi har bir element ustida ko'rsatilgan funksiyani (masalan kvadratga oshirish) bajarib chiqadi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch22", title: "22-dars: Dunder (Magic) Methods yoxud Klass sehri", duration: "40 min", xp: 80, content: `<h2>Dunder Methods (Magic Methods)</h2>
+<p>Nima uchun biz ikkita matnni (<code>"A" + "B"</code>) qo'shganimizda ular birlashib ketadi, ikkita sonni (<code>5 + 5</code>) qo'shganda esa matematik yig'iladi? Sababi, Python ichidagi barcha tiplarning "Sehrli metodlari" bor.</p>
+<p>Bunday metodlar ikkita pastki chiziq (double underscore) bilan yoziladi: <code>__init__</code>, <code>__str__</code>, <code>__add__</code> kabi. Shuning uchun ularni qisqartirib <strong>Dunder</strong> deyishadi.</p>
+<h3>Ularning qudrati</h3>
+<p>Siz o'zingiz yozgan Klassga Dunder metodlarni qo'shish orqali unga maxsus harakatlarni o'rgatishingiz mumkin. Masalan, ikkita xaker obyektini <code>+</code> bilan qo'shganda ularning kuchlari qo'shilib ketadigan qilish.</p>
+<pre><code class="language-python">class Qurol:
+    def __init__(self, nom, zarar):
+        self.nom = nom
+        self.zarar = zarar
+        
+    # __str__ metodi obyekt terminalga qanday chiqishini belgilaydi
+    def __str__(self):
+        return f"⚔️ Qurol: {self.nom} (Zarari: {self.zarar})"
+        
+    # __add__ metodi + (qo'shish) amalini qanday tushunishni belgilaydi
+    def __add__(self, boshqa_qurol):
+        return self.zarar + boshqa_qurol.zarar
+
+# Obyektlarni yaratamiz
+qilich = Qurol("Samuray qilichi", 50)
+taponcha = Qurol("Glock-19", 80)
+
+# __str__ ni ishlatib ko'ramiz (print qilish orqali)
+print(qilich)
+print(taponcha)
+
+# __add__ ni ishlatib ko'ramiz (ikkitasini qo'shib)
+umumiy_kuch = qilich + taponcha
+print("Ikki qurolning umumiy kuchi:", umumiy_kuch)</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Dunder metodlarga bitta misol ayting.</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> __init__, __str__, __add__ (ular 2 ta pastki chiziq bilan yoziladi).
+    </div>
+  </details>
+</div>` },
+      { id: "ch23", title: "23-dars: Generator va Yield (Cheksiz energiya)", duration: "35 min", xp: 80, content: `<h2>Return vs Yield: Xotirani portlatmasdan ishlash</h2>
+<p>Odatda funksiyalar <code>return</code> orqali qiymat qaytaradi. Ammo <code>return</code> ishlagan zahoti funksiya to'xtaydi va barcha ma'lumotlarni birdaniga xotiraga (RAM) yuklaydi. Agar siz 1 milliardta parolni buzmoqchi bo'lsangiz, barchasini <code>return</code> qilsangiz, kompyuteringiz qotib qoladi.</p>
+<h3>Kiberxavfsizlikda qanday ishlatiladi?</h3>
+<p>Katta hajmdagi lug'atlar (Wordlists - masalan 10 GB) bilan ishlaganda ularni bittadan o'qib, tekshirib, keyingisiga o'tish kerak. <code>yield</code> aynan shu ishni bajaradi. U qiymatni qaytaradi va qayerda to'xtaganini eslab qoladi.</p>
+<pre><code class="language-python"># Oddiy funksiya (Hammasini birdaniga beradi)
+def oddiy_sanoq():
+    return [1, 2, 3]
+
+# Generator (Bittadan, so'ralganda beradi)
+def generator_sanoq():
+    yield 1
+    yield 2
+    yield 3
+
+# Keling, cheksiz parol yaratuvchi generator yozamiz:
+def cheksiz_parol_generator():
+    i = 0
+    while True: # Cheksiz sikl
+        yield f"pass_{i}"
+        i += 1
+
+gen = cheksiz_parol_generator()
+print("Birinchi urunish:", next(gen)) # pass_0
+print("Ikkinchi urunish:", next(gen)) # pass_1
+print("Uchinchi urunish:", next(gen)) # pass_2
+# Xotira to'lib qolmaydi, chunki faqat bitta parol xotirada turadi!</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Return va Yield ning xotiraga nisbatan farqi nima?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Return hammasini birdan xotiraga yuklaydi, Yield esa faqat keraklisini bittadan xotiraga olib keladi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch24", title: "24-dars: Dekoratorlar (@) — Boshqa kodlarni O'zgartirish", duration: "45 min", xp: 90, content: `<h2>Dekoratorlar: Birovning kodiga teginmasdan sehrlash</h2>
+<p>Dasturlashda shunday holatlar bo'ladiki, siz tayyor 100 ta funksiyaga bitta yangi xususiyat (masalan, kim ishlatganini log qilib yozib borish) qo'shishingiz kerak bo'ladi. Har biriga kirib o'zgartirib chiqish azob! Buning o'rniga biz <strong>Dekorator</strong> (Wrapper) yaratamiz va uni <code>@</code> belgisi bilan funksiya ustiga qo'yamiz.</p>
+<h3>Hakerlikda nega kerak?</h3>
+<p>Hakerlar ba'zida tizimdagi mavjud funksiyalarni "o'rab olishadi" (Hooking). Asl funksiya ishlashidan oldin xakerning kodi ishlab, parollarni o'g'irlaydi va keyin bildirmasdan asl funksiyaga o'tkazib yuboradi.</p>
+<pre><code class="language-python"># 1. Dekorator yaratamiz
+def qorovul(asl_funksiya):
+    # Ichki funksiya asl funksiyani o'rab oladi
+    def orab_olingan():
+        print("🕵️‍♂️ [LOG]: Kimgadir eshik ochilyapti...")
+        
+        # Asl funksiyani ishga tushiramiz
+        asl_funksiya() 
+        
+        print("🔒 [LOG]: Ish tugadi. Eshik yopildi.")
+    return orab_olingan
+
+# 2. Endi istalgan funksiyamizni dekorator bilan bezaymiz!
+@qorovul
+def seyfni_ochish():
+    print("💰 Seyf ochildi! Pullar sanalmoqda...")
+
+@qorovul
+def serverga_ulanish():
+    print("🌐 Server bilan ulanish o'rnatildi.")
+
+# 3. Ularni ishga tushirib ko'ramiz
+seyfni_ochish()
+print("----------------")
+serverga_ulanish()</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Dekorator qanday belgi bilan yoziladi va u nima qiladi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> @ belgisi bilan yoziladi. U tayyor funksiyani ichiga kirmasdan turib uni qo'shimcha imkoniyat bilan 'o'rab' oladi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch25", title: "25-dars: Fayllar va Papkalar Menejeri", duration: "40 min", xp: 80, content: `<h2>Fayl tizimini boshqarish (OS moduli)</h2>
+<p>Skriptlarimiz nafaqat ma'lumotlarni hisoblashi, balki kompyuter xotirasidagi fayllarni, papkalarni o'qishi, o'chirishi va yaratishi kerak. Buning uchun Python'ning ichki <code>os</code> (Operating System) modulidan foydalanamiz.</p>
+<h3>Kiberxavfsizlikdagi o'rni</h3>
+<p>Ransomware (Tolov talab qiluvchi virus) larni bilasizmi? Ular aynan shu <code>os</code> moduli yordamida kompyuterdagi barcha papkalarni aylanib chiqadi, barcha fayllarni topib, ularni shifrlab (qulflab) tashlaydi.</p>
+<pre><code class="language-python"># OS modulini chaqiramiz
+import os
+
+# 1. Hozir qaysi papkada turibmiz?
+hozirgi_papka = os.getcwd()
+print("Biz shu papkadamiz:", hozirgi_papka)
+
+# 2. Papka ichidagi fayllar ro'yxatini ko'rish
+fayllar = os.listdir('.') # '.' degani hozirgi papka
+print("Papka ichidagi narsalar:", fayllar)
+
+# Agar bu kodni kompyuteringizda ishlatib ko'rsangiz:
+# Papka ochish: os.mkdir("hacker_papka")
+# Faylni o'chirish: os.remove("keraksiz_fayl.txt")
+
+print("\n⚠️ Diqqat: Haqiqiy fayllar bilan ishlash uchun bu kodni o'z kompyuteringizda (VS Code yoki PyCharm'da) sinab ko'ring!")</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Fayl va papkalarni boshqarish uchun qaysi modulni import qilish kerak?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> import os
+    </div>
+  </details>
+</div>` },
+      { id: "ch26", title: "26-dars: Xususiy Xatolar Mutaxassisi (Raise Exception)", duration: "35 min", xp: 60, content: `<h2>Zarur vaziyatda qasddan xato berish</h2>
+<p>Biz avvalroq <code>try / except</code> yordamida xatolarni ushlab qolishni o'rgandik. Lekin ba'zida dasturimiz qasddan xatolik berib to'xtashi KERAK. Masalan, tizimga yomon niyatli odam kirmoqchi bo'lsa, uni to'xtatish uchun o'zimiz xato "otamiz" (Raise Exception).</p>
+<h3>Amaliyotda qanday ishlaydi?</h3>
+<p>Agar funksiyamiz faqat ijobiy raqamlarni qabul qilsa-yu, kimdir manfiy raqam kiritsa, biz jimgina ishni davom ettirmasdan, maxsus "Qizil Xavotir" signalini chalishimiz kerak.</p>
+<pre><code class="language-python">def pul_yechish(miqdor):
+    # Agar so'ralgan pul 0 dan kichik bo'lsa
+    if miqdor < 0:
+        # Biz dasturni majburan xato bilan to'xtatamiz!
+        raise ValueError("⚠️ FIRIBGARLIK: Manfiy pul yechish mumkin emas!")
+    
+    print(f"✅ {miqdor} so'm muvaffaqiyatli yechildi.")
+
+# Keling buni try/except ichida sinab ko'ramiz
+try:
+    pul_yechish(50000)   # To'g'ri ishlashi kerak
+    pul_yechish(-1000)  # Bu joyda xatolik otiladi!
+    pul_yechish(20000)  # Bu kod umuman ishlamaydi, chunki tepada xato chiqdi
+except Exception as e:
+    # Biz otgan xatolik shu yerga kelib tushadi
+    print("XATOLIK USHLANDI:", e)</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Dasturda qasddan o'zimiz xatolik (Exception) berishimiz uchun qaysi so'zdan foydalanamiz?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> raise so'zidan foydalanamiz (raise Exception).
+    </div>
+  </details>
+</div>` },
+      { id: "ch27", title: "27-dars: Muntazam Ifodalar (RegEx)", duration: "40 min", xp: 90, content: `<h2>Muntazam Ifodalar (Regular Expressions) - Matn Detektivi</h2>
+<p>Agar sizda 10,000 qatorlik text fayl bo'lsa va siz undan faqatgina elektron pochtalarni (email) yoki telefon raqamlarni ajratib olmoqchi bo'lsangiz, nima qilasiz? <code>split()</code> qilib birma-bir tekshirish juda noqulay. Bu yerda <strong>RegEx</strong> (Muntazam ifodalar) yordamga keladi!</p>
+<h3>Hakerlar qanday foydalanadi?</h3>
+<p>Ma'lumotlar bazasini (Database) o'g'irlagandan keyin, uni ichida millionlab qator har xil ma'lumotlar aralashib yotadi. RegEx yordamida "faqat kredit karta raqamlarini tortib ol" yoki "faqat telefon raqamlarni ajrat" kabi qidiruv filtrlarini yozish mumkin.</p>
+<pre><code class="language-python">import re
+
+# Birovning telefonidan o'g'irlangan aralash xabarlar:
+chat_log = "Salom, menga soat 5 da +998901234567 raqamiga telefon qiling. Yoki ali@hacker.com ga yozing."
+
+# 1. Telefon raqamni topish:
+# \+998 degani: aynan +998 so'zi (maxsus belgi bo'lgani uchun \ qoydik)
+# \d{9} degani: orqasidan aynan 9 ta raqam (digit) kelsin.
+telefonlar = re.findall(r'\+998\d{9}', chat_log)
+print("Topilgan telefonlar:", telefonlar)
+
+# 2. Elektron pochtalarni topish:
+# \w+ degani: bir nechta harf/raqamlar
+# @ degani: aynan @ belgisi
+# \w+\.\w+ degani: masalan gmail.com
+emaillar = re.findall(r'\w+@\w+\.\w+', chat_log)
+print("Topilgan emaillar:", emaillar)</code></pre>
+<blockquote class="info-quote">💡 RegEx ni o'rganish biroz qiyinroq tuyulishi mumkin, chunki u deyarli alohida yangi til. Lekin uning kuchi cheksiz!</blockquote>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Regex yordamida \d{9} yozuvi nimani anglatadi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Ketma-ket keladigan aynan 9 ta raqamni topishni anglatadi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch28", title: "28-dars: Ma'lumotlar Bazasi Intro (Database/SQL)", duration: "45 min", xp: 80, content: `<h2>Ma'lumotlar Bazasi (Database) nima?</h2>
+<p>Biz hozirgacha ma'lumotlarni o'zgaruvchilar (List, Dictionary) orqali saqladik. Lekin dastur yopilishi bilan ular o'chib ketadi! Barcha katta tizimlar (Telegram, Instagram, Banklar) o'z foydalanuvchilarini <strong>Ma'lumotlar Bazasida (Database)</strong> fayl sifatida saqlaydi.</p>
+<h3>Hakerlikdagi eng katta daromad manbai</h3>
+<p>Katta kompaniyalarni xakerlar nega buzadi? U yerdagi Ma'lumotlar bazasini (Database) o'g'irlash uchun! Va SQL Injection nomli mashhur xakerlik hujumi aynan shu bazaga ruxsatsiz kirib, ma'lumotlarni tortib olishga qaratilgan.</p>
+<pre><code class="language-python"># Python'ning o'ziga o'rnatilgan SQLite kutubxonasi mavjud.
+import sqlite3
+
+# 1. Baza faylini yaratamiz (yoki unga ulanamiz)
+# Eslatma: Bu kod Terminalda (o'ng tomonda) to'liq ishlamasligi mumkin, chunki u brauzerda yozilyapti. 
+# Haqiqiy kompyuteringizda ishlatish uchun mo'ljallangan namunaviy mantiq!
+
+print("[LOG]: Baza bilan ishlash mantiqini o'rganyapmiz...")
+print("1. ulanish = sqlite3.connect('xaker.db')")
+print("2. ulanish.execute('CREATE TABLE foydalanuvchilar (id, ism, parol)')")
+print("3. ulanish.execute('INSERT INTO foydalanuvchilar VALUES (1, "Admin", "root123")')")
+
+# Keling, shu mantiqni List yordamida simulyatsiya qilamiz:
+db_foydalanuvchilar = [
+   {"id": 1, "ism": "Admin", "pul": 50000},
+   {"id": 2, "ism": "User1", "pul": 100},
+   {"id": 3, "ism": "Hacker", "pul": 999999}
+]
+
+# SQL SELECT vazifasini bajaruvchi funksiya:
+def select_kim_boy(min_pul):
+    # Ro'yxat ichidan shartga to'g'ri kelganlarni ajratib olamiz
+    return [odam["ism"] for odam in db_foydalanuvchilar if odam["pul"] > min_pul]
+
+# Bizga puli 1000 dan ko'p bo'lganlarning ismlari kerak:
+boylar = select_kim_boy(1000)
+print("\nO'g'irlangan ma'lumotlarga ko'ra boylar:", boylar)</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Database nima uchun kerak?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Ma'lumotlar dastur yopilganda o'chib ketmasligi uchun ularni faylda xavfsiz va tizimli saqlash uchun kerak.
+    </div>
+  </details>
+</div>` },
+      { id: "ch29", title: "29-dars: Asyncron Dasturlash Asoslari", duration: "45 min", xp: 100, content: `<h2>Sinchron vs Asinchron (Bir vaqtda bir nechta ish)</h2>
+<p>Oddiy (sinxron) dasturlashda kompyuter bitta qatorni o'qiydi, uni tugatmagunicha keyingisiga o'tmaydi. Tasavvur qiling, siz tarmoqdan fayl yuklayapsiz (bunga 10 soniya ketadi). Agar dastur kutib tursa, muzlab (qotib) qoladi!</p>
+<h3>Asinxron dasturlashning ma'nosi</h3>
+<p><strong>Asinxron dasturlash (async/await)</strong> orqali biz dasturga "Sen bu faylni yuklashni boshla, u yuklangunicha kutib o'tirmasdan, keyingi ishlarni qilaver, yuklanib bo'lgach aytasan!" deymiz.</p>
+<h3>Kiber-hujum uchun</h3>
+<p>DDoS paketlarini yuborayotganda serverdan javob kelishini kutib o'tirish axmoqlikdir. Biz asinxron ravishda millionlab paketlarni to'xtovsiz yuborishda davom etaverishimiz kerak.</p>
+<pre><code class="language-python"># Bu kod haqiqiy Python muhitida asynio moduli orqali ishlaydi.
+# Brauzer terminalimiz buni simulyatsiya qilib beradi:
+
+print("--- Sinxron vs Asinxron mantiqi ---")
+
+print("\n[Sinxron (Oddiy) Usul]:")
+print("1. Fayl_1 ni yuklash boshlandi... (Kutamiz)")
+print("2. Fayl_1 yuklandi! Endi Fayl_2 boshlandi... (Kutamiz)")
+
+print("\n[Asinxron (Tezkor) Usul]:")
+print("1. Fayl_1 yuklashga buyruq berildi... (Kutmaymiz, davom etamiz!)")
+print("2. Fayl_2 yuklashga buyruq berildi... (Kutmaymiz, davom etamiz!)")
+print("3. Fayl_3 yuklashga buyruq berildi... (Hammasi bir vaqtda yuklanmoqda!)")
+
+print("\nPythonda bu asyncio.sleep() va await komandalari orqali qilinadi.")
+print("async def hujum():\n    await asyncio.sleep(1) # Kutmasdan boshqa ishni qil!")</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Sinxron va Asinxron farqi nima?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Sinxron bitta ish tugamasdan keyingisiga o'tmaydi. Asinxron esa kutib o'tirmasdan bir vaqtda boshqa ishlarni ham qilaveradi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch30", title: "30-dars: Advanced OOP - Xususiyatlarni Yopish", duration: "40 min", xp: 90, content: `<h2>Kapsulalash (Encapsulation) - Qulf Urilgan Ma'lumotlar</h2>
+<p>OOP (Klasslar) bilan ishlaganda ba'zi o'zgaruvchilarni tashqaridan tasodifan (yoki qasddan) o'zgartirib yuborishlarining oldini olishimiz kerak. Masalan, foydalanuvchining hisobidagi pulni istalgan odam o'zgartira olmasligi shart. Buni <strong>Encapsulation</strong> deymiz.</p>
+<h3>Qanday ishlaydi?</h3>
+<p>Python'da o'zgaruvchi nomidan oldin ikkita pastki chiziq (<code>__</code>) qo'yilsa, u "maxfiy" hisoblanadi va klassdan tashqarida unga to'g'ridan-to'g'ri murojaat qilib bo'lmaydi.</p>
+<pre><code class="language-python">class BankHisobi:
+    def __init__(self, egasi, dastlabki_pul):
+        self.egasi = egasi
+        # O'zgaruvchi oldidagi __ uni sirli qiladi!
+        self.__balans = dastlabki_pul 
+        
+    def pul_kormoq(self):
+        # Ichkaridan unga bemalol murojaat qila olamiz
+        return self.__balans
+        
+    def pul_qoshish(self, miqdor):
+        if miqdor > 0:
+            self.__balans += miqdor
+            print(f"{miqdor} so'm qo'shildi.")
+
+# Obyekt yaratamiz
+hisob = BankHisobi("Ali", 1000)
+
+print("Hisob egasi:", hisob.egasi)
+
+# Maxsus ruxsat etilgan yo'l bilan pulni ko'ramiz
+print("Hisobdagi pul:", hisob.pul_kormoq())
+
+# AGAR BIZ TASHQARIDAN BUZISHGA URINSANGIZ:
+try:
+    print("Xaker hujumi: Balansni bilish:", hisob.__balans)
+except Exception as e:
+    print("\n⚠️ XATO: Maxfiy o'zgaruvchiga to'g'ridan-to'g'ri ulanish taqiqlangan!")
+    
+# Shunday qilib, xakerlar hisobdagi pulni osonlikcha "hisob.__balans = 1000000" deb o'zgartira olmaydi!</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> OOP da o'zgaruvchini tashqaridan himoyalash (Maxfiy qilish) uchun nima qilinadi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> O'zgaruvchi nomidan oldin ikkita pastki chiziq qo'yiladi (masalan: __balans).
+    </div>
+  </details>
+</div>` },
+      { id: "ch31", title: "31-dars: API Va API-Key bilan Tanishish", duration: "30 min", xp: 70, content: `<h2>API (Application Programming Interface) - Dasturlar Muloqoti</h2>
+<p>Siz o'z dasturingizda ob-havoni ko'rsatmoqchisiz. Buning uchun kosmosga o'z sun'iy yo'ldoshingizni uchirmaysiz-ku! Siz shunchaki ob-havo ma'lumotlarini beruvchi serverga (masalan OpenWeather) ulanasiz va tayyor ma'lumotni olasiz. Bu muloqot tizimi <strong>API</strong> deyiladi.</p>
+<h3>API Key nima?</h3>
+<p>Kompaniyalar o'z ma'lumotlarini hammaga ham tekinga yoki cheksiz beravermaydi. Buning uchun ular sizga maxsus kod — <strong>API Key</strong> (Kalit) beradi. Har safar ulardan ma'lumot so'raganda, siz kalitingizni ko'rsatishingiz shart. (Shuning uchun ham Xakerlar doim boshqalarning API kalitlarini o'g'irlashga urinadi!)</p>
+<h3>JSON Formati</h3>
+<p>Serverlar bir-biriga tushunarli bo'lishi uchun ma'lumotlarni <strong>JSON</strong> formatida jo'natadi. Bu xuddi Pythondagi Lug'atlarga (Dictionary) o'xshaydi.</p>
+<pre><code class="language-python">import json
+
+# Faraz qilaylik, biz API dan quyidagi xabarni (String) oldik:
+api_javobi_matn = '{"harorat": 24, "namlik": 60, "shahar": "Tashkent"}'
+
+# Uni Python tushunadigan lug'at (Dictionary) ga aylantiramiz:
+tayyor_malumot = json.loads(api_javobi_matn)
+
+print("Muvaffaqiyatli JSON o'qildi! 📥")
+print("Shahar:", tayyor_malumot['shahar'])
+print("Havo harorati:", tayyor_malumot['harorat'], "gradus")
+
+# Ehtiyot bo'ling: Agar siz API Kalitingizni kodingiz ichiga yozib Github'ga qo'ysangiz,
+# uni maxsus botlar soniyalar ichida o'g'irlab ketadi!</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> API yordamida turli dasturlar bir-biri bilan asosan qaysi formatda ma'lumot almashadi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> JSON formatida almashadi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch32", title: "32-dars: Data Tahliliga Kirish", duration: "40 min", xp: 80, content: `<h2>Ma'lumotlar tahlili (Data Analysis) - Katta hajmdagi sirka izlash</h2>
+<p>Xakerlar ko'pincha GB, hatto TB hajmdagi Data Leak (Oqib ketgan ma'lumotlar bazasi) larni qo'lga kiritishadi. Ularning ichida millionlab keraksiz ma'lumotlar bo'ladi. Haqiqiy qimmatli ma'lumotlarni qanday ajratib olamiz?</p>
+<h3>NumPy va Pandas kutubxonalari</h3>
+<p>Python'da Data tahlil qilish uchun o'zining tayyor matematik vositalari bor. Lekin professional miqyosda Data Science mutaxassislari <strong>NumPy</strong> va <strong>Pandas</strong> kutubxonalaridan foydalanadilar.</p>
+<pre><code class="language-python"># Biz bu yerda tashqi kutubxonasiz, sof Python'da Matritsalar 
+# bilan ishlashni o'rganamiz (Data tahlilining yuragi).
+
+# 2x3 o'lchamli matritsa (Jadval)
+matritsa = [
+   [1, 2, 3],
+   [4, 5, 6]
+]
+
+print("Asl Matritsa:")
+for qator in matritsa:
+    print(qator)
+
+# Tahlilda ko'pincha Matritsani "Transponir" qilish kerak bo'ladi
+# Ya'ni Qatorlarni Ustunlarga aylantirish:
+transponir = [[qator[i] for qator in matritsa] for i in range(3)]
+
+print("\nAylantirilgan Matritsa:")
+for qator in transponir:
+    print(qator)
+
+# Shunday qilib ma'lumotlarga boshqa burchak ostida qarash mumkin!</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Transponir nima?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Matritsa (jadval) dagi qatorlarni ustunlarga aylantirish jarayoni.
+    </div>
+  </details>
+</div>` },
+      { id: "ch33", title: "Masala #6: Vigenere Kriptografiyasi", duration: "45 min", xp: 120, content: `<h2>Sirli Yozuv - Vigenere Shifrlash</h2>
+<p>Qadim zamonlardan beri xabarlarni begonalar o'qiy olmasligi uchun ularni shifrlashgan. <strong>Kriptografiya</strong> - shu fanning nomi. Vigenere shifri (16-asr) harflarni kalit so'z yordamida almashtirib tashlaydi.</p>
+<h3>Qanday ishlaydi?</h3>
+<p>Tasavvur qiling, biz "HELLO" (Salom) degan so'zni jo'natmoqchimiz. Kalitimiz esa "KEY". Dastur H harfini K bilan qo'shadi, E ni E bilan... Natijada butunlay manosi yo'q matn chiqadi. Faqat kalit so'zni ("KEY") bilgan odamgina uni orqasiga qaytara oladi.</p>
+<pre><code class="language-python">def vigenere_shifrlash(matn, kalit):
+    shifr_qilingan = []
+    
+    # Har bir harfni aylanib chiqamiz
+    for i in range(len(matn)):
+        char = matn[i]
+        
+        # ASCII jadvalida katta A harfi 65 raqamiga teng.
+        # Biz shu asosda harflarni siljitamiz
+        shift = ord(kalit[i % len(kalit)]) - 65
+        
+        # Yangi harfni topib olamiz
+        yangi_char = chr((ord(char) - 65 + shift) % 26 + 65)
+        shifr_qilingan.append(yangi_char)
+        
+    return "".join(shifr_qilingan)
+
+asl_matn = "ATTACK" # Hujum
+maxfiy_kalit = "KEY"
+
+shifr = vigenere_shifrlash(asl_matn, maxfiy_kalit)
+print(f"🔒 Asl matn: {asl_matn}")
+print(f"🔑 Kalit: {maxfiy_kalit}")
+print(f"🛡️ Shifrlangan yozuv: {shifr}")
+# Endi xabarni dushman ushlab qolsa ham "KXVYGO" ni tushunmaydi!</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Vigenere shifri qanday ishlaydi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Asl matndagi har bir harfni kalit so'zdagi harfga moslab siljitadi va tushunarsiz matn hosil qiladi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch34", title: "Masala #7: Qo'rg'ondan Qochish Algoritmi", duration: "50 min", xp: 120, content: `<h2>Labirint ichidan yo'l topish (Breadth First Search)</h2>
+<p>Tarmoq (Network) ichida xaker bir kompyuterdan ikkinchisiga qanday sakrab o'tadi? U o'zi ulangan barcha "tugunlarni" (kompyuterlarni) topadi va navbat bilan tekshiradi. Ushbu algoritm - <strong>BFS (Breadth First Search)</strong> deb ataladi.</p>
+<h3>Graf (Graph) Ma'lumotlar Tuzilmasi</h3>
+<p>Kompyuterlar tarmog'i yoki Labirintlar dasturlashda <strong>Graflar</strong> orqali yoziladi. A tugun B va C ga bog'langan bo'lishi mumkin.</p>
+<pre><code class="language-python"># Kompyuter tarmog'ining xaritasi
+# A kompyuteri B va C ga ulangan. B kompyuteri D ga va hkz.
+tarmoq = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [], 'E': [], 'F': []
+}
+
+# Biz A dan boshlab barchasini aylanib chiqishimiz kerak
+def bfs_skaner(tarmoq, boshlash):
+    # Tekshirilganlarni saqlaymiz
+    tekshirildi = []
+    
+    # Navbatni (Queue) ochamiz
+    navbat = [boshlash]
+    
+    while navbat:
+        # Navbatdagi birinchi kompyuterni olamiz
+        komp = navbat.pop(0)
+        
+        if komp not in tekshirildi:
+            tekshirildi.append(komp) # Tekshirildi deb yozib qo'yamiz
+            
+            # Shu kompyuterga ulangan boshqalarini navbat oxiriga qo'shamiz
+            navbat.extend(tarmoq[komp])
+            
+    return tekshirildi
+
+skaner_natijasi = bfs_skaner(tarmoq, 'A')
+print("🌐 Tarmoqni to'liq skaner qilish yo'nalishi:")
+print(skaner_natijasi) # Natija: A, B, C, D, E, F</code></pre>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Breadth First Search (BFS) qanday algoritm?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> Tarmoqdagi (yoki labirintdagi) tugunlarni bitta-bitta barcha qo'shnilarini tekshirib boradigan qidiruv algoritmi.
+    </div>
+  </details>
+</div>` },
+      { id: "ch35", title: "35-dars - DAHOLAR UCHUN: Kiber Ob-Havo Boti!", duration: "50 min", xp: 200, content: `<h2>Yakuniy Loyiha: Requests Kutubxonasi Bilan Haqiqiy Internetga Ulanamiz!</h2>
+<p>Tabriklaymiz! Siz 34 ta mashaqqatli bosqichdan muvaffaqiyatli o'tib, Python tili sintaksisi va xakerlikdagi eng asosiy algoritmlarini o'zlashtirdingiz. So'nggi darsimizda haqiqiy internet tarmog'iga ulanib ma'lumot olamiz!</p>
+<h3>Requests Kutubxonasi (Kiber-Qo'l)</h3>
+<p>Python'ning o'rnatilgan kutubxonalaridan tashqari maxsus o'rnatiladigan <strong>Requests</strong> moduli bor. U yordamida dasturimiz huddi brauzer kabi saytlarga kiradi, ma'lumotlarni o'g'irlaydi, jo'natadi va tahlil qiladi. U xakerning eng yaqin do'stidir.</p>
+<pre><code class="language-python"># Diqqat: Browserdagi bu terminalimiz tashqi tarmoqqa to'g'ridan-to'g'ri bog'lanolmaydi,
+# Lekin agar bu kodni o'z kompyuteringizda yozsangiz u mukammal ishlaydi!
+
+print("🛠️ Loyiha: Ob-havo ko'rsatuvchi dastur (Haqiqiy API orqali)")
+print("Kodingiz shunday bo'ladi:\n")
+
+print('''import requests
+
+def iqlimni_aniqlash(shahar_nomi):
+    # Bu bepul va ochiq ob-havo serveri (API)
+    url = f"https://wttr.in/{shahar_nomi}?format=3"
+    
+    print(f"[!] {shahar_nomi} ma'lumotlari serverdan yuklanmoqda...")
+    
+    # Serverga so'rov yuboramiz
+    javob = requests.get(url)
+    
+    # Agar ulanish muvaffaqiyatli bo'lsa (200 - OK kodi)
+    if javob.status_code == 200:
+        print("✅ Natija: ", javob.text)
+    else:
+        print("❌ Xato: Tizimga ulanib bo'lmadi.")
+
+iqlimni_aniqlash("Tashkent")''')
+
+print("\n💻 Bu faqat boshlanishi! Siz endi noldan katta avtomatlashtirilgan kiber-tizimlar qurishga tayyorsiz!")</code></pre>
+<blockquote class="info-quote">🏆 Barakalla! Siz Python kursini to'liq tugatdingiz! Endi siz kod yozish mantiqini va xavfsizlik arxitekturasini bilasiz!</blockquote>
+<div class="mini-test" style="margin-top: 30px; padding: 20px; background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2); border-radius: 12px;">
+  <h3 style="color: var(--accent-green); margin-bottom: 10px; font-size: 1.1rem; border-bottom: none; padding-bottom: 0;">🧠 Bilimni tekshiramiz:</h3>
+  <p style="margin-bottom: 0;"><strong>Savol:</strong> Haqiqiy internetdagi sayt yoki API lardan ma'lumot tortib olish uchun Python'da qaysi mashhur modul ishlatiladi?</p>
+  <details style="margin-top: 15px; cursor: pointer;">
+    <summary style="font-weight: bold; color: var(--accent-blue); outline: none;">Javobni ko'rish</summary>
+    <div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent-blue); border-radius: 4px;">
+      <strong>To'g'ri javob:</strong> requests moduli ishlatiladi.
+    </div>
+  </details>
+</div>` }
     ]
   },
 

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HunterEdu.uz — O'zbekistondagi eng yirik kiberxavfsizlik va zamonaviy IT ta'lim portali. Noldan mutaxassisgacha o'rganing.">
+  <meta property="og:title" content="HunterEdu.uz — IT va Kiberxavfsizlik Ta'lim Portali">
+  <meta property="og:description" content="Tizimlarni buzish orqali ularni himoya qilishni o'rganing. Haqiqiy xakerlar hamjamiyatiga xush kelibsiz.">
+  <meta property="og:image" content="assets/icons/icon-512.png">
+  <meta property="og:url" content="https://hunteredu.uz">
+  <meta property="og:type" content="website">
+  <title>HunterEdu.uz — IT va Kiberxavfsizlik Ta'lim Portali</title>
+  
+  <!-- Google AdSense -->
+  <!-- TO'LDIRING: pub-XXXXXXXXXXXXXXXX ni o'zingizning AdSense ID bilan almashtiring -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  
+  <link rel="stylesheet" href="css/style.css?v=3.0">
+  <link rel="stylesheet" href="css/components.css?v=3.0">
+  <link rel="stylesheet" href="css/animations.css?v=3.0">
+  <link rel="stylesheet" href="css/responsive.css?v=3.0">
+  <link rel="stylesheet" href="css/cyber-effects.css?v=3.0">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
+  
+  <style>
+    /* Hero Matrix Styles */
+    .hero.matrix-style {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-primary);
+      padding-top: 80px;
+      text-align: center;
+    }
+    .matrix-bg-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.15;
+    }
+    .hero .container { position: relative; z-index: 2; }
+    
+    .terminal-mockup {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      max-width: 600px;
+      margin: 40px auto 0;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      text-align: left;
+    }
+    .terminal-header {
+      background: var(--bg-secondary);
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .t-dots { display: flex; gap: 6px; }
+    .t-dots span { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+    .t-dots span:nth-child(2) { background: #ffbd2e; }
+    .t-dots span:nth-child(3) { background: #28c840; }
+    .t-user { font-size: 0.75rem; color: var(--text-tertiary); font-family: monospace; }
+    .terminal-body { padding: 20px; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; }
+    
+    .feature-access-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .access-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .access-card:hover {
+      background: var(--accent-green-dim);
+      border-color: var(--accent-green);
+      transform: translateY(-3px);
+    }
+    .access-icon { font-size: 1.5rem; }
+    .access-info h4 { font-size: 0.9rem; margin-bottom: 2px; color: var(--text-primary); }
+    .access-info p { font-size: 0.7rem; color: var(--text-tertiary); margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <a href="#main-content" class="skip-nav" style="position:absolute;top:-100px;left:0;background:var(--accent-green);color:#000;padding:8px 16px;z-index:10000;font-weight:700;transition:top 0.3s;" onfocus="this.style.top='0'" onblur="this.style.top='-100px'">Asosiy kontentga o'tish</a>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Asosiy navigatsiya">
+    <div class="container">
+      <a href="home.html" class="nav-logo">
+        <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        Hunter<span>Edu</span>
+      </a>
+            <div class="nav-links" id="nav-links">
+        <a href="home.html" class="active">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
+        <a href="forum.html">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
+      </div>
+      <div class="nav-actions">
+        <button class="search-nav-btn" onclick="openSearch()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn" style="box-shadow: 0 0 15px var(--accent-green);">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+  <!-- Hero Section -->
+  <header class="hero matrix-style">
+    <canvas id="matrix-canvas" class="matrix-bg-canvas"></canvas>
+    <div class="container">
+      <div class="hero-content ">
+        <div class="section-tag" style="border-color: var(--accent-green); color: var(--accent-green); box-shadow: 0 0 10px rgba(0,255,136,0.2);"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span> TIZIM HIMOYA OSTIDA: ACCESS GRANTED</div>
+        <h1 style="font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 2px;"><span class="text-gradient">Kiberxavfsizlik</span> va <br>Xakerlik Sirlari</h1>
+        <p style="font-family: 'JetBrains Mono', monospace; color: #a8b2d1;">Tizimlarni buzish orqali ularni himoya qilishni o'rganing. Haqiqiy xakerlar hamjamiyatiga xush kelibsiz.</p>
+        
+        <div class="hero-actions" style="justify-content: center; margin-top: 30px;">
+          <a href="courses.html" class="btn btn-primary btn-lg" style="box-shadow: 0 0 20px rgba(0,255,136,0.4); border: 1px solid var(--accent-green);">🚀 Tizimga ulanish (Kurslar)</a>
+          <a href="login.html" class="btn btn-secondary btn-lg" style="background: rgba(0,0,0,0.5); border: 1px solid var(--accent-green); color: var(--accent-green); font-family: monospace;">>_ sudo register</a>
+        </div>
+
+        <!-- Terminal Mockup -->
+        <div class="terminal-mockup " style="border-color: var(--accent-green); box-shadow: 0 0 40px rgba(0,255,136,0.15);">
+          <div class="terminal-header" style="background: #0d1117; border-bottom: 1px solid rgba(0,255,136,0.2);">
+            <div class="t-dots"><span></span><span></span><span></span></div>
+            <span class="t-user" style="color: var(--accent-green);">root@hunteredu:~</span>
+          </div>
+          <div class="terminal-body" style="background: #010409;">
+            <div><span style="color:var(--accent-green);">root@hunteredu:~#</span> whoami</div>
+            <div style="color:var(--text-secondary); margin-bottom: 10px;">Bo'lajak kiberxavfsizlik eksperti</div>
+            <div><span style="color:var(--accent-green);">root@hunteredu:~#</span> ./start_hacking.sh</div>
+            <div style="color:#28c840; margin-bottom: 10px;">[+] Platformaga ulanish o'rnatildi...</div>
+            <div><span style="color:var(--accent-green);">root@hunteredu:~#</span> nmap -sV -p- hunteredu.uz</div>
+            <div style="color:var(--text-tertiary);">Port 80/tcp open http<br>Port 443/tcp open https<br>Ma'lumot oqimi qabul qilinmoqda... 100%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Platform Overview Section -->
+  <section id="about-platform" style="padding: 100px 0; background: #000; position: relative; overflow: hidden; border-top: 1px solid rgba(0,255,65,0.1);">
+    <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(0,255,65,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,65,0.025) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none;"></div>
+    <div style="position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,255,65,0.04) 0%, transparent 70%); filter: blur(40px); pointer-events: none;"></div>
+    
+    <div class="container" style="position: relative; z-index: 2;">
+      <div class="hk-section-header">
+        <div class="hk-section-tag"><span>⚡</span> PLATFORM OVERVIEW</div>
+        <h2>HunterEdu <span>Nimalar Qila Oladi?</span></h2>
+        <p>Biz shunchaki nazariy darslar bermaymiz. HunterEdu — bu O'zbekistondagi eng innovatsion, <strong style="color:#fff;">100% amaliyotga asoslangan</strong> kiberxavfsizlik ekotizimi.</p>
+      </div>
+      
+      <div class="hk-grid">
+        <div class="hk-card"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">ctf_module.sh</span><span class="hk-status">ACTIVE</span></div><div class="hk-card-body"><div class="hk-icon">⚔️</div><h3>Amaliy CTF Mashqlari</h3><p>Haqiqiy xakerlik stsenariylari asosida qurilgan <strong style="color:#00ff41;">Capture The Flag</strong> mashqlari orqali tizimlarni buzish va himoya qilishni sinab ko'ring.</p><span class="hk-tag">🏴 Musobaqa</span></div></div>
+
+        <div class="hk-card"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">sandbox.py</span><span class="hk-status">RUNNING</span></div><div class="hk-card-body"><div class="hk-icon">💻</div><h3>Ichki Kod Redaktori</h3><p>Hech narsa o'rnatish shart emas! <strong>Python, C++ va JS</strong> kodlarini to'g'ridan-to'g'ri brauzerda yozing va ishlating.</p><span class="hk-tag blue">⌨️ Sandbox</span></div></div>
+
+        <div class="hk-card"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">games_engine.js</span><span class="hk-status">ACTIVE</span></div><div class="hk-card-body"><div class="hk-icon">🎮</div><h3>Interaktiv Kiber-O'yinlar</h3><p>Zerikarli darslar o'rniga o'yin orqali o'rganing. Phishing aniqlash, parol buzish va morze kodlari bo'yicha <strong>hacker o'yinlari.</strong></p><span class="hk-tag purple">🕹️ O'yin</span></div></div>
+
+        <div class="hk-card"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">xp_tracker.db</span><span class="hk-status">SYNCED</span></div><div class="hk-card-body"><div class="hk-icon">🏆</div><h3>Global Reyting & XP</h3><p>Har bir topshiriq uchun XP va nishonlar oling. <strong>O'zbekistonning eng kuchli xakerlari</strong> reytingida yuqoriga ko'tariling.</p><span class="hk-tag orange">📊 Reyting</span></div></div>
+
+        <div class="hk-card"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">roadmap.config</span><span class="hk-status">LOADED</span></div><div class="hk-card-body"><div class="hk-icon">🗺️</div><h3>Aniq Yo'l Xaritalari</h3><p>Qayerdan boshlashni bilmaysizmi? <strong>Pentester, Bug Bounty, Dasturchi</strong> kabi kasblar bo'yicha qadamba-qadam yo'riqnomalar.</p><span class="hk-tag red">🧭 Roadmap</span></div></div>
+
+        <div class="hk-card"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">tools_suite.sh</span><span class="hk-status">READY</span></div><div class="hk-card-body"><div class="hk-icon">🛠️</div><h3>Onlayn Asboblar</h3><p>Xavfsizlik mutaxassislari uchun <strong>Hash generator, Base64 dekoder, OSINT vositalari</strong> va boshqa asboblardan bepul foydalaning.</p><span class="hk-tag">🔧 Tools</span></div></div>
+
+        <div class="hk-card"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">stream_4k.mp4</span><span class="hk-status">BUFFERING</span></div><div class="hk-card-body"><div class="hk-icon">🎥</div><h3>Video Darsliklar</h3><p>Eng murakkab mavzularni amaliy ko'rsatib beruvchi yuqori sifatli <strong>O'zbek tilidagi video darsliklar</strong> bazasi doimiy yangilanadi.</p><span class="hk-tag blue">📹 Video</span></div></div>
+
+        <div class="hk-card"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">forum_irc.log</span><span class="hk-status">ONLINE</span></div><div class="hk-card-body"><div class="hk-icon">🗣️</div><h3>Xakerlar Forumi</h3><p>O'zbekistonning eng faol <strong>Kiber-hamjamiyatida (Forum)</strong> savollaringizga javob toping va jamoa bo'lib ishlang.</p><span class="hk-tag purple">💬 Forum</span></div></div>
+
+        <div class="hk-card"><div class="hk-card-header"><div class="hk-dots"><span></span><span></span><span></span></div><span class="hk-title">mentor_session.py</span><span class="hk-status">WAITING</span></div><div class="hk-card-body"><div class="hk-icon">🤝</div><h3>Jonli Mentorlik</h3><p>Premium a'zolar uchun Telegram yoki ichki tizim orqali mutaxassis bilan <strong>yakkama-yakka mentorlik</strong> yordami.</p><span class="hk-tag yellow">👨‍🏫 Mentor</span></div></div>
+      </div>
+
+      <div class="hk-stats-bar">
+        <div class="hk-stat"><div class="hk-stat-num">13+</div><div class="hk-stat-label">Kurslar</div></div>
+        <div class="hk-stat"><div class="hk-stat-num">50+</div><div class="hk-stat-label">Asboblar</div></div>
+        <div class="hk-stat"><div class="hk-stat-num">8</div><div class="hk-stat-label">O'yinlar</div></div>
+        <div class="hk-stat"><div class="hk-stat-num">100%</div><div class="hk-stat-label">Bepul</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SECTION 2: NEGA AYNAN HUNTEREDU? -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section style="padding: 100px 0; background: linear-gradient(180deg, #000 0%, #050a15 100%); position: relative; border-top: 1px solid rgba(0,255,65,0.08);">
+    <div class="container">
+      <div class="hk-section-header">
+        <div class="hk-section-tag"><span>🔥</span> NEGA AYNAN BIZ?</div>
+        <h2>HunterEdu <span>Boshqalardan Nimasi Bilan Farq Qiladi?</span></h2>
+        <p>Biz shunchaki "dars berib ketadigan" platforma emasmiz. HunterEdu — bu sizning <strong style="color:#fff;">kiberxavfsizlik mutaxassisiga aylanish yo'lingiz.</strong></p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px;">
+        
+        <div style="background: linear-gradient(160deg, rgba(0,255,65,0.05) 0%, rgba(0,0,0,0.3) 100%); border: 1px solid rgba(0,255,65,0.12); border-radius: 20px; padding: 30px; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='rgba(0,255,65,0.3)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(0,255,65,0.12)'">
+          <div style="font-size: 2.5rem; margin-bottom: 16px;">🇺🇿</div>
+          <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px;">100% O'zbek Tilida</h3>
+          <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.7;">Barcha darsliklar, mashqlar va qo'llanmalar to'liq <strong style="color:#e2e8f0;">o'zbek tilida.</strong> Ingliz tilini bilmasangiz ham muammosiz o'rganishingiz mumkin. Har bir mavzu sodda va tushunarli tilda tushuntirilgan.</p>
+        </div>
+
+        <div style="background: linear-gradient(160deg, rgba(0,180,255,0.05) 0%, rgba(0,0,0,0.3) 100%); border: 1px solid rgba(0,180,255,0.12); border-radius: 20px; padding: 30px; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='rgba(0,180,255,0.3)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(0,180,255,0.12)'">
+          <div style="font-size: 2.5rem; margin-bottom: 16px;">⚡</div>
+          <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px;">Amaliyotga Asoslangan</h3>
+          <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.7;">Nazariya 30%, amaliyot 70%. Har bir darsdan so'ng <strong style="color:#e2e8f0;">real masalalar</strong> yechib, CTF musobaqalarda qatnashib, o'zingizni sinab ko'rasiz. Quruq gapirish emas, qilish muhim!</p>
+        </div>
+
+        <div style="background: linear-gradient(160deg, rgba(255,215,0,0.05) 0%, rgba(0,0,0,0.3) 100%); border: 1px solid rgba(255,215,0,0.12); border-radius: 20px; padding: 30px; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='rgba(255,215,0,0.3)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(255,215,0,0.12)'">
+          <div style="font-size: 2.5rem; margin-bottom: 16px;">🎯</div>
+          <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px;">Ishga Joylashish Kafolati</h3>
+          <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.7;">Premium a'zolar uchun <strong style="color:#e2e8f0;">ishga joylashish yordami</strong> — CV tayyorlash, portfolio yasash, IT kompaniyalarga tavsiyanoma va Mock Interview mashqlari bilan siz tayyor bo'lasiz.</p>
+        </div>
+
+        <div style="background: linear-gradient(160deg, rgba(255,0,128,0.05) 0%, rgba(0,0,0,0.3) 100%); border: 1px solid rgba(255,0,128,0.12); border-radius: 20px; padding: 30px; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='rgba(255,0,128,0.3)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(255,0,128,0.12)'">
+          <div style="font-size: 2.5rem; margin-bottom: 16px;">🔒</div>
+          <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px;">Xavfsiz Muhit</h3>
+          <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.7;">Virtual Hacking Lab — <strong style="color:#e2e8f0;">20+ mashina</strong> bilan izolyatsiya qilingan xavfsiz muhitda haqiqiy tizimlarni buzishni mashq qiling. Hech qanday qonunbuzarlik xavfi yo'q.</p>
+        </div>
+
+        <div style="background: linear-gradient(160deg, rgba(138,43,226,0.05) 0%, rgba(0,0,0,0.3) 100%); border: 1px solid rgba(138,43,226,0.12); border-radius: 20px; padding: 30px; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='rgba(138,43,226,0.3)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(138,43,226,0.12)'">
+          <div style="font-size: 2.5rem; margin-bottom: 16px;">👨‍🏫</div>
+          <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px;">Jonli Mentorlik</h3>
+          <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.7;">Haftada 2 marta <strong style="color:#e2e8f0;">1:1 Zoom suhbat</strong> orqali professional mentor bilan uchrashib, savollaringizga javob oling, loyihalaringizni ko'rsatib baho oling.</p>
+        </div>
+
+        <div style="background: linear-gradient(160deg, rgba(0,255,200,0.05) 0%, rgba(0,0,0,0.3) 100%); border: 1px solid rgba(0,255,200,0.12); border-radius: 20px; padding: 30px; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='rgba(0,255,200,0.3)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(0,255,200,0.12)'">
+          <div style="font-size: 2.5rem; margin-bottom: 16px;">📜</div>
+          <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px;">Professional Sertifikat</h3>
+          <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.7;">Kursni tugatganingizdan so'ng <strong style="color:#e2e8f0;">HunterEdu sertifikati</strong> olasiz. Bu sertifikat IT kompaniyalarga murojaat qilganingizda sizning bilimingizni tasdiqlaydi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SECTION 3: NIMALARNI O'RGANASIZ? (Batafsil O'quv Dasturi) -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section style="padding: 100px 0; background: linear-gradient(180deg, #050a15 0%, #0a0f1a 100%); border-top: 1px solid rgba(255,255,255,0.04);">
+    <div class="container">
+      <div class="hk-section-header">
+        <div class="hk-section-tag"><span>📚</span> O'QUV DASTURI</div>
+        <h2>Platformada <span>Nimalarni O'rganasiz?</span></h2>
+        <p>Noldan boshlab professional darajagacha — qadamba-qadam, amaliy yondashuv bilan.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 50px;">
+        
+        <!-- Modul 1 -->
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; transition: all 0.3s ease;" onmouseover="this.style.borderColor='rgba(0,255,65,0.2)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 40px; height: 40px; background: rgba(0,255,65,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🌐</div>
+            <h3 style="color: #fff; font-size: 1.05rem; margin: 0;">Tarmoq Asoslari</h3>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.7; margin: 0;">TCP/IP, DNS, HTTP/HTTPS, OSI modeli, portlar, proksi-serverlar, VPN va tarmoq xavfsizligi asoslari. Nmap, Wireshark bilan amaliy mashqlar.</p>
+        </div>
+
+        <!-- Modul 2 -->
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; transition: all 0.3s ease;" onmouseover="this.style.borderColor='rgba(0,180,255,0.2)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 40px; height: 40px; background: rgba(0,180,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🐧</div>
+            <h3 style="color: #fff; font-size: 1.05rem; margin: 0;">Linux & Terminal</h3>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.7; margin: 0;">Kali Linux o'rnatish, terminal buyruqlari, bash scripting, fayllar bilan ishlash, foydalanuvchilar boshqaruvi va tizim administratsiyasi.</p>
+        </div>
+
+        <!-- Modul 3 -->
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; transition: all 0.3s ease;" onmouseover="this.style.borderColor='rgba(255,165,0,0.2)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 40px; height: 40px; background: rgba(255,165,0,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🐍</div>
+            <h3 style="color: #fff; font-size: 1.05rem; margin: 0;">Python Dasturlash</h3>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.7; margin: 0;">Noldan Python asoslari, siklar, funksiyalar, OOP, kutubxonalar (requests, scapy, socket), va xavfsizlik skriptlari yozish.</p>
+        </div>
+
+        <!-- Modul 4 -->
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; transition: all 0.3s ease;" onmouseover="this.style.borderColor='rgba(255,0,128,0.2)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 40px; height: 40px; background: rgba(255,0,128,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🕷️</div>
+            <h3 style="color: #fff; font-size: 1.05rem; margin: 0;">Web Xavfsizlik</h3>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.7; margin: 0;">OWASP Top 10, SQL Injection, XSS, CSRF, SSRF, XXE, File Upload va boshqa web zaifliklar. Burp Suite bilan amaliy testlar.</p>
+        </div>
+
+        <!-- Modul 5 -->
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; transition: all 0.3s ease;" onmouseover="this.style.borderColor='rgba(138,43,226,0.2)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 40px; height: 40px; background: rgba(138,43,226,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🔓</div>
+            <h3 style="color: #fff; font-size: 1.05rem; margin: 0;">Penetration Testing</h3>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.7; margin: 0;">Metasploit, Nmap, Hydra, John the Ripper, Hashcat va boshqa professional asboblar yordamida tizimlarni qonuniy test qilish.</p>
+        </div>
+
+        <!-- Modul 6 -->
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; transition: all 0.3s ease;" onmouseover="this.style.borderColor='rgba(0,255,200,0.2)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 40px; height: 40px; background: rgba(0,255,200,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🔍</div>
+            <h3 style="color: #fff; font-size: 1.05rem; margin: 0;">OSINT & Razvedka</h3>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.7; margin: 0;">Ochiq manbalardagi ma'lumotlarni yig'ish (OSINT), Google Dorking, Shodan, Maltego, social engineering va ma'lumot qidirish texnikalari.</p>
+        </div>
+
+        <!-- Modul 7 -->
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; transition: all 0.3s ease;" onmouseover="this.style.borderColor='rgba(255,215,0,0.2)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 40px; height: 40px; background: rgba(255,215,0,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🛡️</div>
+            <h3 style="color: #fff; font-size: 1.05rem; margin: 0;">Himoya & Blue Team</h3>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.7; margin: 0;">Firewall sozlash, IDS/IPS, SIEM tizimlari, log tahlili, insidentlarga javob berish va tizimni hujumlardan himoya qilish strategiyalari.</p>
+        </div>
+
+        <!-- Modul 8 -->
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; transition: all 0.3s ease;" onmouseover="this.style.borderColor='rgba(0,255,65,0.2)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <div style="width: 40px; height: 40px; background: rgba(0,255,65,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">💰</div>
+            <h3 style="color: #fff; font-size: 1.05rem; margin: 0;">Bug Bounty</h3>
+          </div>
+          <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.7; margin: 0;">HackerOne, Bugcrowd platformalarida ishlash, zaiflik hisobotlari yozish, bug bounty dasturlarida pul topish va professional darajaga chiqish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SECTION 4: QANDAY ISHLAYDI? (Step by Step) -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section style="padding: 100px 0; background: linear-gradient(180deg, #0a0f1a 0%, #000 100%); border-top: 1px solid rgba(255,255,255,0.04);">
+    <div class="container">
+      <div class="hk-section-header">
+        <div class="hk-section-tag"><span>🚀</span> BOSHLASH YO'LI</div>
+        <h2>Qanday <span>Boshlash Mumkin?</span></h2>
+        <p>4 ta oddiy qadam — va siz professional kiberxavfsizlik mutaxassisiga aylana boshlaysiz.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 60px;">
+        
+        <div style="text-align: center; padding: 30px 20px; position: relative;">
+          <div style="width: 70px; height: 70px; background: linear-gradient(135deg, rgba(0,255,65,0.15), rgba(0,255,65,0.05)); border: 2px solid rgba(0,255,65,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.5rem; font-weight: 900; color: #00ff41;">1</div>
+          <h3 style="color: #fff; font-size: 1.1rem; margin-bottom: 10px;">Ro'yxatdan o'ting</h3>
+          <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.6;">Bepul ro'yxatdan o'tib, darhol platformadagi barcha bepul resurslarga kirish huquqini oling.</p>
+        </div>
+
+        <div style="text-align: center; padding: 30px 20px; position: relative;">
+          <div style="width: 70px; height: 70px; background: linear-gradient(135deg, rgba(0,180,255,0.15), rgba(0,180,255,0.05)); border: 2px solid rgba(0,180,255,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.5rem; font-weight: 900; color: #00b4ff;">2</div>
+          <h3 style="color: #fff; font-size: 1.1rem; margin-bottom: 10px;">Yo'l xaritasini tanlang</h3>
+          <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.6;">Pentester, Bug Bounty Hunter yoki SOC Analyst — qaysi yo'lni xohlasangiz tanlang, biz sizga yo'riqnoma beramiz.</p>
+        </div>
+
+        <div style="text-align: center; padding: 30px 20px; position: relative;">
+          <div style="width: 70px; height: 70px; background: linear-gradient(135deg, rgba(255,165,0,0.15), rgba(255,165,0,0.05)); border: 2px solid rgba(255,165,0,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.5rem; font-weight: 900; color: #ffa500;">3</div>
+          <h3 style="color: #fff; font-size: 1.1rem; margin-bottom: 10px;">O'rganing & Mashq qiling</h3>
+          <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.6;">Video darslarni ko'ring, CTF mashqlari bajaring, viktorinalarda qatnashing va XP yig'ib reytingda ko'tariling.</p>
+        </div>
+
+        <div style="text-align: center; padding: 30px 20px; position: relative;">
+          <div style="width: 70px; height: 70px; background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,215,0,0.05)); border: 2px solid rgba(255,215,0,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.5rem; font-weight: 900; color: #ffd700;">4</div>
+          <h3 style="color: #fff; font-size: 1.1rem; margin-bottom: 10px;">Ishga joylashing</h3>
+          <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.6;">Sertifikat oling, portfolio yasang, IT kompaniyalarga tavsiyanoma xati bilan murojaat qiling va karyerangizni boshlang!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!-- SECTION 5: BU PLATFORMA KIM UCHUN? -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <section style="padding: 100px 0; background: #000; border-top: 1px solid rgba(255,255,255,0.04);">
+    <div class="container">
+      <div class="hk-section-header">
+        <div class="hk-section-tag"><span>👤</span> KIM UCHUN?</div>
+        <h2>Bu Platforma <span>Kim Uchun?</span></h2>
+        <p>Agar quyidagilardan birortasi sizga tegishli bo'lsa — siz to'g'ri joydasiz.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 50px;">
+        
+        <div style="background: rgba(0,255,65,0.03); border: 1px solid rgba(0,255,65,0.1); border-radius: 16px; padding: 28px 24px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.3s;" onmouseover="this.style.borderColor='rgba(0,255,65,0.25)'" onmouseout="this.style.borderColor='rgba(0,255,65,0.1)'">
+          <div style="font-size: 2rem; flex-shrink: 0;">🎓</div>
+          <div>
+            <h3 style="color: #fff; font-size: 1rem; margin-bottom: 8px;">Talabalar va Yangi Boshlovchilar</h3>
+            <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.6; margin: 0;">IT sohasiga endigina kirayotgan, kiberxavfsizlikni noldan o'rganmoqchi bo'lgan barcha yoshlar uchun.</p>
+          </div>
+        </div>
+
+        <div style="background: rgba(0,180,255,0.03); border: 1px solid rgba(0,180,255,0.1); border-radius: 16px; padding: 28px 24px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.3s;" onmouseover="this.style.borderColor='rgba(0,180,255,0.25)'" onmouseout="this.style.borderColor='rgba(0,180,255,0.1)'">
+          <div style="font-size: 2rem; flex-shrink: 0;">💼</div>
+          <div>
+            <h3 style="color: #fff; font-size: 1rem; margin-bottom: 8px;">IT Mutaxassislar</h3>
+            <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.6; margin: 0;">Allaqachon IT da ishlaydigan, lekin kiberxavfsizlik bo'yicha bilimini kengaytirmoqchi bo'lgan dasturchilar va tizim adminlari.</p>
+          </div>
+        </div>
+
+        <div style="background: rgba(255,165,0,0.03); border: 1px solid rgba(255,165,0,0.1); border-radius: 16px; padding: 28px 24px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.3s;" onmouseover="this.style.borderColor='rgba(255,165,0,0.25)'" onmouseout="this.style.borderColor='rgba(255,165,0,0.1)'">
+          <div style="font-size: 2rem; flex-shrink: 0;">🏢</div>
+          <div>
+            <h3 style="color: #fff; font-size: 1rem; margin-bottom: 8px;">Biznes Egalari</h3>
+            <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.6; margin: 0;">O'z kompaniyasining xavfsizligini mustahkamlashni istagan tadbirkorlar va tashkilot rahbarlari uchun.</p>
+          </div>
+        </div>
+
+        <div style="background: rgba(138,43,226,0.03); border: 1px solid rgba(138,43,226,0.1); border-radius: 16px; padding: 28px 24px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.3s;" onmouseover="this.style.borderColor='rgba(138,43,226,0.25)'" onmouseout="this.style.borderColor='rgba(138,43,226,0.1)'">
+          <div style="font-size: 2rem; flex-shrink: 0;">🏆</div>
+          <div>
+            <h3 style="color: #fff; font-size: 1rem; margin-bottom: 8px;">CTF Ishqibozlari</h3>
+            <p style="color: #94a3b8; font-size: 0.85rem; line-height: 1.6; margin: 0;">Xakerlik musobaqalarida qatnashib, o'z malakasini oshirmoqchi va pul mukofotlari yutmoqchi bo'lganlar uchun.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Banner -->
+      <div style="margin-top: 60px; background: linear-gradient(135deg, rgba(0,255,65,0.08) 0%, rgba(0,180,255,0.08) 100%); border: 1px solid rgba(0,255,65,0.15); border-radius: 20px; padding: 50px 40px; text-align: center;">
+        <h2 style="color: #fff; font-size: 1.8rem; margin-bottom: 14px;">Hoziroq Boshlang! 🚀</h2>
+        <p style="color: #94a3b8; max-width: 600px; margin: 0 auto 30px; line-height: 1.7;">O'zbekistondagi eng zamonaviy kiberxavfsizlik platformasida bepul o'qishni hoziroq boshlang. 13+ kurs, 50+ asbob, 8+ o'yin va faol hamjamiyat sizni kutmoqda!</p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="courses.html" style="background: linear-gradient(135deg, #00ff41, #00cc33); color: #020617; padding: 16px 32px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 1rem; transition: all 0.3s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 30px rgba(0,255,65,0.3)'" onmouseout="this.style.transform='';this.style.boxShadow=''">📚 Bepul Kurslarni Ko'rish</a>
+          <a href="premium.html" style="background: transparent; color: #00b4ff; padding: 16px 32px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 1rem; border: 1px solid rgba(0,180,255,0.3); transition: all 0.3s;" onmouseover="this.style.background='rgba(0,180,255,0.1)';this.style.transform='translateY(-3px)'" onmouseout="this.style.background='transparent';this.style.transform=''">💎 Premium Paketlar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Access Dashboard -->
+  <section style="padding: 60px 0; background: #0d1117; border-top: 1px solid rgba(255,255,255,0.05);">
+    <div class="container">
+      <div class="feature-access-grid ">
+        <a href="courses.html" class="access-card">
+          <div class="access-icon">📚</div>
+          <div class="access-info"><h4>Darsliklar</h4><p>Noldan mutaxassisgacha</p></div>
+        </a>
+        <a href="videos.html" class="access-card">
+          <div class="access-icon">🎥</div>
+          <div class="access-info"><h4>Video Darslar</h4><p>Amaliy videolar</p></div>
+        </a>
+        <a href="quiz.html" class="access-card">
+          <div class="access-icon">🧠</div>
+          <div class="access-info"><h4>Viktorina / CTF</h4><p>XP yig'ish u-n mashqlar</p></div>
+        </a>
+        <a href="roadmap.html" class="access-card">
+          <div class="access-icon">🗺️</div>
+          <div class="access-info"><h4>Yo'l xaritasi</h4><p>Qayerdan boshlash kerak?</p></div>
+        </a>
+        <a href="mentorship.html" class="access-card">
+          <div class="access-icon">🤝</div>
+          <div class="access-info"><h4>Mentorlik</h4><p>Jonli yordam</p></div>
+        </a>
+        <a href="premium.html" class="access-card">
+          <div class="access-icon">💎</div>
+          <div class="access-info"><h4>Premium</h4><p>Yopiq darslar & Sertifikat</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col brand">
+          <a href="home.html" class="nav-logo">Hunter<span>Edu</span></a>
+          <p>O'zbekistondagi eng yirik kiberxavfsizlik va zamonaviy IT ta'lim portali.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Sahifalar</h4>
+          <ul>
+            <li><a href="courses.html">Kurslar</a></li>
+            <li><a href="learning-paths.html">O'quv yo'llari</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="tools.html">Asboblar</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Qonuniy</h4>
+          <ul>
+            <li><a href="privacy.html">Maxfiylik siyosati</a></li>
+            <li><a href="terms.html">Foydalanish shartlari</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 HunterEdu.uz. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/matrix.js?v=3.0"></script>
+  <script src="js/app.js?v=3.0"></script>
+  <script src="js/cyber-effects.js?v=3.0"></script>
+  <script src="js/shared-loader.js"></script>
+</body>
+</html>

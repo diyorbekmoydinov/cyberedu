@@ -4,11 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="HunterEdu.uz Blog — Kiberxavfsizlik, Python, Linux va dasturlash bo'yicha eng so'nggi maqolalar va qo'llanmalar.">
+  <meta property="og:title" content="Blog va Maqolalar — HunterEdu.uz">
+  <meta property="og:description" content="IT, dasturlash va kiberxavfsizlik bo'yicha eng so'nggi qo'llanmalar.">
+  <meta property="og:type" content="website">
   <title>Blog — HunterEdu.uz</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
   <style>
     .blog-hero { padding: calc(var(--nav-height) + var(--space-3xl)) 0 var(--space-2xl); text-align: center; position: relative; }
     .blog-hero::after { content:''; position:absolute; bottom:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--border-color),transparent); }
@@ -66,21 +70,34 @@
     @media(max-width:968px) { .blog-featured { grid-template-columns:1fr; } .blog-grid { grid-template-columns: repeat(2,1fr); } }
     @media(max-width:640px) { .blog-grid { grid-template-columns:1fr; } .newsletter-form { flex-direction:column; } }
   </style>
+
+  <!-- PWA Setup -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 </head>
 <body>
   <div class="grid-bg"></div>
+  <a href="#main-content" class="skip-nav" style="position:absolute;top:-100px;left:0;background:var(--accent-green);color:#000;padding:8px 16px;z-index:10000;font-weight:700;transition:top 0.3s;" onfocus="this.style.top='0'" onblur="this.style.top='-100px'">Asosiy kontentga o'tish</a>
 
   <!-- Navigation -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Asosiy navigatsiya">
     <div class="container">
       <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
-      <div class="nav-links" id="nav-links">
+                  <div class="nav-links" id="nav-links">
         <a href="index.html">Bosh sahifa</a>
         <a href="courses.html">Kurslar</a>
         <a href="blog.html" class="active">Blog</a>
         <a href="tools.html">Asboblar</a>
         <a href="games.html">O'yinlar</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
         <a href="forum.html">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
       </div>
       <div class="nav-actions">
         <button class="search-nav-btn" onclick="openSearch()" title="Qidirish (Ctrl+K)">
@@ -95,6 +112,7 @@
     </div>
   </nav>
 
+  <main id="main-content">
   <!-- Hero -->
   <section class="blog-hero">
     <div class="container">
@@ -324,19 +342,32 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
-          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
-          <div class="footer-social"><a href="#">📱</a><a href="#">🎬</a><a href="#">💻</a><a href="#">📸</a></div>
+        <div class="footer-col brand">
+          <a href="index.html" class="nav-logo">Hunter<span>Edu</span></a>
+          <p>O'zbekistondagi eng yirik kiberxavfsizlik va zamonaviy IT ta'lim portali.</p>
         </div>
-        <div class="footer-col"><h4>Sahifalar</h4><ul><li><a href="index.html">Bosh sahifa</a></li><li><a href="courses.html">Kurslar</a></li><li><a href="blog.html">Blog</a></li><li><a href="tools.html">Asboblar</a></li></ul></div>
-        <div class="footer-col"><h4>Amaliyot</h4><ul><li><a href="ctf.html">CTF</a></li><li><a href="games.html">O'yinlar</a></li><li><a href="compiler.html">Kod yozish</a></li><li><a href="quiz.html">Viktorina</a></li></ul></div>
-        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="#">Telegram: @HunterEdu_uz</a></li><li><a href="#">Email: info@HunterEdu.uz</a></li></ul></div>
+        <div class="footer-col">
+          <h4>Sahifalar</h4>
+          <ul>
+            <li><a href="courses.html">Kurslar</a></li>
+            <li><a href="learning-paths.html">O'quv yo'llari</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="tools.html">Asboblar</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Qonuniy</h4>
+          <ul>
+            <li><a href="privacy.html">Maxfiylik siyosati</a></li>
+            <li><a href="terms.html">Foydalanish shartlari</a></li>
+          </ul>
+        </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 HunterEdu.uz — Barcha huquqlar himoyalangan</span>
@@ -386,5 +417,22 @@
   </script>
   <script src="js/cyber-effects.js"></script>
   <script src="js/page-transition.js"></script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(registration => {
+            console.log('[PWA] ServiceWorker registered with scope:', registration.scope);
+          })
+          .catch(error => {
+            console.error('[PWA] ServiceWorker registration failed:', error);
+          });
+      });
+    }
+  </script>
+
+  <script src="js/shared-loader.js"></script>
 </body>
 </html>

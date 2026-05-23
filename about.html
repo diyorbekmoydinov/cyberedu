@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HunterEdu.uz haqida — O'zbekistonning #1 bepul IT va Kiberxavfsizlik ta'lim platformasi. Missiyamiz, jamoamiz va maqsadlarimiz.">
+  <title>Biz haqimizda — HunterEdu.uz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cyber-effects.css">
+  <link rel="stylesheet" href="css/hacker-cards.css?v=4.0">
+  <style>
+    .about-hero { padding: calc(var(--nav-height) + var(--space-4xl)) 0 var(--space-3xl); text-align: center; position: relative; }
+    .about-hero::after { content:''; position:absolute; bottom:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--border-color),transparent); }
+
+    .mission-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl); margin-top: var(--space-2xl); }
+    .mission-card { padding: var(--space-2xl); background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-xl); text-align: center; backdrop-filter: blur(8px); transition: all 0.3s; }
+    .mission-card:hover { border-color: var(--border-hover); transform: translateY(-4px); box-shadow: var(--shadow-glow-green); }
+    .mission-icon { font-size: 2.5rem; margin-bottom: var(--space-lg); }
+    .mission-card h3 { margin-bottom: var(--space-sm); font-size: 1.1rem; }
+    .mission-card p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; }
+
+    .about-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-lg); margin: var(--space-3xl) 0; }
+    .about-stat { text-align: center; padding: var(--space-xl); }
+    .about-stat-num { font-size: 2.2rem; font-weight: 900; font-family: var(--font-mono); background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+    .about-stat-label { font-size: 0.85rem; color: var(--text-tertiary); }
+
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl); }
+    .team-card { padding: var(--space-2xl); background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-xl); text-align: center; transition: all 0.3s; }
+    .team-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+    .team-avatar { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto var(--space-md); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: #fff; }
+    .team-name { font-weight: 800; font-size: 1rem; margin-bottom: 4px; }
+    .team-role { font-size: 0.78rem; color: var(--accent-green); margin-bottom: var(--space-sm); }
+    .team-bio { font-size: 0.82rem; color: var(--text-tertiary); line-height: 1.6; }
+
+    .timeline { max-width: 600px; margin: 0 auto; position: relative; padding-left: 30px; }
+    .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--accent-green), var(--accent-blue), var(--accent-purple)); border-radius: 2px; }
+    .timeline-item { position: relative; margin-bottom: var(--space-2xl); padding-left: var(--space-lg); }
+    .timeline-item::before { content: ''; position: absolute; left: -26px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-green); box-shadow: 0 0 10px rgba(0,255,136,0.4); }
+    .timeline-date { font-size: 0.75rem; color: var(--accent-green); font-weight: 700; font-family: var(--font-mono); margin-bottom: 4px; }
+    .timeline-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+    .timeline-desc { font-size: 0.85rem; color: var(--text-tertiary); line-height: 1.6; }
+
+    .values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-lg); }
+    .value-item { display: flex; gap: var(--space-md); padding: var(--space-xl); background: var(--gradient-card); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); }
+    .value-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .value-item h4 { font-size: 0.95rem; margin-bottom: 4px; }
+    .value-item p { font-size: 0.82rem; color: var(--text-tertiary); line-height: 1.6; }
+
+    @media(max-width:768px) {
+      .mission-grid, .team-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: repeat(2,1fr); }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+                  <div class="nav-links" id="nav-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="courses.html">Kurslar</a>
+        <a href="blog.html">Blog</a>
+        <a href="tools.html">Asboblar</a>
+        <a href="games.html">O'yinlar</a>
+        <a href="roadmap.html">Kasb xaritasi</a>
+        <a href="forum.html">Forum</a>
+        <a href="leaderboard.html">Reyting</a>
+        <a href="hire-me.html" style="color: var(--accent-orange); font-weight: bold;">💼 Buyurtma</a>
+        <a href="premium.html" style="color: var(--accent-blue); font-weight: bold; text-shadow: 0 0 10px var(--accent-blue);">💎 Premium</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-primary btn-sm nav-auth-btn">Kirish</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menyu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="section-tag " style="display:inline-flex;margin-bottom:var(--space-md);"><span>🏢</span> Biz haqimizda</div>
+      <h1 class="" style="max-width:700px;margin:0 auto var(--space-md);">O'zbekistonning <span class="text-gradient">#1 Bepul IT Ta'lim</span> Platformasi</h1>
+      <p class="" style="max-width:600px;margin:0 auto;font-size:1.05rem;">Biz yoshlarning texnologik kelajagini shakllantiramiz. Hamma uchun sifatli, bepul va o'zbek tilidagi IT ta'lim — bu bizning missiyamiz.</p>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section style="padding:0;">
+    <div class="container">
+      <div class="about-stats" data-stagger="0.1">
+        <div class="about-stat ">
+          <div class="about-stat-num" data-count="13">0</div>
+          <div class="about-stat-label">Kurslar</div>
+        </div>
+        <div class="about-stat ">
+          <div class="about-stat-num" data-count="390" data-suffix="+">0</div>
+          <div class="about-stat-label">Darsliklar</div>
+        </div>
+        <div class="about-stat ">
+          <div class="about-stat-num" data-count="5000" data-suffix="+">0</div>
+          <div class="about-stat-label">O'quvchilar</div>
+        </div>
+        <div class="about-stat ">
+          <div class="about-stat-num" data-count="100" data-suffix="%">0</div>
+          <div class="about-stat-label">Bepul</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header ">
+        <h2>Bizning <span class="text-gradient">missiyamiz</span></h2>
+      </div>
+      <div class="mission-grid" data-stagger="0.1">
+        <div class="mission-card ">
+          <div class="mission-icon">🎯</div>
+          <h3>Sifatli ta'lim</h3>
+          <p>Xalqaro standartlardagi kurslar, amaliy mashqlar va interaktiv o'quv platformasi — barchasi bepul.</p>
+        </div>
+        <div class="mission-card ">
+          <div class="mission-icon">🌍</div>
+          <h3>O'zbek tilida</h3>
+          <p>Barcha materiallar ona tilimizda. IT sohasidagi murakkab tushunchalar sodda va tushunarli tilda yozilgan.</p>
+        </div>
+        <div class="mission-card ">
+          <div class="mission-icon">🚀</div>
+          <h3>Amaliy ko'nikmalar</h3>
+          <p>Brauzerda kod yozish, CTF mashqlar, terminal simulyatsiya — nazariyadan amaliyotga tez o'tish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header "><h2>Bizning <span class="text-gradient">qadriyatlarimiz</span></h2></div>
+      <div class="values-grid" data-stagger="0.08">
+        <div class="value-item "><div class="value-icon">🔓</div><div><h4>Ochiqlik</h4><p>Barcha kurslar va materiallar hamma uchun ochiq. Hech qanday to'siq yoki yashirin to'lov.</p></div></div>
+        <div class="value-item "><div class="value-icon">🎓</div><div><h4>Sifat</h4><p>Har bir dars sinchkovlik bilan tayyorlanadi. Xalqaro manbalardan ilhom olgan kontentlar.</p></div></div>
+        <div class="value-item "><div class="value-icon">🤝</div><div><h4>Hamjamiyat</h4><p>Forum, CTF musobaqalar va hamkorlik — yoshlarning birgalikda o'sishi.</p></div></div>
+        <div class="value-item "><div class="value-icon">🛡️</div><div><h4>Axloq</h4><p>Etik xakerlik tamoyillari. Bilimni himoya uchun ishlatish — asosiy qoidamiz.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header "><h2>Bizning <span class="text-gradient">jamoamiz</span></h2></div>
+      <div class="team-grid" data-stagger="0.1">
+        <div class="team-card ">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#00ff88,#00b4ff);">H</div>
+          <div class="team-name">Hunter</div>
+          <div class="team-role">Asoschisi & Lead Developer</div>
+          <div class="team-bio">Kiberxavfsizlik mutaxassisi. O'zbek yoshlarini IT sohasida ilhomlantirishga bag'ishlangan.</div>
+        </div>
+        <div class="team-card ">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ff6b9d);">D</div>
+          <div class="team-name">Dev Team</div>
+          <div class="team-role">Frontend & Backend</div>
+          <div class="team-bio">Platforma dizayni, interaktiv asboblar va foydalanuvchi tajribasi ustida ishlaydigan jamoa.</div>
+        </div>
+        <div class="team-card ">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#ff9f43,#ff6b9d);">C</div>
+          <div class="team-name">Content Team</div>
+          <div class="team-role">Kurs va Maqola Mualliflari</div>
+          <div class="team-bio">13+ kurs uchun sifatli darsliklar, blog maqolalar va CTF mashqlarini tayyorlaydi.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header "><h2>Bizning <span class="text-gradient">yo'limiz</span></h2></div>
+      <div class="timeline ">
+        <div class="timeline-item"><div class="timeline-date">2025-yil</div><div class="timeline-title">G'oya tug'ildi</div><div class="timeline-desc">O'zbek tilida sifatli IT ta'lim platformasi yaratish g'oyasi paydo bo'ldi.</div></div>
+        <div class="timeline-item"><div class="timeline-date">2026 — Yanvar</div><div class="timeline-title">Birinchi versiya</div><div class="timeline-desc">HunterEdu.uz birinchi beta versiyasi ishga tushirildi. 5 ta kurs va 50 ta darslik bilan.</div></div>
+        <div class="timeline-item"><div class="timeline-date">2026 — Mart</div><div class="timeline-title">CTF va Interaktiv asboblar</div><div class="timeline-desc">CTF mashqlari, brauzerda kod yozish va terminal simulyatsiya qo'shildi.</div></div>
+        <div class="timeline-item"><div class="timeline-date">2026 — May</div><div class="timeline-title">To'liq platforma</div><div class="timeline-desc">13 ta kurs, 390+ darslik, gamifikatsiya tizimi, sertifikatlar va professional dizayn.</div></div>
+        <div class="timeline-item"><div class="timeline-date">Kelajak</div><div class="timeline-title">🚀 Yangi ufqlar</div><div class="timeline-desc">Mobil ilova, video darslar, mentorlik dasturi va xalqaro hamkorliklar.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="background:linear-gradient(135deg,rgba(0,255,136,0.03),rgba(0,180,255,0.03));">
+    <div class="container" style="text-align:center;">
+      <div class="">
+        <h2 style="margin-bottom:var(--space-md);">Bizga <span class="text-gradient">qo'shiling</span>!</h2>
+        <p style="max-width:500px;margin:0 auto var(--space-xl);">Siz ham HunterEdu jamoasining bir qismi bo'ling — o'quvchi, mentor yoki hamkor sifatida.</p>
+        <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;">
+          <a href="login.html" class="btn btn-primary btn-lg">🎯 Ro'yxatdan o'tish</a>
+          <a href="https://t.me/HunterProjects_uz" class="btn btn-secondary btn-lg">📱 Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-inverse);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>Hunter<span>Edu</span></a>
+          <p>O'zbek tilida IT va Kiberxavfsizlik bo'yicha bepul ta'lim portali.</p>
+          <div class="footer-social"><a href="#">📱</a><a href="#">🎬</a><a href="#">💻</a><a href="#">📸</a></div>
+        </div>
+        <div class="footer-col"><h4>Sahifalar</h4><ul><li><a href="courses.html">Kurslar</a></li><li><a href="blog.html">Blog</a></li><li><a href="about.html">Biz haqimizda</a></li><li><a href="compiler.html">Kod yozish</a></li></ul></div>
+        <div class="footer-col"><h4>Amaliyot</h4><ul><li><a href="ctf.html">CTF</a></li><li><a href="games.html">O'yinlar</a></li><li><a href="quiz.html">Viktorina</a></li></ul></div>
+        <div class="footer-col"><h4>Aloqa</h4><ul><li><a href="https://t.me/HunterProjects_uz">Telegram</a></li><li><a href="#">info@HunterEdu.uz</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 HunterEdu.uz</span><span>O'zbekiston 🇺🇿</span></div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/scroll-animations.js"></script>
+  <script src="js/cyber-effects.js"></script>
+  <script src="js/shared-loader.js"></script>
+</body>
+</html>

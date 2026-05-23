@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HunterEdu — Yangilash</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #050810;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+    .container {
+      max-width: 500px;
+      padding: 40px;
+    }
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(0,255,136,0.2);
+      border-top-color: #00ff88;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 30px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h1 { font-size: 1.5rem; margin-bottom: 10px; }
+    p { color: #888; font-size: 0.9rem; margin-bottom: 20px; }
+    .status { color: #00ff88; font-size: 0.85rem; }
+    .done { display: none; }
+    .done h1 { color: #00ff88; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="loading">
+      <div class="spinner"></div>
+      <h1>Sayt yangilanmoqda...</h1>
+      <p>Eski ma'lumotlar tozalanmoqda. Iltimos, kuting.</p>
+      <div class="status" id="status">Kesh tozalanmoqda...</div>
+    </div>
+    <div class="done" id="done">
+      <h1>✅ Tayyor!</h1>
+      <p>Sayt muvaffaqiyatli yangilandi. Hozir bosh sahifaga yo'naltirilasiz...</p>
+    </div>
+  </div>
+
+  <script>
+    async function clearEverything() {
+      const status = document.getElementById('status');
+      
+      // 1. Unregister all Service Workers
+      status.textContent = '1/3 — Service Worker o\'chirilmoqda...';
+      if ('serviceWorker' in navigator) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        for (const reg of registrations) {
+          await reg.unregister();
+        }
+      }
+      
+      // 2. Clear all caches
+      status.textContent = '2/3 — Kesh tozalanmoqda...';
+      if ('caches' in window) {
+        const cacheNames = await caches.keys();
+        for (const name of cacheNames) {
+          await caches.delete(name);
+        }
+      }
+      
+      // 3. Done
+      status.textContent = '3/3 — Tayyor!';
+      
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('done').style.display = 'block';
+      
+      // Redirect to homepage after 2 seconds
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 2000);
+    }
+    
+    clearEverything();
+  </script>
+</body>
+</html>
